@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="Georgia, serif" font-size="23" font-style="italic" role="img" aria-labelledby="title">
+<title id="title">Проекция ξ на подпространство L(η) и ортогональный остаток</title>
+<polygon points="30,265 435,265 530,180 125,180" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="1.6"/>
+<path d="M145 233 L336 42 M323 46 L336 42 L332 55" fill="none" stroke="#e8c547" stroke-width="3"/>
+<path d="M145 233 L336 215 M323 210 L336 215 L324 223" fill="none" stroke="#5b9bd5" stroke-width="3"/>
+<path d="M336 215 V49" fill="none" stroke="#ff6b7a" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path d="M331 57 L336 45 L341 57" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+<path d="M336 202 L323 203 L323 216" fill="none" stroke="#d4d4d4" stroke-width="1.5"/>
+<circle cx="145" cy="233" r="3" fill="#d4d4d4"/>
+<text x="120" y="240" fill="#d4d4d4">O</text><text x="345" y="42" fill="#e8c547">ξ</text><text x="241" y="246" fill="#5b9bd5">ξ̂</text>
+<text x="349" y="131" fill="#ff6b7a">ξ − ξ̂</text><text x="53" y="255" fill="#5b9bd5">L(η)</text>
+</svg>
