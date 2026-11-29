@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" width="440" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">Дифференциал и приращение функции</title>
+  <desc id="desc">При положительном приращении аргумента dy измеряется по касательной, а Δy — по графику функции. Показан пример выпуклой функции.</desc>
+  <g fill="none" stroke-width="2">
+    <path stroke="#9aa0a6" d="M40 232H411m-6 -4 6 4 -6 4M48 238V25m-4 6 4 -6 4 6"/>
+    <path stroke="#9aa0a6" stroke-width="1" stroke-dasharray="4 4" d="M130 190V232M270 108V232M130 190H343M270 108H343M270 141H293"/>
+    <path stroke="#e8c547" d="M50 207.12Q190 196.2 330 52"/>
+    <path stroke="#5b9bd5" d="M65 212.75 335 118.25"/>
+    <path stroke="#5b9bd5" d="M289 141V190m-4 0h8m-8 -49h8"/>
+    <path stroke="#ff6b7a" d="M338 108V190m-4 0h8m-8 -82h8"/>
+  </g>
+  <g fill="#e8c547"><circle cx="130" cy="190" r="3"/><circle cx="270" cy="107.68" r="3"/></g>
+  <circle cx="270" cy="141" r="3" fill="#5b9bd5"/>
+  <g font-family="serif" font-style="italic" font-size="16">
+    <g fill="#9aa0a6"><text x="410" y="252">x</text><text x="29" y="30">y</text><text x="30" y="250">O</text><text x="121" y="252">x₀</text><text x="244" y="252">x₀ + Δx</text></g>
+    <text x="335" y="53" fill="#e8c547">y = f(x)</text>
+    <text x="295" y="172" fill="#5b9bd5">dy</text><text x="346" y="157" fill="#ff6b7a">Δy</text>
+    <text x="117" y="116" fill="#5b9bd5">касательная</text><path d="M170 122 199 163" fill="none" stroke="#5b9bd5"/>
+  </g>
+</svg>
