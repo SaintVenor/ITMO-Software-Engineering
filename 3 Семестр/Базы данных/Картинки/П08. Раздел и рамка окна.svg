@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="760" height="400" fill="#1e1e1e"/>
+  <text x="20" y="30" fill="#e6e6e6" font-size="16" font-weight="600">PARTITION BY customer_id ORDER BY order_ts, order_id</text>
+
+  <!-- column headers -->
+  <g fill="#9aa0a6" font-size="13">
+    <text x="40" y="64">customer_id</text>
+    <text x="140" y="64">order_id</text>
+    <text x="220" y="64">order_ts</text>
+    <text x="300" y="64">net_amount</text>
+  </g>
+
+  <!-- partition 1 -->
+  <rect x="25" y="74" width="370" height="190" rx="6" fill="none" stroke="#6ea8fe" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="30" y="282" fill="#6ea8fe" font-size="13">раздел: customer_id = 1</text>
+
+  <g fill="#e6e6e6">
+    <rect x="35" y="82" width="350" height="30" rx="4" fill="#2a2a2a"/>
+    <text x="70" y="102">1</text><text x="150" y="102">101</text><text x="225" y="102">10:00</text><text x="330" y="102">100</text>
+    <rect x="35" y="118" width="350" height="30" rx="4" fill="#2a2a2a"/>
+    <text x="70" y="138">1</text><text x="150" y="138">102</text><text x="225" y="138">11:00</text><text x="335" y="138">50</text>
+    <rect x="35" y="154" width="350" height="30" rx="4" fill="#3b3320" stroke="#f0b429" stroke-width="2"/>
+    <text x="70" y="174">1</text><text x="150" y="174">103</text><text x="225" y="174">11:00</text><text x="335" y="174">70</text>
+    <rect x="35" y="190" width="350" height="30" rx="4" fill="#2a2a2a"/>
+    <text x="70" y="210">1</text><text x="150" y="210">104</text><text x="225" y="210">12:00</text><text x="335" y="210">50</text>
+    <rect x="35" y="226" width="350" height="30" rx="4" fill="#2a2a2a"/>
+    <text x="70" y="246">1</text><text x="150" y="246">105</text><text x="225" y="246">13:00</text><text x="335" y="246">30</text>
+  </g>
+  <text x="400" y="174" fill="#f0b429" font-size="13">← текущая строка</text>
+
+  <!-- default frame bracket -->
+  <path d="M 520 84 L 532 84 L 532 182 L 520 182" fill="none" stroke="#7ee787" stroke-width="2.5"/>
+  <text x="540" y="118" fill="#7ee787" font-size="13">рамка по умолчанию</text>
+  <text x="540" y="136" fill="#7ee787" font-size="12">RANGE UNBOUNDED PRECEDING</text>
+  <text x="540" y="152" fill="#7ee787" font-size="12">AND CURRENT ROW</text>
+  <text x="540" y="170" fill="#9aa0a6" font-size="12">SUM = 220, LAST_VALUE = 70</text>
+
+  <!-- full frame bracket -->
+  <path d="M 640 84 L 652 84 L 652 254 L 640 254" fill="none" stroke="#d2a8ff" stroke-width="2.5"/>
+  <text x="560" y="210" fill="#d2a8ff" font-size="13">UNBOUNDED PRECEDING</text>
+  <text x="560" y="226" fill="#d2a8ff" font-size="13">AND UNBOUNDED FOLLOWING</text>
+  <text x="560" y="244" fill="#9aa0a6" font-size="12">SUM = 300, LAST_VALUE = 30</text>
+
+  <!-- partition 2 -->
+  <rect x="25" y="300" width="370" height="46" rx="6" fill="none" stroke="#6ea8fe" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <g fill="#e6e6e6">
+    <rect x="35" y="308" width="350" height="30" rx="4" fill="#2a2a2a"/>
+    <text x="70" y="328">2</text><text x="150" y="328">201</text><text x="225" y="328">10:30</text><text x="335" y="328">80</text>
+  </g>
+  <text x="30" y="364" fill="#6ea8fe" font-size="13">раздел: customer_id = 2 — строки клиента 1 сюда не попадают</text>
+
+  <text x="20" y="390" fill="#9aa0a6" font-size="12">Без ORDER BY в OVER рамка по умолчанию — весь раздел.</text>
+</svg>

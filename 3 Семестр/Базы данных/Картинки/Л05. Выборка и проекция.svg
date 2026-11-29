@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 270" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <style>
+    .t { fill: #dcddde; }
+    .dim { fill: #6f6f6f; }
+    .ttl { fill: #dcddde; font-size: 16px; font-weight: 600; }
+    .cap { fill: #a8a8a8; font-size: 13px; }
+    .head { fill: #2b2b2b; }
+    .grid { fill: none; stroke: #5c5c5c; stroke-width: 1; }
+    .hl { fill: #2aa198; fill-opacity: 0.28; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a8a8a8"/>
+    </marker>
+  </defs>
+
+  <!-- Выборка -->
+  <text x="30" y="40" class="ttl">Выборка σ Оценка = 5 (Сдача)</text>
+  <rect x="30" y="60" width="290" height="30" class="head"/>
+  <rect x="30" y="90" width="290" height="30" class="hl"/>
+  <rect x="30" y="180" width="290" height="30" class="hl"/>
+  <rect x="30" y="60" width="290" height="150" class="grid"/>
+  <line x1="30" y1="90" x2="320" y2="90" class="grid"/>
+  <line x1="30" y1="120" x2="320" y2="120" class="grid"/>
+  <line x1="30" y1="150" x2="320" y2="150" class="grid"/>
+  <line x1="30" y1="180" x2="320" y2="180" class="grid"/>
+  <line x1="130" y1="60" x2="130" y2="210" class="grid"/>
+  <line x1="240" y1="60" x2="240" y2="210" class="grid"/>
+  <g text-anchor="middle">
+    <text x="80" y="80" class="t">ИСУ</text><text x="185" y="80" class="t">Дисциплина</text><text x="280" y="80" class="t">Оценка</text>
+    <text x="80" y="110" class="t">501001</text><text x="185" y="110" class="t">БД</text><text x="280" y="110" class="t">5</text>
+    <text x="80" y="140" class="dim">501001</text><text x="185" y="140" class="dim">Матан</text><text x="280" y="140" class="dim">4</text>
+    <text x="80" y="170" class="dim">501002</text><text x="185" y="170" class="dim">БД</text><text x="280" y="170" class="dim">3</text>
+    <text x="80" y="200" class="t">501003</text><text x="185" y="200" class="t">Матан</text><text x="280" y="200" class="t">5</text>
+    <text x="175" y="245" class="cap">отбираются строки по условию, схема не меняется</text>
+  </g>
+
+  <!-- Проекция -->
+  <text x="440" y="40" class="ttl">Проекция π Дисциплина (Сдача)</text>
+  <rect x="440" y="60" width="290" height="30" class="head"/>
+  <rect x="540" y="60" width="110" height="150" class="hl"/>
+  <rect x="440" y="60" width="290" height="150" class="grid"/>
+  <line x1="440" y1="90" x2="730" y2="90" class="grid"/>
+  <line x1="440" y1="120" x2="730" y2="120" class="grid"/>
+  <line x1="440" y1="150" x2="730" y2="150" class="grid"/>
+  <line x1="440" y1="180" x2="730" y2="180" class="grid"/>
+  <line x1="540" y1="60" x2="540" y2="210" class="grid"/>
+  <line x1="650" y1="60" x2="650" y2="210" class="grid"/>
+  <g text-anchor="middle">
+    <text x="490" y="80" class="dim">ИСУ</text><text x="595" y="80" class="t">Дисциплина</text><text x="690" y="80" class="dim">Оценка</text>
+    <text x="490" y="110" class="dim">501001</text><text x="595" y="110" class="t">БД</text><text x="690" y="110" class="dim">5</text>
+    <text x="490" y="140" class="dim">501001</text><text x="595" y="140" class="t">Матан</text><text x="690" y="140" class="dim">4</text>
+    <text x="490" y="170" class="dim">501002</text><text x="595" y="170" class="t">БД</text><text x="690" y="170" class="dim">3</text>
+    <text x="490" y="200" class="dim">501003</text><text x="595" y="200" class="t">Матан</text><text x="690" y="200" class="dim">5</text>
+  </g>
+  <line x1="740" y1="120" x2="790" y2="120" stroke="#a8a8a8" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="800" y="60" width="110" height="30" class="head"/>
+  <rect x="800" y="60" width="110" height="90" class="grid"/>
+  <line x1="800" y1="90" x2="910" y2="90" class="grid"/>
+  <line x1="800" y1="120" x2="910" y2="120" class="grid"/>
+  <g text-anchor="middle">
+    <text x="855" y="80" class="t">Дисциплина</text>
+    <text x="855" y="110" class="t">БД</text>
+    <text x="855" y="140" class="t">Матан</text>
+    <text x="675" y="245" class="cap">отбираются столбцы, дубликаты исключаются: 4 кортежа → 2</text>
+  </g>
+</svg>

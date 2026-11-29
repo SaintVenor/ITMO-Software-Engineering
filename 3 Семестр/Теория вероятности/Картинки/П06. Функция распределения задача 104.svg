@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="serif">
+  <!-- оси -->
+  <line x1="30" y1="340" x2="615" y2="340" stroke="#9aa0a6" stroke-width="1.5"/>
+  <polygon points="615,340 605,335 605,345" fill="#9aa0a6"/>
+  <line x1="260" y1="380" x2="260" y2="30" stroke="#9aa0a6" stroke-width="1.5"/>
+  <polygon points="260,30 255,40 265,40" fill="#9aa0a6"/>
+  <text x="605" y="362" fill="#9aa0a6" font-size="18" font-style="italic">x</text>
+  <text x="270" y="40" fill="#9aa0a6" font-size="18" font-style="italic">F(x)</text>
+  <text x="246" y="360" fill="#9aa0a6" font-size="16" font-style="italic">O</text>
+
+  <!-- деления по оси x -->
+  <g stroke="#9aa0a6" stroke-width="1.2">
+    <line x1="120" y1="336" x2="120" y2="344"/>
+    <line x1="190" y1="336" x2="190" y2="344"/>
+    <line x1="330" y1="336" x2="330" y2="344"/>
+    <line x1="400" y1="336" x2="400" y2="344"/>
+    <line x1="470" y1="336" x2="470" y2="344"/>
+    <line x1="540" y1="336" x2="540" y2="344"/>
+  </g>
+  <g fill="#9aa0a6" font-size="15" text-anchor="middle">
+    <text x="120" y="362">−2</text>
+    <text x="190" y="362">−1</text>
+    <text x="330" y="362">1</text>
+    <text x="400" y="362">2</text>
+    <text x="470" y="362">3</text>
+    <text x="540" y="362">4</text>
+  </g>
+  <line x1="256" y1="60" x2="264" y2="60" stroke="#9aa0a6" stroke-width="1.2"/>
+  <text x="250" y="65" fill="#9aa0a6" font-size="15" text-anchor="end">1</text>
+
+  <!-- вертикальные пунктиры в точках скачков -->
+  <g stroke="#9aa0a6" stroke-width="1" stroke-dasharray="4 4">
+    <line x1="120" y1="340" x2="120" y2="228"/>
+    <line x1="190" y1="228" x2="190" y2="172"/>
+    <line x1="330" y1="144" x2="330" y2="116"/>
+    <line x1="470" y1="116" x2="470" y2="60"/>
+  </g>
+
+  <!-- ступени функции распределения -->
+  <g stroke="#5b9bd5" stroke-width="2.5" stroke-linecap="round">
+    <line x1="35" y1="340" x2="120" y2="340"/>
+    <line x1="124" y1="228" x2="190" y2="228"/>
+    <line x1="194" y1="172" x2="260" y2="172"/>
+    <line x1="264" y1="144" x2="330" y2="144"/>
+    <line x1="334" y1="116" x2="470" y2="116"/>
+    <line x1="474" y1="60" x2="600" y2="60"/>
+  </g>
+  <!-- значения в точках скачков: левый конец ступени выколот, правый включён -->
+  <g fill="#5b9bd5">
+    <circle cx="120" cy="340" r="4"/>
+    <circle cx="190" cy="228" r="4"/>
+    <circle cx="330" cy="144" r="4"/>
+    <circle cx="470" cy="116" r="4"/>
+  </g>
+  <g fill="none" stroke="#5b9bd5" stroke-width="1.8">
+    <circle cx="120" cy="228" r="4"/>
+    <circle cx="190" cy="172" r="4"/>
+    <circle cx="260" cy="144" r="4"/>
+    <circle cx="330" cy="116" r="4"/>
+    <circle cx="470" cy="60" r="4"/>
+  </g>
+
+  <!-- уровни ступеней -->
+  <g fill="#5b9bd5" font-size="15" text-anchor="middle">
+    <text x="155" y="220">0,4</text>
+    <text x="225" y="164">0,6</text>
+    <text x="297" y="136">0,7</text>
+    <text x="365" y="108">0,8</text>
+    <text x="537" y="52">1</text>
+  </g>
+
+  <!-- P(0 ≤ ξ < 2) = F(2) − F(0) -->
+  <circle cx="260" cy="172" r="4.5" fill="#ff6b7a"/>
+  <circle cx="400" cy="116" r="4.5" fill="#ff6b7a"/>
+  <line x1="264" y1="172" x2="425" y2="172" stroke="#ff6b7a" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="404" y1="116" x2="425" y2="116" stroke="#ff6b7a" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="425" y1="116" x2="425" y2="172" stroke="#ff6b7a" stroke-width="2"/>
+  <line x1="420" y1="116" x2="430" y2="116" stroke="#ff6b7a" stroke-width="2"/>
+  <line x1="420" y1="172" x2="430" y2="172" stroke="#ff6b7a" stroke-width="2"/>
+  <text x="436" y="150" fill="#ff6b7a" font-size="15"><tspan font-style="italic">F</tspan>(2) − <tspan font-style="italic">F</tspan>(0) = 0,2</text>
+</svg>

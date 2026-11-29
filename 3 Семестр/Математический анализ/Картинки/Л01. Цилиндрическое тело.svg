@@ -1,0 +1,60 @@
+<svg viewBox="0 0 620 450" width="620" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+  <defs>
+    <marker id="ax" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="az" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#fb7185"/>
+    </marker>
+    <marker id="azs" markerWidth="8" markerHeight="8" refX="1" refY="3" orient="auto">
+      <path d="M6,0 L0,3 L6,6 Z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <!-- оси -->
+  <line x1="200" y1="300" x2="200" y2="42" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ax)"/>
+  <line x1="200" y1="300" x2="566" y2="300" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ax)"/>
+  <line x1="200" y1="300" x2="118" y2="402" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ax)"/>
+  <text x="190" y="36" font-size="15" font-style="italic" fill="#94a3b8">z</text>
+  <text x="572" y="305" font-size="15" font-style="italic" fill="#94a3b8">y</text>
+  <text x="104" y="414" font-size="15" font-style="italic" fill="#94a3b8">x</text>
+  <text x="186" y="318" font-size="13" fill="#94a3b8">O</text>
+
+  <!-- боковая поверхность -->
+  <path d="M 235 180 C 275 215 320 225 350 218 C 395 208 425 175 465 155 L 465 330 A 115 40 0 0 1 235 330 Z"
+        fill="#60a5fa" fill-opacity="0.10" stroke="none"/>
+  <line x1="235" y1="180" x2="235" y2="330" stroke="#60a5fa" stroke-width="1.8"/>
+  <line x1="465" y1="155" x2="465" y2="330" stroke="#60a5fa" stroke-width="1.8"/>
+
+  <!-- основание D -->
+  <ellipse cx="350" cy="330" rx="115" ry="40" fill="#60a5fa" fill-opacity="0.18" stroke="#60a5fa" stroke-width="2"/>
+  <text x="262" y="352" font-size="18" font-style="italic" fill="#e2e8f0">D</text>
+
+  <!-- верхняя поверхность -->
+  <path d="M 235 180 C 275 145 320 135 350 148 C 395 165 425 130 465 155 C 425 175 395 208 350 218 C 320 225 275 215 235 180 Z"
+        fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-width="2"/>
+  <text x="474" y="132" font-size="15" font-style="italic" fill="#fbbf24">z = f(x, y)</text>
+
+  <!-- столбик -->
+  <path d="M 320 300 L 355 293 L 365 305 L 330 312 Z" fill="#fb7185" fill-opacity="0.30" stroke="#fb7185" stroke-width="1.4"/>
+  <path d="M 320 195 L 355 188 L 365 200 L 330 207 Z" fill="#fb7185" fill-opacity="0.30" stroke="#fb7185" stroke-width="1.4"/>
+  <line x1="320" y1="300" x2="320" y2="195" stroke="#fb7185" stroke-width="1.4"/>
+  <line x1="355" y1="293" x2="355" y2="188" stroke="#fb7185" stroke-width="1.4"/>
+  <line x1="365" y1="305" x2="365" y2="200" stroke="#fb7185" stroke-width="1.4"/>
+  <line x1="330" y1="312" x2="330" y2="207" stroke="#fb7185" stroke-width="1.4"/>
+
+  <!-- точка M -->
+  <circle cx="342" cy="198" r="4" fill="#fb7185"/>
+  <line x1="346" y1="196" x2="470" y2="96" stroke="#fb7185" stroke-width="1.1" opacity="0.85"/>
+  <text x="475" y="94" font-size="14" font-style="italic" fill="#fb7185">M(xᵢ, yᵢ, zᵢ)</text>
+
+  <!-- высота -->
+  <line x1="388" y1="300" x2="388" y2="200" stroke="#fb7185" stroke-width="1.2" marker-end="url(#az)" marker-start="url(#azs)" opacity="0.9"/>
+  <text x="396" y="255" font-size="14" font-style="italic" fill="#fb7185">zᵢ = f(xᵢ, yᵢ)</text>
+
+  <!-- основание столбика -->
+  <line x1="344" y1="306" x2="392" y2="372" stroke="#fb7185" stroke-width="1.1" opacity="0.85"/>
+  <text x="397" y="376" font-size="14" font-style="italic" fill="#fb7185">ΔSᵢ</text>
+
+  <text x="310" y="432" text-anchor="middle" font-size="14" fill="#e2e8f0">Боковая поверхность: образующие ∥ Oz, направляющая — ∂D</text>
+</svg>

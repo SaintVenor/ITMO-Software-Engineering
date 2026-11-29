@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="830" viewBox="0 0 1260 830" role="img" aria-label="Снимок: кто хранит, а кто восстанавливает">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#8ab4f8"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#151a24"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#eef2f8">
+<text x="36" y="47" font-size="27" font-weight="700">Снимок: кто хранит, а кто восстанавливает</text>
+<text x="36" y="80" font-size="18" fill="#bdc7d8">Менеджер выбирает момент отката. Содержимое состояния знает создатель — TextField.</text>
+<rect x="35" y="120" width="400" height="145" rx="11" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="53" y="151" font-size="20" fill="#8ab4f8" font-weight="600">TextFieldSnapshotManager</text>
+<text x="53" y="182" font-size="18" fill="#eef2f8" font-weight="400">Stack&lt;TextFieldSnapshot&gt;</text>
+<text x="53" y="208" font-size="18" fill="#eef2f8" font-weight="400">Не восстанавливает поля вручную</text>
+<text x="53" y="234" font-size="18" fill="#eef2f8" font-weight="400">Управляет порядком операций</text>
+<rect x="815" y="120" width="410" height="145" rx="11" fill="#222b3a" stroke="#85dab5" stroke-width="2"/>
+<text x="833" y="151" font-size="20" fill="#85dab5" font-weight="600">TextField</text>
+<text x="833" y="182" font-size="18" fill="#eef2f8" font-weight="400">Value = &quot;Hello&quot;</text>
+<text x="833" y="208" font-size="18" fill="#eef2f8" font-weight="400">Version = 1</text>
+<text x="833" y="234" font-size="18" fill="#eef2f8" font-weight="400">Создаёт и применяет снимки</text>
+<path d="M435 155 H815" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="465" y="139" font-size="18" fill="#eef2f8" font-weight="400">1. CreateSnapshot()</text>
+<path d="M815 222 H435" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="460" y="205" font-size="18" fill="#eef2f8" font-weight="400">2. Возвращает снимок</text>
+<rect x="35" y="340" width="400" height="115" rx="11" fill="#222b3a" stroke="#f3c981" stroke-width="2"/>
+<text x="53" y="371" font-size="20" fill="#f3c981" font-weight="600">Снимок перед изменением</text>
+<text x="53" y="402" font-size="18" fill="#eef2f8" font-weight="400">Value = &quot;Hello&quot;</text>
+<text x="53" y="428" font-size="18" fill="#eef2f8" font-weight="400">Version = 1</text>
+<path d="M235 265 V340" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="250" y="306" font-size="17" fill="#eef2f8" font-weight="400">3. Push(snapshot)</text>
+<rect x="815" y="340" width="410" height="115" rx="11" fill="#222b3a" stroke="#85dab5" stroke-width="2"/>
+<text x="833" y="371" font-size="20" fill="#85dab5" font-weight="600">После AddValue(&quot; world&quot;)</text>
+<text x="833" y="402" font-size="18" fill="#eef2f8" font-weight="400">Value = &quot;Helloworld&quot;</text>
+<text x="833" y="428" font-size="18" fill="#eef2f8" font-weight="400">Version = 2</text>
+<path d="M1020 265 V340" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="1040" y="307" font-size="17" fill="#eef2f8" font-weight="400">4. Изменение</text>
+<rect x="35" y="550" width="1190" height="195" rx="11" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="53" y="581" font-size="20" fill="#8ab4f8" font-weight="600">Откат последней операции</text>
+<text x="53" y="612" font-size="18" fill="#eef2f8" font-weight="400">1. Менеджер извлекает прежний снимок: TryPop(out snapshot).</text>
+<text x="53" y="638" font-size="18" fill="#eef2f8" font-weight="400">2. Передаёт его сущности: field.RestoreSnapshot(snapshot).</text>
+<text x="53" y="664" font-size="18" fill="#eef2f8" font-weight="400">3. TextField восстанавливает оба поля: Value = &quot;Hello&quot;, Version = 1.</text>
+<path d="M235 455 V550" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M1020 455 V550" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="35" y="790" font-size="18" fill="#bdc7d8" font-weight="400">Новое поле меняет снимок и методы TextField, но не алгоритм хранения истории у менеджера.</text>
+</g></svg>

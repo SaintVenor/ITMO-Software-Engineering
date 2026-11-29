@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 690" width="1040" height="690">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b93a1"/></marker>
+<style>
+.t{fill:#e6e6e6;font:600 13px sans-serif}
+.a{fill:#c9ccd1;font:12.5px monospace}
+.pk{fill:#f2c66d;font:600 12.5px monospace;text-decoration:underline}
+.fk{fill:#7cc4fa;font:12.5px monospace}
+.box{fill:#2b2d31;stroke:#5c6370;stroke-width:1.2}
+.sep{stroke:#5c6370}
+.e{stroke:#8b93a1;stroke-width:1.5;fill:none;marker-end:url(#ar)}
+.n{fill:#9aa0a6;font:11px sans-serif}
+.lg{fill:#c9ccd1;font:12.5px sans-serif}
+</style>
+</defs>
+<rect width="1040" height="690" rx="12" fill="#1e1f22"/>
+
+<g transform="translate(20,30)"><rect class="box" width="220" height="78" rx="8"/><text class="t" x="110" y="19" text-anchor="middle">production.productcategory</text><line class="sep" x1="0" y1="28" x2="220" y2="28"/><text class="pk" x="12" y="47">productcategoryid</text><text class="a" x="12" y="67">name</text></g>
+
+<g transform="translate(280,30)"><rect class="box" width="220" height="98" rx="8"/><text class="t" x="110" y="19" text-anchor="middle">production.productsubcategory</text><line class="sep" x1="0" y1="28" x2="220" y2="28"/><text class="pk" x="12" y="47">productsubcategoryid</text><text class="fk" x="12" y="67">productcategoryid</text><text class="n" x="208" y="67" text-anchor="end">FK</text><text class="a" x="12" y="87">name</text></g>
+
+<g transform="translate(540,30)"><rect class="box" width="220" height="118" rx="8"/><text class="t" x="110" y="19" text-anchor="middle">production.product</text><line class="sep" x1="0" y1="28" x2="220" y2="28"/><text class="pk" x="12" y="47">productid</text><text class="a" x="12" y="67">name</text><text class="a" x="12" y="87">listprice</text><text class="fk" x="12" y="107">productsubcategoryid</text><text class="n" x="208" y="107" text-anchor="end">FK</text></g>
+
+<g transform="translate(800,30)"><rect class="box" width="220" height="138" rx="8"/><text class="t" x="110" y="19" text-anchor="middle">inventory.storeinventory</text><line class="sep" x1="0" y1="28" x2="220" y2="28"/><text class="pk" x="12" y="47">storeinventoryid</text><text class="fk" x="12" y="67">storeid</text><text class="n" x="208" y="67" text-anchor="end">FK</text><text class="fk" x="12" y="87">productid</text><text class="n" x="208" y="87" text-anchor="end">FK</text><text class="a" x="12" y="107">quantityonhand</text><text class="a" x="12" y="127">reorderpoint</text></g>
+
+<g transform="translate(20,300)"><rect class="box" width="220" height="98" rx="8"/><text class="t" x="110" y="19" text-anchor="middle">sales.customer</text><line class="sep" x1="0" y1="28" x2="220" y2="28"/><text class="pk" x="12" y="47">customerid</text><text class="fk" x="12" y="67">personid</text><text class="n" x="208" y="67" text-anchor="end">FK</text><text class="a" x="12" y="87">accountnumber</text></g>
+
+<g transform="translate(20,480)"><rect class="box" width="220" height="118" rx="8"/><text class="t" x="110" y="19" text-anchor="middle">person.person</text><line class="sep" x1="0" y1="28" x2="220" y2="28"/><text class="pk" x="12" y="47">personid</text><text class="a" x="12" y="67">firstname</text><text class="a" x="12" y="87">middlename</text><text class="a" x="12" y="107">lastname</text></g>
+
+<g transform="translate(280,300)"><rect class="box" width="220" height="178" rx="8"/><text class="t" x="110" y="19" text-anchor="middle">sales.salesorderheader</text><line class="sep" x1="0" y1="28" x2="220" y2="28"/><text class="pk" x="12" y="47">salesorderid</text><text class="fk" x="12" y="67">customerid</text><text class="n" x="208" y="67" text-anchor="end">FK</text><text class="fk" x="12" y="87">posterminalid</text><text class="n" x="208" y="87" text-anchor="end">FK</text><text class="a" x="12" y="107">subtotal</text><text class="a" x="12" y="127">taxamt</text><text class="a" x="12" y="147">freight</text><text class="a" x="12" y="167">totaldue</text></g>
+
+<g transform="translate(540,300)"><rect class="box" width="220" height="178" rx="8"/><text class="t" x="110" y="19" text-anchor="middle">sales.salesorderdetail</text><line class="sep" x1="0" y1="28" x2="220" y2="28"/><text class="pk" x="12" y="47">salesorderdetailid</text><text class="fk" x="12" y="67">salesorderid</text><text class="n" x="208" y="67" text-anchor="end">FK</text><text class="fk" x="12" y="87">productid</text><text class="n" x="208" y="87" text-anchor="end">FK</text><text class="a" x="12" y="107">orderqty</text><text class="a" x="12" y="127">unitprice</text><text class="a" x="12" y="147">unitpricediscount</text><text class="a" x="12" y="167">linetotal</text></g>
+
+<g transform="translate(800,300)"><rect class="box" width="220" height="78" rx="8"/><text class="t" x="110" y="19" text-anchor="middle">sales.store</text><line class="sep" x1="0" y1="28" x2="220" y2="28"/><text class="pk" x="12" y="47">storeid</text><text class="a" x="12" y="67">storename</text></g>
+
+<g transform="translate(540,520)"><rect class="box" width="220" height="78" rx="8"/><text class="t" x="110" y="19" text-anchor="middle">sales.posterminal</text><line class="sep" x1="0" y1="28" x2="220" y2="28"/><text class="pk" x="12" y="47">posterminalid</text><text class="fk" x="12" y="67">storeid</text><text class="n" x="208" y="67" text-anchor="end">FK</text></g>
+
+<path class="e" d="M280,80 L242,80"/>
+<path class="e" d="M540,80 L502,80"/>
+<path class="e" d="M800,80 L762,80"/>
+<path class="e" d="M650,300 L650,150"/>
+<path class="e" d="M540,370 L502,370"/>
+<path class="e" d="M280,340 L242,340"/>
+<path class="e" d="M130,398 L130,478"/>
+<path class="e" d="M390,478 L390,559 L538,559"/>
+<path class="e" d="M760,559 L910,559 L910,380"/>
+<path class="e" d="M910,168 L910,298"/>
+
+<text class="lg" x="20" y="635"><tspan fill="#f2c66d" text-decoration="underline">жёлтый, подчёркнут</tspan> — первичный ключ;  <tspan fill="#7cc4fa">голубой, FK</tspan> — внешний ключ;  стрелка идёт от внешнего ключа к таблице, на которую он ссылается.</text>
+<text class="lg" x="20" y="660">Показаны только столбцы, нужные в блоке. Магазин связан с заказами только через терминал; customer.personid и salesorderheader.customerid допускают NULL.</text>
+</svg>

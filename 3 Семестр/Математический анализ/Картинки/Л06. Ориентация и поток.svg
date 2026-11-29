@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="1400" height="700" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#9aa0a6"/></marker>
+    <marker id="normal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff6b7a"/></marker>
+    <marker id="field" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#e8c547"/></marker>
+  </defs>
+  <text x="360" y="50" font-size="23" fill="#d4d4d4" text-anchor="middle">Две ориентации одного участка</text>
+  <text x="1050" y="50" font-size="23" fill="#d4d4d4" text-anchor="middle">Поток зависит от нормальной составляющей</text>
+  <!-- left axes -->
+  <line x1="140" y1="540" x2="614" y2="540" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="140" y1="540" x2="140" y2="150" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="140" y1="540" x2="62" y2="625" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="630" y="548" font-size="19" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="124" y="137" font-size="19" font-style="italic" fill="#9aa0a6">z</text>
+  <text x="51" y="647" font-size="19" font-style="italic" fill="#9aa0a6">x</text>
+  <text x="118" y="563" font-size="19" fill="#9aa0a6">O</text>
+  <!-- left surface -->
+  <path d="M222 370 C286 309 356 298 421 326 C476 348 530 320 571 278 L515 395 C467 429 421 446 361 427 C305 405 263 412 222 370Z" fill="#e8c547" fill-opacity="0.25" stroke="#e8c547" stroke-width="2.6"/>
+  <path d="M275 332 C328 355 419 379 543 340" fill="none" stroke="#e8c547" stroke-width="1.4" stroke-opacity="0.72"/>
+  <circle cx="395" cy="367" r="5" fill="#ff6b7a"/>
+  <line x1="395" y1="367" x2="367" y2="180" stroke="#ff6b7a" stroke-width="2.7" marker-end="url(#normal)"/>
+  <line x1="395" y1="367" x2="420" y2="540" stroke="#ff6b7a" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#normal)"/>
+  <text x="338" y="160" font-size="23" font-style="italic" fill="#ff6b7a">n₊</text>
+  <text x="430" y="561" font-size="23" font-style="italic" fill="#ff6b7a">n₋</text>
+  <text x="465" y="281" font-size="23" font-style="italic" fill="#e8c547">σ</text>
+  <text x="357" y="601" font-size="18" text-anchor="middle" fill="#d4d4d4">Смена стороны: n → −n</text>
+  <!-- right axes -->
+  <line x1="835" y1="535" x2="1332" y2="535" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="835" y1="535" x2="835" y2="140" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="835" y1="535" x2="757" y2="624" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="1348" y="543" font-size="19" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="820" y="130" font-size="19" font-style="italic" fill="#9aa0a6">z</text>
+  <text x="743" y="646" font-size="19" font-style="italic" fill="#9aa0a6">x</text>
+  <text x="812" y="558" font-size="19" fill="#9aa0a6">O</text>
+  <!-- projection and inclined surface -->
+  <path d="M944 514 L1162 484 L1262 540 L1044 570Z" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.2"/>
+  <text x="1112" y="574" font-size="20" fill="#5b9bd5" font-style="italic">dSₓᵧ</text>
+  <path d="M944 314 L1162 272 L1262 320 L1044 379Z" fill="#e8c547" fill-opacity="0.24" stroke="#e8c547" stroke-width="2.6"/>
+  <line x1="944" y1="314" x2="944" y2="514" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="6 6"/>
+  <line x1="1162" y1="272" x2="1162" y2="484" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="6 6"/>
+  <line x1="1262" y1="320" x2="1262" y2="540" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="6 6"/>
+  <line x1="1044" y1="379" x2="1044" y2="570" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="6 6"/>
+  <circle cx="1101" cy="320" r="4.5" fill="#ff6b7a"/>
+  <!-- normal -->
+  <line x1="1101" y1="320" x2="1050" y2="151" stroke="#ff6b7a" stroke-width="3" marker-end="url(#normal)"/>
+  <text x="1002" y="142" font-size="22" font-style="italic" fill="#ff6b7a">n</text>
+  <!-- field vector -->
+  <line x1="1101" y1="320" x2="1208" y2="155" stroke="#e8c547" stroke-width="3.2" marker-end="url(#field)"/>
+  <text x="1210" y="138" font-size="22" font-style="italic" fill="#e8c547">A</text>
+  <text x="1077" y="300" font-size="19" font-style="italic" fill="#e8c547">dσ</text>
+  <path d="M1081 250 A72 72 0 0 1 1149 244" fill="none" stroke="#d4d4d4" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <text x="1127" y="229" font-size="20" font-style="italic" fill="#d4d4d4">θ</text>
+  <text x="1050" y="606" font-size="20" text-anchor="middle" fill="#d4d4d4">(A, n)dσ = |A| cos θ · dσ</text>
+  <!-- bottom takeaway -->
+  <text x="700" y="678" font-size="20" text-anchor="middle" fill="#d4d4d4">Для нормали вверх ориентированная проекция на Oxy положительна, для нормали вниз — отрицательна</text>
+</svg>

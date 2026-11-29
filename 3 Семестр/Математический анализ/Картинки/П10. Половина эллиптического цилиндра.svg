@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Georgia, 'Times New Roman', serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9aa0a6"/></marker></defs>
+<text x="400" y="40" text-anchor="middle" font-size="22" fill="#d4d4d4">Боковая поверхность над полуэллипсом L</text>
+<line x1="380" y1="340" x2="680" y2="340" stroke="#9aa0a6" stroke-width="1.5" marker-end="url(#a)"/><line x1="380" y1="340" x2="250" y2="425" stroke="#9aa0a6" stroke-width="1.5" marker-end="url(#a)"/><line x1="380" y1="340" x2="380" y2="80" stroke="#9aa0a6" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="690" y="345" fill="#9aa0a6" font-size="20" font-style="italic">x</text><text x="234" y="438" fill="#9aa0a6" font-size="20" font-style="italic">y</text><text x="371" y="70" fill="#9aa0a6" font-size="20" font-style="italic">z</text><text x="387" y="358" fill="#9aa0a6" font-size="18">O</text>
+<path d="M220 340 L220 160 C220 235 540 235 540 160 L540 340 C540 415 220 415 220 340 Z" fill="#5b9bd5" fill-opacity="0.2" stroke="none"/>
+<path d="M220 160 C220 235 540 235 540 160 M220 340 C220 415 540 415 540 340 M220 160 V340 M540 160 V340" fill="none" stroke="#5b9bd5" stroke-width="2.5"/>
+<path d="M280 208 C298 215 315 219 333 222 L333 402 C315 399 298 395 280 388 Z" fill="#ff6b7a" fill-opacity="0.25" stroke="#ff6b7a" stroke-width="2"/>
+<text x="275" y="424" font-size="21" font-style="italic" fill="#ff6b7a">dl</text><text x="335" y="309" font-size="20" font-style="italic" fill="#ff6b7a">dσ</text><text x="488" y="405" font-size="22" font-style="italic" fill="#5b9bd5">L</text><text x="553" y="256" font-size="20" font-style="italic" fill="#d4d4d4">z = 1</text><line x1="558" y1="160" x2="558" y2="340" stroke="#9aa0a6" stroke-width="1.2"/><text x="400" y="474" text-anchor="middle" font-size="22" fill="#d4d4d4">dσ = dl dz,   0 ≤ z ≤ 1</text>
+</svg>

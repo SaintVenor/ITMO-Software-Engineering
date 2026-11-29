@@ -1,0 +1,66 @@
+<svg viewBox="0 0 720 370" width="720" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arb" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <!-- ЛЕВАЯ ПАНЕЛЬ -->
+  <text x="185" y="28" text-anchor="middle" font-size="15" fill="#e2e8f0">Первый тип: правильная по Oy</text>
+
+  <line x1="50" y1="310" x2="336" y2="310" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="60" y1="318" x2="60" y2="58" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+  <text x="340" y="316" font-size="14" font-style="italic" fill="#94a3b8">x</text>
+  <text x="50" y="54" font-size="14" font-style="italic" fill="#94a3b8">y</text>
+  <text x="46" y="326" font-size="13" fill="#94a3b8">O</text>
+
+  <path d="M 120 150 Q 200 100 280 130 L 280 235 Q 200 280 120 250 Z"
+        fill="#60a5fa" fill-opacity="0.16" stroke="#60a5fa" stroke-width="2"/>
+  <text x="150" y="200" font-size="18" font-style="italic" fill="#e2e8f0">D</text>
+
+  <line x1="120" y1="250" x2="120" y2="310" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="280" y1="235" x2="280" y2="310" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="200" y1="310" x2="200" y2="262" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <line x1="200" y1="261" x2="200" y2="124" stroke="#fb7185" stroke-width="2" marker-end="url(#arb)"/>
+  <circle cx="200" cy="261" r="3.5" fill="#fb7185"/>
+  <circle cx="200" cy="120" r="3.5" fill="#fb7185"/>
+
+  <text x="248" y="99" font-size="14" font-style="italic" fill="#e2e8f0">y = φ₂(x)</text>
+  <text x="126" y="292" font-size="14" font-style="italic" fill="#e2e8f0">y = φ₁(x)</text>
+  <text x="120" y="330" text-anchor="middle" font-size="14" font-style="italic" fill="#e2e8f0">a</text>
+  <text x="280" y="330" text-anchor="middle" font-size="14" font-style="italic" fill="#e2e8f0">b</text>
+  <text x="200" y="330" text-anchor="middle" font-size="14" font-style="italic" fill="#fb7185">x</text>
+
+  <!-- ПРАВАЯ ПАНЕЛЬ -->
+  <text x="545" y="28" text-anchor="middle" font-size="15" fill="#e2e8f0">Второй тип: правильная по Ox</text>
+
+  <line x1="410" y1="310" x2="696" y2="310" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="420" y1="318" x2="420" y2="58" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar)"/>
+  <text x="700" y="316" font-size="14" font-style="italic" fill="#94a3b8">x</text>
+  <text x="410" y="54" font-size="14" font-style="italic" fill="#94a3b8">y</text>
+  <text x="406" y="326" font-size="13" fill="#94a3b8">O</text>
+
+  <path d="M 530 110 Q 650 190 600 270 L 500 270 Q 460 190 530 110 Z"
+        fill="#60a5fa" fill-opacity="0.16" stroke="#60a5fa" stroke-width="2"/>
+  <text x="548" y="235" font-size="18" font-style="italic" fill="#e2e8f0">D</text>
+
+  <line x1="530" y1="110" x2="420" y2="110" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="500" y1="270" x2="420" y2="270" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="420" y1="190" x2="486" y2="190" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <line x1="487" y1="190" x2="605" y2="190" stroke="#fb7185" stroke-width="2" marker-end="url(#arb)"/>
+  <circle cx="487" cy="190" r="3.5" fill="#fb7185"/>
+  <circle cx="607" cy="190" r="3.5" fill="#fb7185"/>
+
+  <text x="432" y="138" font-size="14" font-style="italic" fill="#e2e8f0">x = ψ₁(y)</text>
+  <text x="622" y="152" font-size="14" font-style="italic" fill="#e2e8f0">x = ψ₂(y)</text>
+  <text x="410" y="115" text-anchor="end" font-size="14" font-style="italic" fill="#e2e8f0">d</text>
+  <text x="410" y="275" text-anchor="end" font-size="14" font-style="italic" fill="#e2e8f0">c</text>
+  <text x="410" y="195" text-anchor="end" font-size="14" font-style="italic" fill="#fb7185">y</text>
+
+  <text x="360" y="358" text-anchor="middle" font-size="14" fill="#e2e8f0">Внешние пределы всегда числа, внутренние — функции внешней переменной</text>
+</svg>

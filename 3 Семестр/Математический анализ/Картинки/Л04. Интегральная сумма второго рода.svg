@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 680" width="780" height="680" font-family="Georgia, 'Times New Roman', serif">
+
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/>
+    </marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b9bd5"/>
+    </marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8c547"/>
+    </marker>
+  </defs>
+
+  <text x="390" y="48" text-anchor="middle" font-size="21" fill="#d4d4d4">Интегральная сумма второго рода</text>
+
+  <line x1="110" y1="580" x2="720" y2="580" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="110" y1="580" x2="110" y2="100" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="736" y="586" font-size="18" font-style="italic" fill="#9aa0a6">x</text>
+  <text x="96" y="90" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="86" y="600" font-size="18" fill="#9aa0a6">O</text>
+
+  <!-- ориентированная кривая -->
+  <path d="M 170 480 C 300 470 420 380 600 150" fill="none" stroke="#5b9bd5" stroke-width="2.6" marker-end="url(#blue)"/>
+  <circle cx="170" cy="480" r="4.5" fill="#5b9bd5"/>
+  <circle cx="247.4" cy="463.9" r="4" fill="#5b9bd5"/>
+  <circle cx="325.7" cy="425.8" r="4" fill="#5b9bd5"/>
+  <circle cx="522.8" cy="244.3" r="4" fill="#5b9bd5"/>
+  <text x="150" y="505" font-size="18" font-style="italic" fill="#5b9bd5">A</text>
+  <text x="612" y="148" font-size="18" font-style="italic" fill="#5b9bd5">B</text>
+  <text x="240" y="502" font-size="22" font-style="italic" fill="#5b9bd5">L</text>
+
+  <!-- поле -->
+  <line x1="247.4" y1="463.9" x2="205" y2="395" stroke="#e8c547" stroke-width="2" marker-end="url(#gold)"/>
+  <line x1="522.8" y1="244.3" x2="480" y2="175" stroke="#e8c547" stroke-width="2" marker-end="url(#gold)"/>
+  <line x1="419.1" y1="352.9" x2="377" y2="284" stroke="#e8c547" stroke-width="2.4" marker-end="url(#gold)"/>
+  <text x="368" y="272" text-anchor="end" font-size="18" font-style="italic" fill="#e8c547">F(ξ<tspan font-size="13" dy="5">k</tspan><tspan dy="-5">, η</tspan><tspan font-size="13" dy="5">k</tspan><tspan dy="-5">)</tspan></text>
+
+  <!-- хорда и её проекции -->
+  <line x1="387.1" y1="380.9" x2="452.3" y2="380.9" stroke="#ff6b7a" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <line x1="452.3" y1="380.9" x2="452.3" y2="320.8" stroke="#ff6b7a" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <line x1="387.1" y1="380.9" x2="452.3" y2="320.8" stroke="#ff6b7a" stroke-width="2.4" marker-end="url(#accent)"/>
+  <circle cx="387.1" cy="380.9" r="4.5" fill="#ff6b7a"/>
+  <circle cx="452.3" cy="320.8" r="4.5" fill="#ff6b7a"/>
+  <circle cx="419.1" cy="352.9" r="4.5" fill="#ff6b7a"/>
+
+  <text x="372" y="398" text-anchor="end" font-size="18" font-style="italic" fill="#ff6b7a">M<tspan font-size="13" dy="5">k−1</tspan></text>
+  <text x="464" y="312" font-size="18" font-style="italic" fill="#ff6b7a">M<tspan font-size="13" dy="5">k</tspan></text>
+  <text x="420" y="404" text-anchor="middle" font-size="17" font-style="italic" fill="#ff6b7a">Δx<tspan font-size="12" dy="5">k</tspan></text>
+  <text x="462" y="360" font-size="17" font-style="italic" fill="#ff6b7a">Δy<tspan font-size="12" dy="5">k</tspan></text>
+
+  <text x="390" y="640" text-anchor="middle" font-size="17" fill="#d4d4d4">Δx<tspan font-size="12" dy="5">k</tspan><tspan dy="-5">, Δy</tspan><tspan font-size="12" dy="5">k</tspan><tspan dy="-5"> — проекции хорды со знаком; при обходе от B к A знаки меняются</tspan></text>
+
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" width="820" height="520" font-family="Georgia, 'Times New Roman', serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9aa0a6"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#e8c547"/></marker></defs>
+<text x="410" y="42" text-anchor="middle" font-size="23" fill="#d4d4d4">Элемент поверхности и его проекция</text>
+<path d="M165 385 L530 385 L655 300 L290 300 Z" fill="#5b9bd5" fill-opacity="0.12" stroke="#5b9bd5" stroke-width="1.5"/>
+<line x1="205" y1="372" x2="660" y2="372" stroke="#9aa0a6" stroke-width="1.5" marker-end="url(#a)"/><line x1="205" y1="372" x2="345" y2="277" stroke="#9aa0a6" stroke-width="1.5" marker-end="url(#a)"/><line x1="205" y1="372" x2="205" y2="75" stroke="#9aa0a6" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="672" y="378" font-size="20" font-style="italic" fill="#9aa0a6">x</text><text x="353" y="275" font-size="20" font-style="italic" fill="#9aa0a6">y</text><text x="195" y="67" font-size="20" font-style="italic" fill="#9aa0a6">z</text><text x="183" y="395" font-size="19" fill="#9aa0a6">O</text>
+<path d="M305 350 L485 350 L550 306 L370 306 Z" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.5"/>
+<path d="M305 252 L485 198 L550 154 L370 208 Z" fill="#e8c547" fill-opacity="0.25" stroke="#e8c547" stroke-width="2.6"/>
+<path d="M305 252 V350 M485 198 V350 M550 154 V306 M370 208 V306" fill="none" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="427.5" y1="203" x2="427.5" y2="79" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="427.5" y1="203" x2="386" y2="82" stroke="#e8c547" stroke-width="2.5" marker-end="url(#n)"/>
+<path d="M427.5 160 Q420 160 414 163" fill="none" stroke="#d4d4d4" stroke-width="1.4"/><text x="401" y="153" font-size="21" font-style="italic" fill="#d4d4d4">γ</text><text x="366" y="82" font-size="22" font-style="italic" fill="#e8c547">N</text>
+<text x="565" y="175" font-size="22" font-style="italic" fill="#e8c547">dσ</text><text x="561" y="324" font-size="20" font-style="italic" fill="#5b9bd5">dx dy</text>
+<text x="410" y="450" text-anchor="middle" font-size="23" fill="#d4d4d4">dx dy = |cos γ| dσ</text><text x="410" y="482" text-anchor="middle" font-size="16" fill="#9aa0a6">Нормаль перпендикулярна поверхности в пространстве</text>
+</svg>
+

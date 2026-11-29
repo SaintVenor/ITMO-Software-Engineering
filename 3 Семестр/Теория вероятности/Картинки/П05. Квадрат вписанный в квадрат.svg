@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440" font-family="Georgia, 'Times New Roman', serif">
+
+  <text x="410" y="40" text-anchor="middle" font-size="21" fill="#d4d4d4">Разбиение квадрата на пять частей</text>
+
+  <!-- большой квадрат: пространство исходов -->
+  <rect x="80" y="80" width="300" height="300" fill="none" stroke="#9aa0a6" stroke-width="2"/>
+
+  <!-- угловые треугольники -->
+  <polygon points="80,80 230,80 80,230" fill="#e8c547" fill-opacity="0.18" stroke="#e8c547" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="230,80 380,80 380,230" fill="#e8c547" fill-opacity="0.18" stroke="#e8c547" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="380,230 380,380 230,380" fill="#e8c547" fill-opacity="0.18" stroke="#e8c547" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="230,380 80,380 80,230" fill="#e8c547" fill-opacity="0.18" stroke="#e8c547" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- малый квадрат -->
+  <polygon points="230,80 380,230 230,380 80,230" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- подписи частей -->
+  <text x="230" y="238" text-anchor="middle" font-size="24" font-style="italic" fill="#5b9bd5">M</text>
+  <text x="138" y="146" text-anchor="middle" font-size="18" font-style="italic" fill="#e8c547">T<tspan font-size="13" dy="5">1</tspan></text>
+  <text x="322" y="146" text-anchor="middle" font-size="18" font-style="italic" fill="#e8c547">T<tspan font-size="13" dy="5">2</tspan></text>
+  <text x="322" y="330" text-anchor="middle" font-size="18" font-style="italic" fill="#e8c547">T<tspan font-size="13" dy="5">3</tspan></text>
+  <text x="138" y="330" text-anchor="middle" font-size="18" font-style="italic" fill="#e8c547">T<tspan font-size="13" dy="5">4</tspan></text>
+
+  <!-- пример исхода пункта б -->
+  <circle cx="198" cy="196" r="5" fill="#ff6b7a"/>
+  <circle cx="268" cy="276" r="5" fill="#ff6b7a"/>
+  <circle cx="102" cy="104" r="5" fill="#ff6b7a"/>
+  <circle cx="358" cy="104" r="5" fill="#ff6b7a"/>
+  <circle cx="358" cy="356" r="5" fill="#ff6b7a"/>
+  <circle cx="102" cy="356" r="5" fill="#ff6b7a"/>
+
+  <!-- сторона -->
+  <text x="230" y="408" text-anchor="middle" font-size="18" font-style="italic" fill="#9aa0a6">a</text>
+  <text x="58" y="235" text-anchor="middle" font-size="18" font-style="italic" fill="#9aa0a6">a</text>
+
+  <!-- пояснения -->
+  <text x="430" y="140" font-size="18" fill="#9aa0a6">Большой квадрат: площадь <tspan font-style="italic">a</tspan><tspan font-size="13" dy="-7">2</tspan></text>
+  <text x="430" y="190" font-size="18" fill="#5b9bd5">Малый квадрат <tspan font-style="italic">M</tspan>: площадь <tspan font-style="italic">a</tspan><tspan font-size="13" dy="-7">2</tspan><tspan dy="7">/2,</tspan></text>
+  <text x="454" y="216" font-size="18" fill="#5b9bd5">вероятность 1/2</text>
+  <text x="430" y="266" font-size="18" fill="#e8c547">Треугольник <tspan font-style="italic">T</tspan><tspan font-size="13" dy="5" font-style="italic">i</tspan><tspan dy="-5">: площадь </tspan><tspan font-style="italic">a</tspan><tspan font-size="13" dy="-7">2</tspan><tspan dy="7">/8,</tspan></text>
+  <text x="454" y="292" font-size="18" fill="#e8c547">вероятность 1/8</text>
+  <text x="430" y="342" font-size="18" fill="#ff6b7a">Исход пункта б): две точки в <tspan font-style="italic">M</tspan>,</text>
+  <text x="454" y="368" font-size="18" fill="#ff6b7a">по одной в каждом треугольнике</text>
+
+</svg>

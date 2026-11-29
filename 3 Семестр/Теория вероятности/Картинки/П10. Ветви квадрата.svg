@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 700" width="820" height="700" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+  </defs>
+  <text x="410" y="40" text-anchor="middle" font-size="21" fill="#d4d4d4">Прообраз уровня при &#951; = &#958;&#178;, &#958; &#8712; U(&#8722;1, 2)</text>
+  <line x1="60" y1="590" x2="760" y2="590" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="360" y1="590" x2="360" y2="110" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="774" y="596" font-size="18" font-style="italic" fill="#9aa0a6">t</text>
+  <text x="344" y="100" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="338" y="612" font-size="18" fill="#9aa0a6">O</text>
+  <line x1="210" y1="590" x2="210" y2="160.0" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <line x1="660" y1="590" x2="660" y2="190" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <line x1="210" y1="490" x2="700" y2="490" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <line x1="360" y1="190" x2="660" y2="190" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <text x="210" y="616" text-anchor="middle" font-size="18" fill="#9aa0a6">&#8722;1</text>
+  <text x="510" y="616" text-anchor="middle" font-size="18" fill="#9aa0a6">1</text>
+  <text x="660" y="616" text-anchor="middle" font-size="18" fill="#9aa0a6">2</text>
+  <line x1="510" y1="585" x2="510" y2="595" stroke="#9aa0a6" stroke-width="1.6"/>
+  <text x="368" y="482" font-size="18" fill="#9aa0a6">1</text>
+  <text x="368" y="182" font-size="18" fill="#9aa0a6">4</text>
+  <path d="M 112.5 317.8 L 117.4 328.4 L 122.2 338.8 L 127.1 349.0 L 132.0 359.0 L 136.9 368.7 L 141.8 378.3 L 146.6 387.6 L 151.5 396.8 L 156.4 405.7 L 161.2 414.4 L 166.1 422.9 L 171.0 431.2 L 175.9 439.3 L 180.8 447.2 L 185.6 454.9 L 190.5 462.3 L 195.4 469.5 L 200.2 476.6 L 205.1 483.4 L 210.0 490.0" fill="none" stroke="#9aa0a6" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <path d="M 210.0 490.0 L 217.5 499.8 L 225.0 509.0 L 232.5 517.8 L 240.0 526.0 L 247.5 533.8 L 255.0 541.0 L 262.5 547.8 L 270.0 554.0 L 277.5 559.8 L 285.0 565.0 L 292.5 569.8 L 300.0 574.0 L 307.5 577.8 L 315.0 581.0 L 322.5 583.8 L 330.0 586.0 L 337.5 587.8 L 345.0 589.0 L 352.5 589.8 L 360.0 590.0 L 367.5 589.8 L 375.0 589.0 L 382.5 587.8 L 390.0 586.0 L 397.5 583.8 L 405.0 581.0 L 412.5 577.8 L 420.0 574.0 L 427.5 569.8 L 435.0 565.0 L 442.5 559.8 L 450.0 554.0 L 457.5 547.8 L 465.0 541.0 L 472.5 533.8 L 480.0 526.0 L 487.5 517.8 L 495.0 509.0 L 502.5 499.8 L 510.0 490.0 L 517.5 479.8 L 525.0 469.0 L 532.5 457.8 L 540.0 446.0 L 547.5 433.8 L 555.0 421.0 L 562.5 407.8 L 570.0 394.0 L 577.5 379.7 L 585.0 365.0 L 592.5 349.8 L 600.0 334.0 L 607.5 317.8 L 615.0 301.0 L 622.5 283.8 L 630.0 266.0 L 637.5 247.7 L 645.0 229.0 L 652.5 209.7 L 660.0 190.0" fill="none" stroke="#5b9bd5" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="610.5" y="250.0" text-anchor="end" font-size="20" font-style="italic" fill="#5b9bd5">y = t&#178;</text>
+  <text x="217.5" y="435.0" font-size="17" font-style="italic" fill="#5b9bd5">h<tspan font-size="12" dy="5">1</tspan><tspan dy="-5">(y) = &#8722;&#8730;y</tspan></text>
+  <text x="423.0" y="370.0" font-size="17" font-style="italic" fill="#5b9bd5">h<tspan font-size="12" dy="5">2</tspan><tspan dy="-5">(y) = &#8730;y</tspan></text>
+  <line x1="210" y1="526.0" x2="660" y2="526.0" stroke="#ff6b7a" stroke-width="2"/>
+  <line x1="240.0" y1="526.0" x2="240.0" y2="590" stroke="#ff6b7a" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="480.0" y1="526.0" x2="480.0" y2="590" stroke="#ff6b7a" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <circle cx="240.0" cy="526.0" r="4.5" fill="#ff6b7a"/>
+  <circle cx="480.0" cy="526.0" r="4.5" fill="#ff6b7a"/>
+  <circle cx="240.0" cy="590" r="4" fill="#ff6b7a"/>
+  <circle cx="480.0" cy="590" r="4" fill="#ff6b7a"/>
+  <text x="240.0" y="640" text-anchor="middle" font-size="17" font-style="italic" fill="#ff6b7a">&#8722;&#8730;y<tspan font-size="12" dy="5">0</tspan></text>
+  <text x="480.0" y="640" text-anchor="middle" font-size="17" font-style="italic" fill="#ff6b7a">&#8730;y<tspan font-size="12" dy="5">0</tspan></text>
+  <text x="670" y="532.0" font-size="18" font-style="italic" fill="#ff6b7a">y<tspan font-size="13" dy="5">0</tspan></text>
+  <line x1="120.0" y1="334.0" x2="660" y2="334.0" stroke="#e8c547" stroke-width="2"/>
+  <line x1="600.0" y1="334.0" x2="600.0" y2="590" stroke="#e8c547" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <circle cx="600.0" cy="334.0" r="4.5" fill="#e8c547"/>
+  <circle cx="600.0" cy="590" r="4" fill="#e8c547"/>
+  <circle cx="120.0" cy="334.0" r="5" fill="none" stroke="#e8c547" stroke-width="1.8"/>
+  <text x="600.0" y="640" text-anchor="middle" font-size="17" font-style="italic" fill="#e8c547">&#8730;y<tspan font-size="12" dy="5">1</tspan></text>
+  <text x="120.0" y="320.0" text-anchor="middle" font-size="17" font-style="italic" fill="#e8c547">&#8722;&#8730;y<tspan font-size="12" dy="5">1</tspan></text>
+  <text x="670" y="340.0" font-size="18" font-style="italic" fill="#e8c547">y<tspan font-size="13" dy="5">1</tspan></text>
+  <text x="410" y="680" text-anchor="middle" font-size="18" fill="#d4d4d4">При 0 &lt; y &lt; 1 работают обе ветви, при 1 &lt; y &lt; 4 прообраз &#8722;&#8730;y выходит за &#8722;1</text>
+</svg>

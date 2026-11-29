@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650" style="font-family:Georgia,'Times New Roman',serif">
+  <title>Сравнение двух путей и выбор координатной ломаной</title>
+  <desc>Слева два пути из A в B ограничивают область G. Обратный проход по второму пути замыкает контур. Справа путь из M0 в M разбит на горизонтальное и вертикальное звенья.</desc>
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" style="fill:#9aa0a6"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" style="fill:#5b9bd5"/></marker>
+    <marker id="yellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" style="fill:#e8c547"/></marker>
+    <marker id="pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" style="fill:#ff6b7a"/></marker>
+  </defs>
+  <text x="350" y="48" text-anchor="middle" style="font-size:23px;fill:#d4d4d4">Разность интегралов — замкнутый обход</text>
+  <path d="M90 510H645 M90 510V115" style="fill:none;stroke:#9aa0a6;stroke-width:1.6;marker-end:url(#axis)"/>
+  <path d="M590 510H645" style="fill:none;stroke:#9aa0a6;stroke-width:1.6;marker-end:url(#axis)"/>
+  <text x="657" y="516" style="font-size:21px;font-style:italic;fill:#9aa0a6">x</text>
+  <text x="78" y="103" style="font-size:21px;font-style:italic;fill:#9aa0a6">y</text>
+  <text x="65" y="535" style="font-size:21px;fill:#9aa0a6">O</text>
+  <path d="M165 410C320 490 445 382 570 230C425 145 260 175 165 410Z" style="fill:#5b9bd5;fill-opacity:0.25;stroke:none"/>
+  <path d="M165 410C320 490 445 382 570 230" style="fill:none;stroke:#5b9bd5;stroke-width:3"/>
+  <path d="M165 410C260 175 425 145 570 230" style="fill:none;stroke:#e8c547;stroke-width:3"/>
+  <path d="M378.75 407C392 399.8 405.1 391.44 418.08 382.064" style="fill:none;stroke:#5b9bd5;stroke-width:2.7;marker-end:url(#blue)"/>
+  <path d="M348.75 200C363 194.75 377 191.58 392.16 188.96" style="fill:none;stroke:#e8c547;stroke-width:2.7;marker-end:url(#yellow)"/>
+  <circle cx="165" cy="410" r="5" style="fill:#d4d4d4"/>
+  <circle cx="570" cy="230" r="5" style="fill:#d4d4d4"/>
+  <text x="140" y="440" style="font-size:25px;font-style:italic;fill:#d4d4d4">A</text>
+  <text x="582" y="230" style="font-size:25px;font-style:italic;fill:#d4d4d4">B</text>
+  <text x="369" y="334" style="font-size:32px;font-style:italic;fill:#5b9bd5">G</text>
+  <text x="452" y="380" style="font-size:24px;font-style:italic;fill:#5b9bd5">L₁</text>
+  <text x="262" y="171" style="font-size:24px;font-style:italic;fill:#e8c547">L₂</text>
+  <text x="350" y="560" text-anchor="middle" style="font-size:21px;fill:#d4d4d4">Оба пути направлены от A к B</text>
+  <text x="350" y="601" text-anchor="middle" style="font-size:23px;font-style:italic;fill:#d4d4d4">∮<tspan style="font-size:15px" dy="6">C</tspan><tspan dy="-6"> ω = ∫</tspan><tspan style="font-size:15px" dy="6">L₁</tspan><tspan dy="-6"> ω − ∫</tspan><tspan style="font-size:15px" dy="6">L₂</tspan><tspan dy="-6"> ω</tspan></text>
+  <path d="M700 90V605" style="fill:none;stroke:#9aa0a6;stroke-width:1;stroke-dasharray:4 8;stroke-opacity:0.45"/>
+  <text x="1050" y="48" text-anchor="middle" style="font-size:23px;fill:#d4d4d4">Удобный путь для восстановления U</text>
+  <path d="M795 510H1320" style="fill:none;stroke:#9aa0a6;stroke-width:1.6;marker-end:url(#axis)"/>
+  <path d="M795 510V115" style="fill:none;stroke:#9aa0a6;stroke-width:1.6;marker-end:url(#axis)"/>
+  <text x="1332" y="516" style="font-size:21px;font-style:italic;fill:#9aa0a6">x</text>
+  <text x="783" y="103" style="font-size:21px;font-style:italic;fill:#9aa0a6">y</text>
+  <text x="770" y="535" style="font-size:21px;fill:#9aa0a6">O</text>
+  <path d="M875 420V510 M1200 205V510 M795 420H875 M795 205H1200 M875 420V205" style="fill:none;stroke:#9aa0a6;stroke-width:1.2;stroke-dasharray:5 6"/>
+  <path d="M875 420H1200V205" style="fill:none;stroke:#ff6b7a;stroke-width:3;stroke-linejoin:round"/>
+  <path d="M995 420H1070" style="fill:none;stroke:#ff6b7a;stroke-width:3;marker-end:url(#pink)"/>
+  <path d="M1200 340V280" style="fill:none;stroke:#ff6b7a;stroke-width:3;marker-end:url(#pink)"/>
+  <path d="M1184 420V404H1200" style="fill:none;stroke:#9aa0a6;stroke-width:1.2"/>
+  <circle cx="875" cy="420" r="4.5" style="fill:#ff6b7a"/>
+  <circle cx="1200" cy="420" r="4.5" style="fill:#ff6b7a"/>
+  <circle cx="1200" cy="205" r="4.5" style="fill:#ff6b7a"/>
+  <text x="853" y="397" style="font-size:24px;font-style:italic;fill:#ff6b7a">M₀</text>
+  <text x="1216" y="442" style="font-size:24px;font-style:italic;fill:#ff6b7a">K</text>
+  <text x="1216" y="202" style="font-size:24px;font-style:italic;fill:#ff6b7a">M</text>
+  <text x="875" y="539" text-anchor="middle" style="font-size:20px;font-style:italic;fill:#9aa0a6">x₀</text>
+  <text x="1200" y="539" text-anchor="middle" style="font-size:20px;font-style:italic;fill:#ff6b7a">x</text>
+  <text x="778" y="426" text-anchor="end" style="font-size:20px;font-style:italic;fill:#9aa0a6">y₀</text>
+  <text x="778" y="211" text-anchor="end" style="font-size:20px;font-style:italic;fill:#ff6b7a">y</text>
+  <text x="1035" y="391" text-anchor="middle" style="font-size:21px;fill:#ff6b7a">y = y₀, dy = 0</text>
+  <text x="1176" y="300" text-anchor="end" style="font-size:21px;fill:#ff6b7a">x = const</text>
+  <text x="1176" y="329" text-anchor="end" style="font-size:21px;fill:#ff6b7a">dx = 0</text>
+  <text x="1050" y="590" text-anchor="middle" style="font-size:22px;fill:#d4d4d4">По горизонтали — P dx, по вертикали — Q dy</text>
+</svg>

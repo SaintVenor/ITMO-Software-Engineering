@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e0b84a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="520" fill="#1e1f22"/>
+  <g stroke="#e0b84a" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="150" y1="300" x2="150" y2="133"/>
+    <line x1="240" y1="300" x2="378" y2="133"/>
+    <line x1="340" y1="350" x2="263" y2="350"/>
+    <line x1="560" y1="345" x2="637" y2="345"/>
+    <line x1="640" y1="98" x2="563" y2="98"/>
+    <line x1="750" y1="178" x2="750" y2="297"/>
+  </g>
+  <g fill="#c9a640" font-size="12">
+    <text x="158" y="220">customer_id</text>
+    <text x="318" y="240">store_id</text>
+    <text x="268" y="342">order_id</text>
+    <text x="562" y="366">product_id</text>
+    <text x="568" y="90">store_id</text>
+    <text x="758" y="245">product_id</text>
+  </g>
+  <g id="boxes">
+    <!-- dim_customers -->
+    <rect x="40" y="40" width="220" height="90" rx="4" fill="#2b2d31" stroke="#3d7fd6" stroke-width="2"/>
+    <rect x="40" y="40" width="220" height="30" rx="4" fill="#26466e"/>
+    <text x="150" y="61" text-anchor="middle" fill="#ffffff" font-weight="bold">dim_customers</text>
+    <text x="52" y="94" fill="#ffffff" font-weight="bold">customer_id  PK</text>
+    <text x="52" y="118" fill="#8a8f98">…</text>
+    <!-- dim_stores -->
+    <rect x="340" y="40" width="220" height="90" rx="4" fill="#2b2d31" stroke="#3d7fd6" stroke-width="2"/>
+    <rect x="340" y="40" width="220" height="30" rx="4" fill="#26466e"/>
+    <text x="450" y="61" text-anchor="middle" fill="#ffffff" font-weight="bold">dim_stores</text>
+    <text x="352" y="94" fill="#ffffff" font-weight="bold">store_id  PK</text>
+    <text x="352" y="118" fill="#8a8f98">…</text>
+    <!-- fact_inventory_snapshots -->
+    <rect x="640" y="40" width="230" height="138" rx="4" fill="#2b2d31" stroke="#d6873d" stroke-width="2"/>
+    <rect x="640" y="40" width="230" height="30" rx="4" fill="#6e4426"/>
+    <text x="755" y="61" text-anchor="middle" fill="#ffffff" font-weight="bold">fact_inventory_snapshots</text>
+    <text x="652" y="94" fill="#d0d3d8">snapshot_date</text>
+    <text x="652" y="118" fill="#e0b84a">store_id  FK</text>
+    <text x="652" y="142" fill="#e0b84a">product_id  FK</text>
+    <text x="652" y="166" fill="#8a8f98">…</text>
+    <!-- fact_orders -->
+    <rect x="40" y="300" width="220" height="162" rx="4" fill="#2b2d31" stroke="#d6873d" stroke-width="2"/>
+    <rect x="40" y="300" width="220" height="30" rx="4" fill="#6e4426"/>
+    <text x="150" y="321" text-anchor="middle" fill="#ffffff" font-weight="bold">fact_orders</text>
+    <text x="52" y="354" fill="#ffffff" font-weight="bold">order_id  UK</text>
+    <text x="52" y="378" fill="#d0d3d8">order_date</text>
+    <text x="52" y="402" fill="#e0b84a">customer_id  FK</text>
+    <text x="52" y="426" fill="#e0b84a">store_id  FK</text>
+    <text x="52" y="450" fill="#8a8f98">…</text>
+    <!-- fact_order_items -->
+    <rect x="340" y="300" width="220" height="138" rx="4" fill="#2b2d31" stroke="#d6873d" stroke-width="2"/>
+    <rect x="340" y="300" width="220" height="30" rx="4" fill="#6e4426"/>
+    <text x="450" y="321" text-anchor="middle" fill="#ffffff" font-weight="bold">fact_order_items</text>
+    <text x="352" y="354" fill="#e0b84a">order_id  FK</text>
+    <text x="352" y="378" fill="#d0d3d8">line_no</text>
+    <text x="352" y="402" fill="#e0b84a">product_id  FK</text>
+    <text x="352" y="426" fill="#8a8f98">…</text>
+    <!-- dim_products -->
+    <rect x="640" y="300" width="230" height="90" rx="4" fill="#2b2d31" stroke="#3d7fd6" stroke-width="2"/>
+    <rect x="640" y="300" width="230" height="30" rx="4" fill="#26466e"/>
+    <text x="755" y="321" text-anchor="middle" fill="#ffffff" font-weight="bold">dim_products</text>
+    <text x="652" y="354" fill="#ffffff" font-weight="bold">product_id  PK</text>
+    <text x="652" y="378" fill="#8a8f98">…</text>
+  </g>
+  <g font-size="12" fill="#8a8f98">
+    <rect x="40" y="488" width="14" height="14" fill="#26466e" stroke="#3d7fd6"/><text x="60" y="500">dim — справочник</text>
+    <rect x="220" y="488" width="14" height="14" fill="#6e4426" stroke="#d6873d"/><text x="240" y="500">fact — события</text>
+    <text x="390" y="500">стрелка: от ссылающейся колонки (многие) к id справочника (один)</text>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 660" width="1400" height="660" font-family="Georgia, 'Times New Roman', serif">
+<defs>
+<marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/></marker>
+<marker id="section" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/></marker>
+</defs>
+<text x="350" y="48" text-anchor="middle" font-size="23" fill="#d4d4d4">Вертикальное сечение: интегрируем по y</text>
+<line x1="110" y1="485" x2="650" y2="485" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+<line x1="110" y1="485" x2="110" y2="125" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+<text x="662" y="491" font-size="20" font-style="italic" fill="#9aa0a6">x</text>
+<text x="95" y="112" font-size="20" font-style="italic" fill="#9aa0a6">y</text>
+<path d="M 110 485 L 110 185 L 590 485 Z" fill="#5b9bd5" fill-opacity="0.20" stroke="#5b9bd5" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="82" y="511" font-size="20" fill="#9aa0a6">O</text>
+<text x="82" y="178" font-size="20" font-style="italic" fill="#5b9bd5">A</text>
+<text x="595" y="511" font-size="20" font-style="italic" fill="#5b9bd5">B</text>
+<text x="89" y="191" font-size="18" fill="#9aa0a6">1</text>
+<text x="586" y="537" font-size="18" fill="#9aa0a6">2</text>
+<text x="208" y="375" font-size="26" font-style="italic" fill="#5b9bd5">T</text>
+<text x="345" y="281" font-size="20" font-style="italic" fill="#5b9bd5">y = 1 − x/2</text>
+<line x1="302" y1="478" x2="302" y2="312" stroke="#ff6b7a" stroke-width="2.4" marker-start="url(#section)" marker-end="url(#section)"/>
+<circle cx="302" cy="485" r="4" fill="#ff6b7a"/>
+<circle cx="302" cy="305" r="4" fill="#ff6b7a"/>
+<text x="302" y="518" text-anchor="middle" font-size="20" font-style="italic" fill="#ff6b7a">x</text>
+<text x="320" y="411" font-size="21" font-style="italic" fill="#ff6b7a">1 − x/2</text>
+<text x="350" y="580" text-anchor="middle" font-size="22" fill="#d4d4d4">f<tspan baseline-shift="sub" font-size="16">ξ</tspan><tspan font-style="italic">(x)</tspan> = длина сечения = 1 − x/2</text>
+<text x="1050" y="48" text-anchor="middle" font-size="23" fill="#d4d4d4">Горизонтальное сечение: интегрируем по x</text>
+<line x1="810" y1="485" x2="1350" y2="485" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+<line x1="810" y1="485" x2="810" y2="125" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+<text x="1362" y="491" font-size="20" font-style="italic" fill="#9aa0a6">x</text>
+<text x="795" y="112" font-size="20" font-style="italic" fill="#9aa0a6">y</text>
+<path d="M 810 485 L 810 185 L 1290 485 Z" fill="#5b9bd5" fill-opacity="0.20" stroke="#5b9bd5" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="782" y="511" font-size="20" fill="#9aa0a6">O</text>
+<text x="782" y="178" font-size="20" font-style="italic" fill="#5b9bd5">A</text>
+<text x="1295" y="511" font-size="20" font-style="italic" fill="#5b9bd5">B</text>
+<text x="789" y="191" font-size="18" fill="#9aa0a6">1</text>
+<text x="1286" y="537" font-size="18" fill="#9aa0a6">2</text>
+<text x="905" y="425" font-size="26" font-style="italic" fill="#5b9bd5">T</text>
+<text x="1040" y="281" font-size="20" font-style="italic" fill="#5b9bd5">x = 2(1 − y)</text>
+<line x1="817" y1="365" x2="1091" y2="365" stroke="#ff6b7a" stroke-width="2.4" marker-start="url(#section)" marker-end="url(#section)"/>
+<circle cx="810" cy="365" r="4" fill="#ff6b7a"/>
+<circle cx="1098" cy="365" r="4" fill="#ff6b7a"/>
+<text x="790" y="372" text-anchor="end" font-size="20" font-style="italic" fill="#ff6b7a">y</text>
+<text x="950" y="346" text-anchor="middle" font-size="21" font-style="italic" fill="#ff6b7a">2(1 − y)</text>
+<text x="1050" y="580" text-anchor="middle" font-size="22" fill="#d4d4d4">f<tspan baseline-shift="sub" font-size="16">η</tspan><tspan font-style="italic">(y)</tspan> = длина сечения = 2(1 − y)</text>
+<text x="700" y="635" text-anchor="middle" font-size="21" fill="#d4d4d4">Площадь треугольника равна 1, совместная плотность внутри него равна 1</text>
+</svg>

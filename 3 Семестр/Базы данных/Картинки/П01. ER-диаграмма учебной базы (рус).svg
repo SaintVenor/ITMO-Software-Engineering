@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1540 1160" width="1540" height="1160" xmlns:c2pa="http://c2pa.org/manifest"><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1YjZjZDdhYy1lNDczLTQ1YzctOWRmZC1iMTFiNjJhMmFkMGIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEZTPdYJ2Eugh7ml/LBLutIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3MzI0M2MwOS1iYmZlLTQwYzQtYjc5Yy05ZGVmZWNiYmI2ZTFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoTY7ujfVsAWZEF6qEso90dAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggU4nQ9wxeo443Xs/aYQYsEaUW9p/XdDZwqA3J5Mc9ZuqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMl2tTvaAZZ50LlUVyFMswUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRNAAAAAAAAAAAAAAAAAGRoYXNoWCB//1+iwHGIM94H+cHkr794iw2IIqP2rzC8Q/MszB2twWRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBiaZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjViNmNkN2FjLWU0NzMtNDVjNy05ZGZkLWIxMWI2MmEyYWQwYi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjgzMmFhNTcxLTA0MzItNDk1MS05Mjc4LWRkMDhmNzRhZmUwYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBTidD3DF6jjjdez9phBiwRpRb2n9d0NnCoDcnkxz1m6qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgggueb5bLvjNCjhmftF9MqFuUDneOuZ+zEHwI8X6+pbBqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgghEzEdo1pJEAFqfVM8EiQTFmwATlr6N9YqlQefZFMSBN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCcLpP3DXVGArFWHkj3NikKd0iuH02LamcyjZtCrTHoclzuXYY59v+k7y3eIfISrQTM+5MVI6/OmQX4KZzhAz0I=</c2pa:manifest></metadata>
+<rect x="0" y="0" width="1540" height="1160" fill="#1b1d21"/>
+<path d="M370,140 L410,140" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="381" y1="133" x2="381" y2="147" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="399" y1="147" x2="399" y2="133" stroke="#6f7883" stroke-width="1.6"/>
+<text x="390" y="132" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:1</text>
+<path d="M370,460 L410,460" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="381" y1="453" x2="381" y2="467" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="397" y1="460" x2="410" y2="467" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="397" y1="460" x2="410" y2="453" stroke="#6f7883" stroke-width="1.4"/>
+<text x="390" y="452" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M370,790 L410,790" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="381" y1="783" x2="381" y2="797" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="397" y1="790" x2="410" y2="797" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="397" y1="790" x2="410" y2="783" stroke="#6f7883" stroke-width="1.4"/>
+<text x="390" y="782" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M740,790 L780,790" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="751" y1="783" x2="751" y2="797" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="767" y1="790" x2="780" y2="797" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="767" y1="790" x2="780" y2="783" stroke="#6f7883" stroke-width="1.4"/>
+<text x="760" y="782" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M740,180 L850,180 L850,340" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="751" y1="173" x2="751" y2="187" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="850" y1="327" x2="843" y2="340" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="850" y1="327" x2="857" y2="340" stroke="#6f7883" stroke-width="1.4"/>
+<text x="866" y="300" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M740,460 L780,460" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="751" y1="453" x2="751" y2="467" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="767" y1="460" x2="780" y2="467" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="767" y1="460" x2="780" y2="453" stroke="#6f7883" stroke-width="1.4"/>
+<text x="760" y="452" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M1110,420 L1150,420" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="1121" y1="413" x2="1121" y2="427" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="1137" y1="420" x2="1150" y2="427" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="1137" y1="420" x2="1150" y2="413" stroke="#6f7883" stroke-width="1.4"/>
+<text x="1130" y="412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M1110,760 L1130,760 L1130,500 L1150,500" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="1121" y1="753" x2="1121" y2="767" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="1137" y1="500" x2="1150" y2="507" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="1137" y1="500" x2="1150" y2="493" stroke="#6f7883" stroke-width="1.4"/>
+<text x="1130" y="478" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M1110,850 L1150,850" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="1121" y1="843" x2="1121" y2="857" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="1137" y1="850" x2="1150" y2="857" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="1137" y1="850" x2="1150" y2="843" stroke="#6f7883" stroke-width="1.4"/>
+<text x="1130" y="842" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M350,642 L350,690 L760,690 L760,1100 L1305,1100 L1305,956" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="357" y1="653" x2="343" y2="653" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="1305" y1="969" x2="1312" y2="956" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="1305" y1="969" x2="1298" y2="956" stroke="#6f7883" stroke-width="1.4"/>
+<text x="1325" y="1030" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<g>
+<rect x="40" y="30" width="330" height="236" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M40 80 v-43 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v43 z" fill="#3a3122"/>
+<line x1="40" y1="80" x2="370" y2="80" stroke="#d8a657" stroke-width="1.2" opacity="0.75"/>
+<text x="52" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#d8a657">Человек</text>
+<text x="52" y="69" font-family="Consolas, monospace" font-size="10" fill="#8b939d">person.person</text>
+<text x="51" y="95" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="75" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e0b955">id человека</text>
+<text x="359" y="95" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">personid</text>
+<text x="75" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">имя</text>
+<text x="359" y="117" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">firstname</text>
+<text x="75" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">отчество</text>
+<text x="359" y="139" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">middlename  NULL</text>
+<text x="75" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">фамилия</text>
+<text x="359" y="161" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">lastname</text>
+<text x="75" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">почта</text>
+<text x="359" y="183" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">emailaddress  NULL</text>
+<text x="75" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">телефон</text>
+<text x="359" y="205" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">phone  NULL</text>
+<text x="75" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">глобальный id строки</text>
+<text x="359" y="227" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">rowguid</text>
+<text x="75" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">дата изменения</text>
+<text x="359" y="249" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">modifieddate</text>
+</g>
+<g>
+<rect x="410" y="30" width="330" height="236" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M410 80 v-43 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v43 z" fill="#1e2f45"/>
+<line x1="410" y1="80" x2="740" y2="80" stroke="#6fa8dc" stroke-width="1.2" opacity="0.75"/>
+<text x="422" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6fa8dc">Клиент</text>
+<text x="422" y="69" font-family="Consolas, monospace" font-size="10" fill="#8b939d">sales.customer</text>
+<text x="421" y="95" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="445" y="95" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e0b955">id клиента</text>
+<text x="729" y="95" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">customerid</text>
+<text x="421" y="117" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="445" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7aa2f7">id человека</text>
+<text x="729" y="117" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">personid  NULL</text>
+<text x="445" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">тип клиента (R/W)</text>
+<text x="729" y="139" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">customertype</text>
+<text x="445" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">номер счёта</text>
+<text x="729" y="161" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">accountnumber</text>
+<text x="445" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">активен</text>
+<text x="729" y="183" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">isactive</text>
+<text x="445" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">дата создания</text>
+<text x="729" y="205" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">createdat</text>
+<text x="445" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">глобальный id строки</text>
+<text x="729" y="227" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">rowguid</text>
+<text x="445" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">дата изменения</text>
+<text x="729" y="249" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">modifieddate</text>
+</g>
+<g>
+<rect x="40" y="340" width="330" height="302" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M40 390 v-43 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v43 z" fill="#1e2f45"/>
+<line x1="40" y1="390" x2="370" y2="390" stroke="#6fa8dc" stroke-width="1.2" opacity="0.75"/>
+<text x="52" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6fa8dc">Магазин</text>
+<text x="52" y="379" font-family="Consolas, monospace" font-size="10" fill="#8b939d">sales.store</text>
+<text x="51" y="405" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="75" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e0b955">id магазина</text>
+<text x="359" y="405" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">storeid</text>
+<text x="75" y="427" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">название</text>
+<text x="359" y="427" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">storename</text>
+<text x="75" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">код магазина</text>
+<text x="359" y="449" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">storecode</text>
+<text x="75" y="471" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">адрес, строка 1</text>
+<text x="359" y="471" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">addressline1</text>
+<text x="75" y="493" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">адрес, строка 2</text>
+<text x="359" y="493" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">addressline2  NULL</text>
+<text x="75" y="515" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">город</text>
+<text x="359" y="515" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">city</text>
+<text x="75" y="537" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">индекс</text>
+<text x="359" y="537" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">postalcode  NULL</text>
+<text x="75" y="559" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">страна</text>
+<text x="359" y="559" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">country</text>
+<text x="75" y="581" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">активен</text>
+<text x="359" y="581" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">isactive</text>
+<text x="75" y="603" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">дата открытия</text>
+<text x="359" y="603" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">openeddate  NULL</text>
+<text x="75" y="625" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">глобальный id строки</text>
+<text x="359" y="625" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">rowguid</text>
+</g>
+<g>
+<rect x="410" y="340" width="330" height="258" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M410 390 v-43 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v43 z" fill="#1e2f45"/>
+<line x1="410" y1="390" x2="740" y2="390" stroke="#6fa8dc" stroke-width="1.2" opacity="0.75"/>
+<text x="422" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6fa8dc">Кассовый терминал</text>
+<text x="422" y="379" font-family="Consolas, monospace" font-size="10" fill="#8b939d">sales.posterminal</text>
+<text x="421" y="405" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="445" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e0b955">id терминала</text>
+<text x="729" y="405" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">posterminalid</text>
+<text x="421" y="427" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="445" y="427" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7aa2f7">id магазина</text>
+<text x="729" y="427" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">storeid</text>
+<text x="445" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">код терминала</text>
+<text x="729" y="449" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">terminalcode</text>
+<text x="445" y="471" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">серийный номер</text>
+<text x="729" y="471" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">serialnumber  NULL</text>
+<text x="445" y="493" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">модель</text>
+<text x="729" y="493" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">modelname  NULL</text>
+<text x="445" y="515" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">дата установки</text>
+<text x="729" y="515" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">installedat  NULL</text>
+<text x="445" y="537" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">последнее обслуживание</text>
+<text x="729" y="537" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">lastservicedat  NULL</text>
+<text x="445" y="559" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">активен</text>
+<text x="729" y="559" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">isactive</text>
+<text x="445" y="581" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">глобальный id строки</text>
+<text x="729" y="581" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">rowguid</text>
+</g>
+<g>
+<rect x="780" y="340" width="330" height="324" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M780 390 v-43 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v43 z" fill="#1e2f45"/>
+<line x1="780" y1="390" x2="1110" y2="390" stroke="#6fa8dc" stroke-width="1.2" opacity="0.75"/>
+<text x="792" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6fa8dc">Заказ (шапка)</text>
+<text x="792" y="379" font-family="Consolas, monospace" font-size="10" fill="#8b939d">sales.salesorderheader</text>
+<text x="791" y="405" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="815" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e0b955">id заказа</text>
+<text x="1099" y="405" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">salesorderid</text>
+<text x="791" y="427" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="815" y="427" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7aa2f7">id клиента</text>
+<text x="1099" y="427" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">customerid  NULL</text>
+<text x="791" y="449" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="815" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7aa2f7">id терминала</text>
+<text x="1099" y="449" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">posterminalid</text>
+<text x="815" y="471" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">дата заказа</text>
+<text x="1099" y="471" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">orderdate</text>
+<text x="815" y="493" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">статус</text>
+<text x="1099" y="493" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">status</text>
+<text x="815" y="515" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">способ оплаты</text>
+<text x="1099" y="515" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">paymentmethod</text>
+<text x="815" y="537" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">сумма позиций</text>
+<text x="1099" y="537" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">subtotal</text>
+<text x="815" y="559" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">налог</text>
+<text x="1099" y="559" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">taxamt</text>
+<text x="815" y="581" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">доставка</text>
+<text x="1099" y="581" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">freight</text>
+<text x="815" y="603" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">итого (вычисляемое)</text>
+<text x="1099" y="603" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">totaldue</text>
+<text x="815" y="625" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">комментарий</text>
+<text x="1099" y="625" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">comment  NULL</text>
+<text x="815" y="647" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">глобальный id строки</text>
+<text x="1099" y="647" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">rowguid</text>
+</g>
+<g>
+<rect x="1150" y="340" width="330" height="236" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M1150 390 v-43 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v43 z" fill="#1e2f45"/>
+<line x1="1150" y1="390" x2="1480" y2="390" stroke="#6fa8dc" stroke-width="1.2" opacity="0.75"/>
+<text x="1162" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6fa8dc">Позиция заказа</text>
+<text x="1162" y="379" font-family="Consolas, monospace" font-size="10" fill="#8b939d">sales.salesorderdetail</text>
+<text x="1161" y="405" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="1185" y="405" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e0b955">id позиции</text>
+<text x="1469" y="405" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">salesorderdetailid</text>
+<text x="1161" y="427" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="1185" y="427" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7aa2f7">id заказа</text>
+<text x="1469" y="427" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">salesorderid</text>
+<text x="1161" y="449" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="1185" y="449" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7aa2f7">id товара</text>
+<text x="1469" y="449" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">productid</text>
+<text x="1185" y="471" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">количество</text>
+<text x="1469" y="471" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">orderqty</text>
+<text x="1185" y="493" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">цена за единицу</text>
+<text x="1469" y="493" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">unitprice</text>
+<text x="1185" y="515" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">скидка (доля от 0 до 1)</text>
+<text x="1469" y="515" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">unitpricediscount</text>
+<text x="1185" y="537" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">сумма строки (выч.)</text>
+<text x="1469" y="537" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">linetotal</text>
+<text x="1185" y="559" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">глобальный id строки</text>
+<text x="1469" y="559" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">rowguid</text>
+</g>
+<g>
+<rect x="40" y="720" width="330" height="148" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M40 770 v-43 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v43 z" fill="#20372f"/>
+<line x1="40" y1="770" x2="370" y2="770" stroke="#4ec9a0" stroke-width="1.2" opacity="0.75"/>
+<text x="52" y="742" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#4ec9a0">Категория товаров</text>
+<text x="52" y="759" font-family="Consolas, monospace" font-size="10" fill="#8b939d">production.productcategory</text>
+<text x="51" y="785" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="75" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e0b955">id категории</text>
+<text x="359" y="785" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">productcategoryid</text>
+<text x="75" y="807" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">название</text>
+<text x="359" y="807" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">name</text>
+<text x="75" y="829" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">глобальный id строки</text>
+<text x="359" y="829" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">rowguid</text>
+<text x="75" y="851" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">дата изменения</text>
+<text x="359" y="851" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">modifieddate</text>
+</g>
+<g>
+<rect x="410" y="720" width="330" height="170" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M410 770 v-43 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v43 z" fill="#20372f"/>
+<line x1="410" y1="770" x2="740" y2="770" stroke="#4ec9a0" stroke-width="1.2" opacity="0.75"/>
+<text x="422" y="742" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#4ec9a0">Подкатегория товаров</text>
+<text x="422" y="759" font-family="Consolas, monospace" font-size="10" fill="#8b939d">production.productsubcategory</text>
+<text x="421" y="785" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="445" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e0b955">id подкатегории</text>
+<text x="729" y="785" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">productsubcategoryid</text>
+<text x="421" y="807" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="445" y="807" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7aa2f7">id категории</text>
+<text x="729" y="807" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">productcategoryid</text>
+<text x="445" y="829" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">название</text>
+<text x="729" y="829" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">name</text>
+<text x="445" y="851" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">глобальный id строки</text>
+<text x="729" y="851" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">rowguid</text>
+<text x="445" y="873" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">дата изменения</text>
+<text x="729" y="873" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">modifieddate</text>
+</g>
+<g>
+<rect x="780" y="720" width="330" height="346" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M780 770 v-43 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v43 z" fill="#20372f"/>
+<line x1="780" y1="770" x2="1110" y2="770" stroke="#4ec9a0" stroke-width="1.2" opacity="0.75"/>
+<text x="792" y="742" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#4ec9a0">Товар</text>
+<text x="792" y="759" font-family="Consolas, monospace" font-size="10" fill="#8b939d">production.product</text>
+<text x="791" y="785" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="815" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e0b955">id товара</text>
+<text x="1099" y="785" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">productid</text>
+<text x="815" y="807" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">название</text>
+<text x="1099" y="807" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">name</text>
+<text x="815" y="829" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">артикул</text>
+<text x="1099" y="829" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">productnumber</text>
+<text x="815" y="851" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">цвет</text>
+<text x="1099" y="851" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">color  NULL</text>
+<text x="815" y="873" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">себестоимость</text>
+<text x="1099" y="873" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">standardcost</text>
+<text x="815" y="895" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">цена по прайсу</text>
+<text x="1099" y="895" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">listprice</text>
+<text x="815" y="917" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">размер</text>
+<text x="1099" y="917" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">size  NULL</text>
+<text x="815" y="939" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">вес</text>
+<text x="1099" y="939" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">weight  NULL</text>
+<text x="791" y="961" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="815" y="961" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7aa2f7">id подкатегории</text>
+<text x="1099" y="961" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">productsubcategoryid</text>
+<text x="815" y="983" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">начало продаж</text>
+<text x="1099" y="983" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">sellstartdate</text>
+<text x="815" y="1005" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">конец продаж</text>
+<text x="1099" y="1005" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">sellenddate  NULL</text>
+<text x="815" y="1027" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">активен</text>
+<text x="1099" y="1027" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">isactive</text>
+<text x="815" y="1049" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">глобальный id строки</text>
+<text x="1099" y="1049" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">rowguid</text>
+</g>
+<g>
+<rect x="1150" y="720" width="330" height="236" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M1150 770 v-43 a7,7 0 0 1 7,-7 h316 a7,7 0 0 1 7,7 v43 z" fill="#33253c"/>
+<line x1="1150" y1="770" x2="1480" y2="770" stroke="#c08ad8" stroke-width="1.2" opacity="0.75"/>
+<text x="1162" y="742" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#c08ad8">Остаток в магазине</text>
+<text x="1162" y="759" font-family="Consolas, monospace" font-size="10" fill="#8b939d">inventory.storeinventory</text>
+<text x="1161" y="785" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="1185" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#e0b955">id остатка</text>
+<text x="1469" y="785" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">storeinventoryid</text>
+<text x="1161" y="807" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="1185" y="807" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7aa2f7">id магазина</text>
+<text x="1469" y="807" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">storeid</text>
+<text x="1161" y="829" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="1185" y="829" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7aa2f7">id товара</text>
+<text x="1469" y="829" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">productid</text>
+<text x="1185" y="851" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">остаток</text>
+<text x="1469" y="851" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">quantityonhand</text>
+<text x="1185" y="873" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">точка заказа</text>
+<text x="1469" y="873" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">reorderpoint</text>
+<text x="1185" y="895" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">страховой запас</text>
+<text x="1469" y="895" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">safetystocklevel</text>
+<text x="1185" y="917" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">инвентаризация</text>
+<text x="1469" y="917" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">laststocktakeat  NULL</text>
+<text x="1185" y="939" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#d6dae0">глобальный id строки</text>
+<text x="1469" y="939" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#828b96">rowguid</text>
+</g>
+<rect x="40" y="940" width="680" height="150" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<text x="56" y="966" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#d6dae0">retail_training — учебная модель</text>
+<text x="56" y="992" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#e0b955">PK</text>
+<text x="120" y="992" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8b939d">первичный ключ</text>
+<text x="56" y="1013" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="120" y="1013" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8b939d">внешний ключ</text>
+<text x="56" y="1034" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#8b939d">NULL</text>
+<text x="120" y="1034" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8b939d">столбец допускает NULL</text>
+<text x="56" y="1055" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#828b96">справа</text>
+<text x="120" y="1055" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8b939d">имя столбца в базе — так пишется в SQL</text>
+<line x1="440" y1="1000" x2="530" y2="1000" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="451" y1="993" x2="451" y2="1007" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="517" y1="1000" x2="530" y2="1007" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="517" y1="1000" x2="530" y2="993" stroke="#6f7883" stroke-width="1.4"/>
+<text x="485" y="990" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<text x="434" y="1022" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">лапка — сторона «много»</text>
+<rect x="440" y="1031" width="11" height="11" rx="2" fill="#4ec9a0" opacity="0.85"/>
+<text x="458" y="1040" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">production — товары</text>
+<rect x="580" y="1031" width="11" height="11" rx="2" fill="#6fa8dc" opacity="0.85"/>
+<text x="598" y="1040" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">sales — продажи</text>
+<rect x="440" y="1053" width="11" height="11" rx="2" fill="#d8a657" opacity="0.85"/>
+<text x="458" y="1062" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">person — люди</text>
+<rect x="580" y="1053" width="11" height="11" rx="2" fill="#c08ad8" opacity="0.85"/>
+<text x="598" y="1062" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">inventory — остатки</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780" role="img" aria-label="Команда: история Undo и Redo">
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9" fill="#8ab4f8"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#151a24"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#eef2f8">
+<text x="36" y="47" font-size="27" font-weight="700">Команда: история Undo и Redo</text>
+<text x="36" y="80" font-size="18" fill="#bdc7d8">Верх стека показан сверху. Буквы A, B, C обозначают объекты выполненных команд.</text>
+<rect x="35" y="125" width="370" height="370" rx="11" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="53" y="156" font-size="20" fill="#8ab4f8" font-weight="600">После Run(A), Run(B), Run(C)</text>
+<text x="60" y="195" font-size="19" fill="#85dab5" font-weight="600">_done</text>
+<text x="240" y="195" font-size="19" fill="#f3c981" font-weight="600">_undone</text>
+<rect x="60" y="215" width="130" height="50" rx="7" fill="#354257"/>
+<text x="113" y="248" font-size="24" fill="#eef2f8" font-weight="600">C</text>
+<rect x="60" y="280" width="130" height="50" rx="7" fill="#354257"/>
+<text x="113" y="313" font-size="24" fill="#eef2f8" font-weight="600">B</text>
+<rect x="60" y="345" width="130" height="50" rx="7" fill="#354257"/>
+<text x="113" y="378" font-size="24" fill="#eef2f8" font-weight="600">A</text>
+<text x="240" y="250" font-size="18" fill="#a7b2c4" font-weight="400">пусто</text>
+<text x="60" y="468" font-size="16" fill="#bdc7d8" font-weight="400">С вершины извлекается первой.</text>
+<rect x="455" y="125" width="370" height="370" rx="11" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="473" y="156" font-size="20" fill="#8ab4f8" font-weight="600">После Undo()</text>
+<text x="480" y="195" font-size="19" fill="#85dab5" font-weight="600">_done</text>
+<text x="660" y="195" font-size="19" fill="#f3c981" font-weight="600">_undone</text>
+<rect x="480" y="215" width="130" height="50" rx="7" fill="#354257"/>
+<text x="533" y="248" font-size="24" fill="#eef2f8" font-weight="600">B</text>
+<rect x="480" y="280" width="130" height="50" rx="7" fill="#354257"/>
+<text x="533" y="313" font-size="24" fill="#eef2f8" font-weight="600">A</text>
+<rect x="660" y="215" width="130" height="50" rx="7" fill="#354257"/>
+<text x="713" y="248" font-size="24" fill="#eef2f8" font-weight="600">C</text>
+<text x="480" y="468" font-size="16" fill="#bdc7d8" font-weight="400">С вершины извлекается первой.</text>
+<rect x="875" y="125" width="370" height="370" rx="11" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="893" y="156" font-size="20" fill="#8ab4f8" font-weight="600">После Redo()</text>
+<text x="900" y="195" font-size="19" fill="#85dab5" font-weight="600">_done</text>
+<text x="1080" y="195" font-size="19" fill="#f3c981" font-weight="600">_undone</text>
+<rect x="900" y="215" width="130" height="50" rx="7" fill="#354257"/>
+<text x="953" y="248" font-size="24" fill="#eef2f8" font-weight="600">C</text>
+<rect x="900" y="280" width="130" height="50" rx="7" fill="#354257"/>
+<text x="953" y="313" font-size="24" fill="#eef2f8" font-weight="600">B</text>
+<rect x="900" y="345" width="130" height="50" rx="7" fill="#354257"/>
+<text x="953" y="378" font-size="24" fill="#eef2f8" font-weight="600">A</text>
+<text x="1080" y="250" font-size="18" fill="#a7b2c4" font-weight="400">пусто</text>
+<text x="900" y="468" font-size="16" fill="#bdc7d8" font-weight="400">С вершины извлекается первой.</text>
+<path d="M405 300 H455" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M825 300 H875" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="45" y="535" font-size="19" fill="#eef2f8" font-weight="400">Undo: C.Undo(), затем C переходит из _done в _undone.</text>
+<text x="45" y="569" font-size="19" fill="#eef2f8" font-weight="400">Redo: C.Execute(), затем C возвращается в _done.</text>
+<rect x="35" y="610" width="1210" height="115" rx="11" fill="#222b3a" stroke="#f3c981" stroke-width="2"/>
+<text x="53" y="641" font-size="20" fill="#f3c981" font-weight="600">Новое действие после отмены</text>
+<text x="53" y="672" font-size="18" fill="#eef2f8" font-weight="400">После Undo() вызов Run(D) даёт _done = [D, B, A], _undone = [].</text>
+<text x="53" y="698" font-size="18" fill="#eef2f8" font-weight="400">Повтор C больше недоступен: история пошла по новой ветви.</text>
+<text x="40" y="757" font-size="17" fill="#bdc7d8" font-weight="400">У MacroCommand свои дети выполняются по порядку, а отменяются в обратном.</text>
+</g></svg>

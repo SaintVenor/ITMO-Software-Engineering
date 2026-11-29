@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3b2"/></marker>
+  </defs>
+  <rect width="900" height="400" rx="14" fill="#1c1e24"/>
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="600" fill="#e8eaf0">Стек локального запуска</text>
+
+  <!-- boxes -->
+  <g font-size="14" fill="#e8eaf0">
+    <rect x="30" y="80" width="180" height="150" rx="10" fill="#2a2f3a" stroke="#6b8cff" stroke-width="2"/>
+    <text x="120" y="108" text-anchor="middle" font-size="16" font-weight="600">Веса</text>
+    <text x="120" y="138" text-anchor="middle" fill="#b8bfcc">файл на диске</text>
+    <text x="120" y="162" text-anchor="middle" fill="#b8bfcc">GGUF, MLX, AWQ</text>
+    <text x="120" y="186" text-anchor="middle" fill="#b8bfcc">квантизация</text>
+    <text x="120" y="210" text-anchor="middle" fill="#b8bfcc">chat template</text>
+
+    <rect x="250" y="80" width="180" height="150" rx="10" fill="#2a2f3a" stroke="#4fc3a1" stroke-width="2"/>
+    <text x="340" y="108" text-anchor="middle" font-size="16" font-weight="600">Runtime</text>
+    <text x="340" y="138" text-anchor="middle" fill="#b8bfcc">веса → память</text>
+    <text x="340" y="162" text-anchor="middle" fill="#b8bfcc">KV-cache</text>
+    <text x="340" y="186" text-anchor="middle" fill="#b8bfcc">prefill + decode</text>
+    <text x="340" y="210" text-anchor="middle" fill="#b8bfcc">llama.cpp, MLX, vLLM</text>
+
+    <rect x="470" y="80" width="180" height="150" rx="10" fill="#2a2f3a" stroke="#e0a64f" stroke-width="2"/>
+    <text x="560" y="108" text-anchor="middle" font-size="16" font-weight="600">Сервер</text>
+    <text x="560" y="138" text-anchor="middle" fill="#b8bfcc">HTTP на localhost</text>
+    <text x="560" y="162" text-anchor="middle" fill="#b8bfcc">/v1 — OpenAI-совм.</text>
+    <text x="560" y="186" text-anchor="middle" fill="#b8bfcc">свой API</text>
+    <text x="560" y="210" text-anchor="middle" fill="#b8bfcc">Ollama, LM Studio</text>
+
+    <rect x="690" y="80" width="180" height="150" rx="10" fill="#2a2f3a" stroke="#d77ad8" stroke-width="2"/>
+    <text x="780" y="108" text-anchor="middle" font-size="16" font-weight="600">Клиенты</text>
+    <text x="780" y="138" text-anchor="middle" fill="#b8bfcc">чат-интерфейс</text>
+    <text x="780" y="162" text-anchor="middle" fill="#b8bfcc">скрипт</text>
+    <text x="780" y="186" text-anchor="middle" fill="#b8bfcc">агент (OpenCode)</text>
+    <text x="780" y="210" text-anchor="middle" fill="#b8bfcc">меняется только URL</text>
+  </g>
+
+  <g stroke="#9aa3b2" stroke-width="2" marker-end="url(#a)">
+    <line x1="212" y1="155" x2="246" y2="155"/>
+    <line x1="432" y1="155" x2="466" y2="155"/>
+    <line x1="652" y1="155" x2="686" y2="155"/>
+  </g>
+
+  <!-- profile layer -->
+  <rect x="220" y="268" width="460" height="56" rx="10" fill="#262a33" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="450" y="292" text-anchor="middle" font-size="15" font-weight="600" fill="#e8eaf0">Профиль (Modelfile)</text>
+  <text x="450" y="313" text-anchor="middle" font-size="13" fill="#b8bfcc">num_ctx · temperature · SYSTEM — те же веса, новые настройки</text>
+  <g stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="340" y1="232" x2="340" y2="266"/>
+    <line x1="560" y1="232" x2="560" y2="266"/>
+  </g>
+
+  <text x="450" y="368" text-anchor="middle" font-size="13" fill="#8a92a3">Всё работает на одной машине: запрос не покидает устройство</text>
+</svg>

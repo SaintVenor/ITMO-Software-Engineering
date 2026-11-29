@@ -1,0 +1,48 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='820' height='330' viewBox='0 0 820 330'>
+<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#9aa0a6'/></marker></defs>
+<text x='20' y='30' fill='#e2e2e2' font-size='13' font-family='Segoe UI, Inter, sans-serif'>SUM(totaldue) OVER (ORDER BY ...): что попадает в сумму при равных ключах</text><rect x='20' y='60' width='495' height='26' fill='#ffffff' fill-opacity='0.06' stroke='#5f6368'/>
+<text x='28' y='77' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>order</text>
+<text x='88' y='77' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>day</text>
+<text x='158' y='77' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>totaldue</text>
+<text x='253' y='77' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>ORDER BY day</text>
+<text x='373' y='77' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>ORDER BY day, id</text>
+<rect x='20' y='86' width='495' height='26' fill='#4a8fe0' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='103' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>1</text>
+<text x='88' y='103' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>03-01</text>
+<text x='158' y='103' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>16.2792</text>
+<text x='253' y='103' fill='#4a8fe0' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>48.2093</text>
+<text x='373' y='103' fill='#4a8fe0' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>16.2792</text>
+<rect x='20' y='112' width='495' height='26' fill='#4a8fe0' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='129' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>2</text>
+<text x='88' y='129' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>03-01</text>
+<text x='158' y='129' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>13.1745</text>
+<text x='253' y='129' fill='#4a8fe0' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>48.2093</text>
+<text x='373' y='129' fill='#4a8fe0' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>29.4537</text>
+<rect x='20' y='138' width='495' height='26' fill='#4a8fe0' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='155' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>3</text>
+<text x='88' y='155' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>03-01</text>
+<text x='158' y='155' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>18.7556</text>
+<text x='253' y='155' fill='#4a8fe0' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>48.2093</text>
+<text x='373' y='155' fill='#4a8fe0' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>48.2093</text>
+<rect x='20' y='164' width='495' height='26' fill='#e0904a' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='181' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>4</text>
+<text x='88' y='181' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>03-02</text>
+<text x='158' y='181' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>51.9804</text>
+<text x='253' y='181' fill='#e0904a' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>152.7306</text>
+<text x='373' y='181' fill='#e0904a' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>100.1897</text>
+<rect x='20' y='190' width='495' height='26' fill='#e0904a' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='207' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>5</text>
+<text x='88' y='207' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>03-02</text>
+<text x='158' y='207' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>37.7944</text>
+<text x='253' y='207' fill='#e0904a' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>152.7306</text>
+<text x='373' y='207' fill='#e0904a' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>137.9841</text>
+<rect x='20' y='216' width='495' height='26' fill='#e0904a' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='233' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>6</text>
+<text x='88' y='233' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>03-02</text>
+<text x='158' y='233' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>14.7465</text>
+<text x='253' y='233' fill='#e0904a' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>152.7306</text>
+<text x='373' y='233' fill='#e0904a' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>152.7306</text>
+<line x1='80' y1='60' x2='80' y2='242' stroke='#5f6368'/>
+<line x1='150' y1='60' x2='150' y2='242' stroke='#5f6368'/>
+<line x1='245' y1='60' x2='245' y2='242' stroke='#5f6368'/>
+<line x1='365' y1='60' x2='365' y2='242' stroke='#5f6368'/><path d='M520,90 h10 v70 h-10' fill='none' stroke='#4a8fe0' stroke-width='2'/><text x='540' y='129.0' fill='#4a8fe0' font-size='12' font-family='Segoe UI, Inter, sans-serif'>одна группа равных ключей (peers)</text><path d='M520,168 h10 v70 h-10' fill='none' stroke='#e0904a' stroke-width='2'/><text x='540' y='207.0' fill='#e0904a' font-size='12' font-family='Segoe UI, Inter, sans-serif'>одна группа равных ключей (peers)</text><text x='20' y='262' fill='#9aa0a6' font-size='12' font-family='Segoe UI, Inter, sans-serif'>ORDER BY day: по умолчанию в сумму входят все строки с ключом ≤ текущего,</text><text x='20' y='280' fill='#9aa0a6' font-size='12' font-family='Segoe UI, Inter, sans-serif'>включая равные, поэтому все заказы дня получают итог на конец дня.</text><text x='20' y='304' fill='#9aa0a6' font-size='12' font-family='Segoe UI, Inter, sans-serif'>ORDER BY day, id: ключ уникален, равных нет — итог растёт по одной строке.</text></svg>

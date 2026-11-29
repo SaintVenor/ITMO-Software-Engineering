@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" width="800" height="660" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/>
+    </marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8c547"/>
+    </marker>
+  </defs>
+  <text x="400" y="40" text-anchor="middle" font-size="21" fill="#d4d4d4">Астроида: x = a cos³t, y = a sin³t</text>
+  <line x1="110" y1="330" x2="700" y2="330" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="400" y1="610" x2="400" y2="60" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="712" y="336" font-size="18" font-style="italic" fill="#9aa0a6">x</text>
+  <text x="412" y="72" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="380" y="352" font-size="18" fill="#9aa0a6">O</text>
+  <path d="M 640.0 330.0 L 639.0 330.0 L 636.1 329.7 L 631.2 329.1 L 624.6 327.8 L 616.3 325.8 L 606.5 322.9 L 595.3 319.0 L 583.0 313.9 L 569.8 307.5 L 555.9 300.0 L 541.6 291.2 L 527.1 281.3 L 512.6 270.2 L 498.5 258.1 L 484.9 245.1 L 471.9 231.5 L 459.8 217.4 L 448.7 202.9 L 438.8 188.4 L 430.0 174.1 L 422.5 160.2 L 416.1 147.0 L 411.0 134.7 L 407.1 123.5 L 404.2 113.7 L 402.2 105.4 L 400.9 98.8 L 400.3 93.9 L 400.0 91.0 L 400.0 90.0 L 400.0 91.0 L 399.7 93.9 L 399.1 98.8 L 397.8 105.4 L 395.8 113.7 L 392.9 123.5 L 389.0 134.7 L 383.9 147.0 L 377.5 160.2 L 370.0 174.1 L 361.2 188.4 L 351.3 202.9 L 340.2 217.4 L 328.1 231.5 L 315.1 245.1 L 301.5 258.1 L 287.4 270.2 L 272.9 281.3 L 258.4 291.2 L 244.1 300.0 L 230.2 307.5 L 217.0 313.9 L 204.7 319.0 L 193.5 322.9 L 183.7 325.8 L 175.4 327.8 L 168.8 329.1 L 163.9 329.7 L 161.0 330.0 L 160.0 330.0 L 161.0 330.0 L 163.9 330.3 L 168.8 330.9 L 175.4 332.2 L 183.7 334.2 L 193.5 337.1 L 204.7 341.0 L 217.0 346.1 L 230.2 352.5 L 244.1 360.0 L 258.4 368.8 L 272.9 378.7 L 287.4 389.8 L 301.5 401.9 L 315.1 414.9 L 328.1 428.5 L 340.2 442.6 L 351.3 457.1 L 361.2 471.6 L 370.0 485.9 L 377.5 499.8 L 383.9 513.0 L 389.0 525.3 L 392.9 536.5 L 395.8 546.3 L 397.8 554.6 L 399.1 561.2 L 399.7 566.1 L 400.0 569.0 L 400.0 570.0 L 400.0 569.0 L 400.3 566.1 L 400.9 561.2 L 402.2 554.6 L 404.2 546.3 L 407.1 536.5 L 411.0 525.3 L 416.1 513.0 L 422.5 499.8 L 430.0 485.9 L 438.8 471.6 L 448.7 457.1 L 459.8 442.6 L 471.9 428.5 L 484.9 414.9 L 498.5 401.9 L 512.6 389.8 L 527.1 378.7 L 541.6 368.8 L 555.9 360.0 L 569.8 352.5 L 583.0 346.1 L 595.3 341.0 L 606.5 337.1 L 616.3 334.2 L 624.6 332.2 L 631.2 330.9 L 636.1 330.3 L 639.0 330.0 Z" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.6" stroke-linejoin="round"/>
+  <text x="430" y="380" font-size="27" font-style="italic" fill="#5b9bd5">D</text>
+  <text x="640" y="356" text-anchor="middle" font-size="18" font-style="italic" fill="#9aa0a6">a</text>
+  <text x="158" y="356" text-anchor="middle" font-size="18" font-style="italic" fill="#9aa0a6">−a</text>
+  <text x="388" y="98" text-anchor="end" font-size="18" font-style="italic" fill="#9aa0a6">a</text>
+  <text x="388" y="578" text-anchor="end" font-size="18" font-style="italic" fill="#9aa0a6">−a</text>
+  <path d="M 400 330 L 517.4 274.0 L 456.0 212.6 Z" fill="#ff6b7a" fill-opacity="0.25" stroke="#ff6b7a" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="517.4" cy="274.0" r="4.5" fill="#ff6b7a"/><circle cx="456.0" cy="212.6" r="4.5" fill="#ff6b7a"/>
+  <text x="470" y="203" font-size="17" font-style="italic" fill="#ff6b7a">½ (x dy − y dx)</text>
+  <line x1="634.7" y1="329.6" x2="583.0" y2="313.9" stroke="#ff6b7a" stroke-width="2.6" marker-end="url(#accent)"/>
+  <text x="599" y="311" font-size="18" font-style="italic" fill="#ff6b7a">t ↑</text>
+  <text x="400" y="650" text-anchor="middle" font-size="18" fill="#d4d4d4">Обход против часовой стрелки, область слева: S = ½ ∫ x dy − y dx</text>
+</svg>

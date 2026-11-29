@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img"><title>Модули после инверсии зависимостей</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#93c5fd"/></marker></defs>
+<rect width="1200" height="720" rx="18" fill="#111827"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#f3f4f6">
+<text x="40" y="52" font-size="30" font-weight="700">Модули после инверсии зависимостей</text>
+<text x="40" y="87" font-size="19" fill="#cbd5e1">Стрелка A → B означает: исходный код A знает типы из B.</text>
+<rect x="360" y="125" width="480" height="100" rx="12" fill="#1f2937" stroke="#93c5fd" stroke-width="2"/>
+<text x="378" y="157" font-size="23" fill="#93c5fd">University.Presentation</text>
+<text x="378" y="190" font-size="18" fill="#cbd5e1">Program / Composition Root — сборка графа</text>
+<rect x="40" y="320" width="450" height="140" rx="12" fill="#1f2937" stroke="#93c5fd" stroke-width="2"/>
+<text x="58" y="352" font-size="23" fill="#93c5fd">University.Application</text>
+<text x="58" y="385" font-size="18" fill="#cbd5e1">TransferService</text>
+<text x="58" y="413" font-size="18" fill="#cbd5e1">IStudentGroupRepository</text>
+<text x="58" y="441" font-size="18" fill="#cbd5e1">ITransferOrderRepository</text>
+<rect x="720" y="320" width="440" height="140" rx="12" fill="#1f2937" stroke="#93c5fd" stroke-width="2"/>
+<text x="738" y="352" font-size="23" fill="#93c5fd">University.Infrastructure</text>
+<text x="738" y="385" font-size="18" fill="#cbd5e1">InMemoryStudentGroupRepository</text>
+<text x="738" y="413" font-size="18" fill="#cbd5e1">InMemoryTransferOrderRepository</text>
+<rect x="360" y="565" width="480" height="95" rx="12" fill="#1f2937" stroke="#6ee7b7" stroke-width="2"/>
+<text x="378" y="597" font-size="23" fill="#6ee7b7">University.Domain</text>
+<text x="378" y="630" font-size="18" fill="#cbd5e1">Student, StudentGroup, TransferOrder</text>
+<path d="M400 225 L260 320" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<path d="M800 225 L940 320" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<path d="M600 225 L600 565" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+<path d="M720 395 L490 395" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="507" y="378" font-size="17" fill="#93c5fd">реализует</text>
+<path d="M265 460 L440 565" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M940 460 L760 565" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="40" y="695" font-size="18" fill="#cbd5e1">Пунктир: зависимости сборщика. Domain не ссылается на другие проекты приложения.</text>
+</g></svg>

@@ -1,0 +1,78 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='880' height='400' viewBox='0 0 880 400'>
+<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#9aa0a6'/></marker></defs>
+<text x='20' y='36' fill='#e2e2e2' font-size='13' font-family='Segoe UI, Inter, sans-serif'>salesorderdetail, заказы 1 и 2</text><rect x='20' y='50' width='330' height='26' fill='#ffffff' fill-opacity='0.06' stroke='#5f6368'/>
+<text x='28' y='67' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>order</text>
+<text x='88' y='67' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>product</text>
+<text x='258' y='67' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>line_amount</text>
+<rect x='20' y='76' width='330' height='26' fill='#4a8fe0' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='93' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>1</text>
+<text x='88' y='93' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>Mozzarella 125g</text>
+<text x='258' y='93' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>7.96</text>
+<rect x='20' y='102' width='330' height='26' fill='#4a8fe0' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='119' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>1</text>
+<text x='88' y='119' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>Chocolate Donut</text>
+<text x='258' y='119' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>3.87</text>
+<rect x='20' y='128' width='330' height='26' fill='#4a8fe0' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='145' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>1</text>
+<text x='88' y='145' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>White Chocolate 100g</text>
+<text x='258' y='145' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>1.85</text>
+<rect x='20' y='154' width='330' height='26' fill='#e0904a' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='171' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>2</text>
+<text x='88' y='171' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>Walnuts 200g</text>
+<text x='258' y='171' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>4.69</text>
+<rect x='20' y='180' width='330' height='26' fill='#e0904a' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='197' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>2</text>
+<text x='88' y='197' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>Salted Chips 150g</text>
+<text x='258' y='197' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>3.781</text>
+<rect x='20' y='206' width='330' height='26' fill='#e0904a' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='28' y='223' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>2</text>
+<text x='88' y='223' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>Peach Yogurt 150g</text>
+<text x='258' y='223' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>2.60</text>
+<line x1='80' y1='50' x2='80' y2='232' stroke='#5f6368'/>
+<line x1='250' y1='50' x2='250' y2='232' stroke='#5f6368'/><text x='470' y='36' fill='#e2e2e2' font-size='13' font-family='Segoe UI, Inter, sans-serif'>GROUP BY salesorderid: 6 строк → 2</text><rect x='470' y='50' width='180' height='26' fill='#ffffff' fill-opacity='0.06' stroke='#5f6368'/>
+<text x='478' y='67' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>order</text>
+<text x='538' y='67' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>order_amount</text>
+<rect x='470' y='76' width='180' height='26' fill='#4a8fe0' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='478' y='93' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>1</text>
+<text x='538' y='93' fill='#4a8fe0' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>13.68</text>
+<rect x='470' y='102' width='180' height='26' fill='#e0904a' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='478' y='119' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>2</text>
+<text x='538' y='119' fill='#e0904a' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>11.071</text>
+<line x1='530' y1='50' x2='530' y2='128' stroke='#5f6368'/><text x='470' y='178' fill='#e2e2e2' font-size='13' font-family='Segoe UI, Inter, sans-serif'>SUM(...) OVER (PARTITION BY salesorderid): 6 строк → 6</text><rect x='470' y='190' width='400' height='26' fill='#ffffff' fill-opacity='0.06' stroke='#5f6368'/>
+<text x='478' y='207' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>order</text>
+<text x='538' y='207' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>product</text>
+<text x='708' y='207' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>line</text>
+<text x='778' y='207' fill='#9aa0a6' font-size='12' font-family='JetBrains Mono, Consolas, monospace'>order_amount</text>
+<rect x='470' y='216' width='400' height='26' fill='#4a8fe0' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='478' y='233' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>1</text>
+<text x='538' y='233' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>Mozzarella 125g</text>
+<text x='708' y='233' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>7.96</text>
+<text x='778' y='233' fill='#4a8fe0' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>13.68</text>
+<rect x='470' y='242' width='400' height='26' fill='#4a8fe0' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='478' y='259' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>1</text>
+<text x='538' y='259' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>Chocolate Donut</text>
+<text x='708' y='259' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>3.87</text>
+<text x='778' y='259' fill='#4a8fe0' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>13.68</text>
+<rect x='470' y='268' width='400' height='26' fill='#4a8fe0' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='478' y='285' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>1</text>
+<text x='538' y='285' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>White Chocolate 100g</text>
+<text x='708' y='285' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>1.85</text>
+<text x='778' y='285' fill='#4a8fe0' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>13.68</text>
+<rect x='470' y='294' width='400' height='26' fill='#e0904a' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='478' y='311' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>2</text>
+<text x='538' y='311' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>Walnuts 200g</text>
+<text x='708' y='311' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>4.69</text>
+<text x='778' y='311' fill='#e0904a' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>11.071</text>
+<rect x='470' y='320' width='400' height='26' fill='#e0904a' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='478' y='337' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>2</text>
+<text x='538' y='337' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>Salted Chips 150g</text>
+<text x='708' y='337' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>3.781</text>
+<text x='778' y='337' fill='#e0904a' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>11.071</text>
+<rect x='470' y='346' width='400' height='26' fill='#e0904a' fill-opacity='0.16' stroke='#5f6368'/>
+<text x='478' y='363' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>2</text>
+<text x='538' y='363' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>Peach Yogurt 150g</text>
+<text x='708' y='363' fill='#e2e2e2' font-weight='normal' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>2.60</text>
+<text x='778' y='363' fill='#e0904a' font-weight='bold' font-size='13' font-family='JetBrains Mono, Consolas, monospace'>11.071</text>
+<line x1='530' y1='190' x2='530' y2='372' stroke='#5f6368'/>
+<line x1='700' y1='190' x2='700' y2='372' stroke='#5f6368'/>
+<line x1='770' y1='190' x2='770' y2='372' stroke='#5f6368'/><path d='M350,110 C407.0,110 407.0,88 464,88' fill='none' stroke='#9aa0a6' stroke-width='1.5' marker-end='url(#ah)'/><path d='M350,170 C407.0,170 407.0,290 464,290' fill='none' stroke='#9aa0a6' stroke-width='1.5' marker-end='url(#ah)'/><text x='20' y='260' fill='#9aa0a6' font-size='12' font-family='Segoe UI, Inter, sans-serif'>Цвет строки — раздел (partition):</text><text x='20' y='278' fill='#9aa0a6' font-size='12' font-family='Segoe UI, Inter, sans-serif'>строки с одинаковым salesorderid.</text><text x='20' y='304' fill='#9aa0a6' font-size='12' font-family='Segoe UI, Inter, sans-serif'>GROUP BY схлопывает раздел в одну строку,</text><text x='20' y='322' fill='#9aa0a6' font-size='12' font-family='Segoe UI, Inter, sans-serif'>окно пишет агрегат раздела в каждую его строку.</text></svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 720" width="700" height="720" font-family="Georgia, 'Times New Roman', serif">
+
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/>
+    </marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5b9bd5"/>
+    </marker>
+  </defs>
+
+  <text x="350" y="52" text-anchor="middle" font-size="21" fill="#d4d4d4">Положительный обход границы</text>
+
+  <!-- оси -->
+  <line x1="110" y1="600" x2="630" y2="600" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="110" y1="600" x2="110" y2="150" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="646" y="606" font-size="18" font-style="italic" fill="#9aa0a6">x</text>
+  <text x="96" y="140" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="86" y="620" font-size="18" fill="#9aa0a6">O</text>
+
+  <!-- вспомогательные -->
+  <line x1="170" y1="390" x2="170" y2="600" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <line x1="510" y1="390" x2="510" y2="600" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <line x1="340" y1="500" x2="110" y2="500" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <line x1="340" y1="280" x2="110" y2="280" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <line x1="300" y1="496.9" x2="300" y2="600" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <!-- область -->
+  <ellipse cx="340" cy="390" rx="170" ry="110" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.6"/>
+  <text x="215" y="402" font-size="27" font-style="italic" fill="#5b9bd5">D</text>
+  <text x="505" y="335" font-size="22" font-style="italic" fill="#5b9bd5">L</text>
+
+  <!-- направление обхода -->
+  <line x1="318" y1="500" x2="364" y2="500" stroke="#5b9bd5" stroke-width="2.6" marker-end="url(#blue)"/>
+  <line x1="510" y1="412" x2="510" y2="366" stroke="#5b9bd5" stroke-width="2.6" marker-end="url(#blue)"/>
+  <line x1="364" y1="280" x2="318" y2="280" stroke="#5b9bd5" stroke-width="2.6" marker-end="url(#blue)"/>
+  <line x1="170" y1="368" x2="170" y2="414" stroke="#5b9bd5" stroke-width="2.6" marker-end="url(#blue)"/>
+
+  <!-- точки -->
+  <circle cx="170" cy="390" r="4.5" fill="#5b9bd5"/>
+  <circle cx="510" cy="390" r="4.5" fill="#5b9bd5"/>
+  <circle cx="340" cy="280" r="4.5" fill="#5b9bd5"/>
+  <circle cx="340" cy="500" r="4.5" fill="#5b9bd5"/>
+  <text x="158" y="396" text-anchor="end" font-size="18" font-style="italic" fill="#5b9bd5">A</text>
+  <text x="522" y="396" font-size="18" font-style="italic" fill="#5b9bd5">C</text>
+  <text x="352" y="268" font-size="18" font-style="italic" fill="#5b9bd5">B</text>
+  <text x="352" y="526" font-size="18" font-style="italic" fill="#5b9bd5">E</text>
+
+  <!-- подписи границ -->
+  <text x="450" y="282" font-size="18" font-style="italic" fill="#5b9bd5">y = y<tspan font-size="13" dy="5">2</tspan><tspan dy="-5">(x)</tspan></text>
+  <text x="455" y="530" font-size="18" font-style="italic" fill="#5b9bd5">y = y<tspan font-size="13" dy="5">1</tspan><tspan dy="-5">(x)</tspan></text>
+
+  <!-- внутренний интеграл по y -->
+  <line x1="300" y1="496.9" x2="300" y2="295" stroke="#ff6b7a" stroke-width="2.4" marker-end="url(#accent)"/>
+  <circle cx="300" cy="496.9" r="4.5" fill="#ff6b7a"/>
+  <circle cx="300" cy="283.1" r="4.5" fill="#ff6b7a"/>
+
+  <!-- отметки на осях -->
+  <text x="170" y="628" text-anchor="middle" font-size="18" font-style="italic" fill="#9aa0a6">a</text>
+  <text x="510" y="628" text-anchor="middle" font-size="18" font-style="italic" fill="#9aa0a6">b</text>
+  <text x="300" y="628" text-anchor="middle" font-size="18" font-style="italic" fill="#ff6b7a">x</text>
+  <text x="96" y="506" text-anchor="end" font-size="18" font-style="italic" fill="#9aa0a6">c</text>
+  <text x="96" y="286" text-anchor="end" font-size="18" font-style="italic" fill="#9aa0a6">d</text>
+
+  <text x="350" y="684" text-anchor="middle" font-size="18" fill="#d4d4d4">обход A → E → C → B → A: область остаётся слева</text>
+
+</svg>

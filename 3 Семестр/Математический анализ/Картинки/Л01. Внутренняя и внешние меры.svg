@@ -1,0 +1,70 @@
+<svg viewBox="0 0 480 495" width="480" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+  <defs>
+    <pattern id="hatchA" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#60a5fa" stroke-width="2.5" opacity="0.75"/>
+    </pattern>
+  </defs>
+
+  <!-- ячейки B \ A: пересекают границу -->
+  <g fill="#f59e0b" opacity="0.30">
+    <rect x="200" y="60" width="40" height="40"/><rect x="240" y="60" width="40" height="40"/>
+    <rect x="200" y="340" width="40" height="40"/><rect x="240" y="340" width="40" height="40"/>
+    <rect x="160" y="100" width="40" height="40"/><rect x="280" y="100" width="40" height="40"/>
+    <rect x="160" y="300" width="40" height="40"/><rect x="280" y="300" width="40" height="40"/>
+    <rect x="160" y="60" width="40" height="40"/><rect x="280" y="60" width="40" height="40"/>
+    <rect x="160" y="340" width="40" height="40"/><rect x="280" y="340" width="40" height="40"/>
+    <rect x="80" y="180" width="40" height="40"/><rect x="360" y="180" width="40" height="40"/>
+    <rect x="80" y="220" width="40" height="40"/><rect x="360" y="220" width="40" height="40"/>
+    <rect x="120" y="140" width="40" height="40"/><rect x="320" y="140" width="40" height="40"/>
+    <rect x="120" y="260" width="40" height="40"/><rect x="320" y="260" width="40" height="40"/>
+    <rect x="120" y="100" width="40" height="40"/><rect x="320" y="100" width="40" height="40"/>
+    <rect x="120" y="300" width="40" height="40"/><rect x="320" y="300" width="40" height="40"/>
+    <rect x="80" y="140" width="40" height="40"/><rect x="360" y="140" width="40" height="40"/>
+    <rect x="80" y="260" width="40" height="40"/><rect x="360" y="260" width="40" height="40"/>
+  </g>
+
+  <!-- ячейки A: целиком внутри E -->
+  <g fill="url(#hatchA)">
+    <rect x="200" y="180" width="40" height="40"/><rect x="240" y="180" width="40" height="40"/>
+    <rect x="200" y="220" width="40" height="40"/><rect x="240" y="220" width="40" height="40"/>
+    <rect x="200" y="140" width="40" height="40"/><rect x="240" y="140" width="40" height="40"/>
+    <rect x="200" y="260" width="40" height="40"/><rect x="240" y="260" width="40" height="40"/>
+    <rect x="200" y="100" width="40" height="40"/><rect x="240" y="100" width="40" height="40"/>
+    <rect x="200" y="300" width="40" height="40"/><rect x="240" y="300" width="40" height="40"/>
+    <rect x="160" y="180" width="40" height="40"/><rect x="280" y="180" width="40" height="40"/>
+    <rect x="160" y="220" width="40" height="40"/><rect x="280" y="220" width="40" height="40"/>
+    <rect x="160" y="140" width="40" height="40"/><rect x="280" y="140" width="40" height="40"/>
+    <rect x="160" y="260" width="40" height="40"/><rect x="280" y="260" width="40" height="40"/>
+    <rect x="120" y="180" width="40" height="40"/><rect x="320" y="180" width="40" height="40"/>
+    <rect x="120" y="220" width="40" height="40"/><rect x="320" y="220" width="40" height="40"/>
+  </g>
+
+  <!-- координатная сетка -->
+  <g stroke="#94a3b8" stroke-width="1" opacity="0.45">
+    <line x1="40" y1="20" x2="440" y2="20"/><line x1="40" y1="60" x2="440" y2="60"/>
+    <line x1="40" y1="100" x2="440" y2="100"/><line x1="40" y1="140" x2="440" y2="140"/>
+    <line x1="40" y1="180" x2="440" y2="180"/><line x1="40" y1="220" x2="440" y2="220"/>
+    <line x1="40" y1="260" x2="440" y2="260"/><line x1="40" y1="300" x2="440" y2="300"/>
+    <line x1="40" y1="340" x2="440" y2="340"/><line x1="40" y1="380" x2="440" y2="380"/>
+    <line x1="40" y1="420" x2="440" y2="420"/>
+    <line x1="40" y1="20" x2="40" y2="420"/><line x1="80" y1="20" x2="80" y2="420"/>
+    <line x1="120" y1="20" x2="120" y2="420"/><line x1="160" y1="20" x2="160" y2="420"/>
+    <line x1="200" y1="20" x2="200" y2="420"/><line x1="240" y1="20" x2="240" y2="420"/>
+    <line x1="280" y1="20" x2="280" y2="420"/><line x1="320" y1="20" x2="320" y2="420"/>
+    <line x1="360" y1="20" x2="360" y2="420"/><line x1="400" y1="20" x2="400" y2="420"/>
+    <line x1="440" y1="20" x2="440" y2="420"/>
+  </g>
+
+  <!-- множество E -->
+  <circle cx="240" cy="220" r="140" fill="none" stroke="#fb7185" stroke-width="2.5"/>
+  <text x="240" y="228" text-anchor="middle" font-size="20" font-style="italic" fill="#f1f5f9">E</text>
+  <text x="392" y="112" font-size="16" font-style="italic" fill="#fb7185">∂E</text>
+  <line x1="388" y1="118" x2="352" y2="146" stroke="#fb7185" stroke-width="1.2" opacity="0.9"/>
+
+  <!-- легенда -->
+  <rect x="40" y="443" width="20" height="20" fill="url(#hatchA)" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="70" y="458" font-size="14" fill="#e2e8f0">A — ячейки целиком внутри E, A ⊂ E</text>
+  <rect x="40" y="471" width="20" height="20" fill="#f59e0b" opacity="0.30"/>
+  <rect x="40" y="471" width="20" height="20" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="70" y="486" font-size="14" fill="#e2e8f0">B \ A — ячейки, задевающие границу; B ⊃ E</text>
+</svg>

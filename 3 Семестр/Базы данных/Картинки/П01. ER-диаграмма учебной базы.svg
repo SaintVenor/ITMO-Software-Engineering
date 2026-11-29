@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1160" width="1300" height="1160" xmlns:c2pa="http://c2pa.org/manifest"><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozNzcwYWEyZS0xOTRiLTRhOWEtODY4Ny1hZTYyZmNlN2NjYjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFGVUpmAaZhQ1MQ4usi4oSUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozNWQ3ZWYxNC0zNmNmLTRhZTUtYWQyZi1hZWI2ZjYzYTIyYTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNojbo+tCUGsmQhwmNsaD5aagAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg8rch00Hr5NpH+PkX5rIxI/2YJ8n3J5za7PRNstPkcAKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCYAuLEsCGabrMpeXBstodQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRNAAAAAAAAAAAAAAAAAGRoYXNoWCAsHlLqWzpLDKlm2ttDoYcHUUgckkd6tgMPqu4R33ty/GRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBiaZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM3NzBhYTJlLTE5NGItNGE5YS04Njg3LWFlNjJmY2U3Y2NiMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdlZjZkNzNmLTIwNjktNDM2Mi1hODljLWM2NzBjZGE1YjQ0YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDytyHTQevk2kf4+RfmsjEj/ZgnyfcnnNrs9E2y0+RwAqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggWW092kAq9ngSYLTolMep85NfXvqxwq2ykpCtTPI+q0OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggKZikP1h/RLaZFzfrC1oXRRs+r5vsoT1YMcJmr2O5syF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDXoLwc0ix5Np4Cv0ckC+67c/IRYKGsaTg443qD4GT9P10UwtVCQLXA+vQ8ee5dlNQptQs2Mhjh9UHrWhh1qFc8=</c2pa:manifest></metadata>
+<rect x="0" y="0" width="1300" height="1160" fill="#1b1d21"/>
+<path d="M310,140 L350,140" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="321" y1="133" x2="321" y2="147" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="339" y1="147" x2="339" y2="133" stroke="#6f7883" stroke-width="1.6"/>
+<text x="330" y="132" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:1</text>
+<path d="M310,460 L350,460" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="321" y1="453" x2="321" y2="467" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="337" y1="460" x2="350" y2="467" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="337" y1="460" x2="350" y2="453" stroke="#6f7883" stroke-width="1.4"/>
+<text x="330" y="452" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M310,790 L350,790" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="321" y1="783" x2="321" y2="797" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="337" y1="790" x2="350" y2="797" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="337" y1="790" x2="350" y2="783" stroke="#6f7883" stroke-width="1.4"/>
+<text x="330" y="782" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M620,790 L660,790" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="631" y1="783" x2="631" y2="797" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="647" y1="790" x2="660" y2="797" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="647" y1="790" x2="660" y2="783" stroke="#6f7883" stroke-width="1.4"/>
+<text x="640" y="782" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M620,180 L760,180 L760,340" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="631" y1="173" x2="631" y2="187" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="760" y1="327" x2="753" y2="340" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="760" y1="327" x2="767" y2="340" stroke="#6f7883" stroke-width="1.4"/>
+<text x="775" y="300" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M620,460 L660,460" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="631" y1="453" x2="631" y2="467" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="647" y1="460" x2="660" y2="467" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="647" y1="460" x2="660" y2="453" stroke="#6f7883" stroke-width="1.4"/>
+<text x="640" y="452" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M930,420 L970,420" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="941" y1="413" x2="941" y2="427" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="957" y1="420" x2="970" y2="427" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="957" y1="420" x2="970" y2="413" stroke="#6f7883" stroke-width="1.4"/>
+<text x="950" y="412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M930,760 L950,760 L950,500 L970,500" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="941" y1="753" x2="941" y2="767" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="957" y1="500" x2="970" y2="507" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="957" y1="500" x2="970" y2="493" stroke="#6f7883" stroke-width="1.4"/>
+<text x="950" y="478" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M930,850 L970,850" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="941" y1="843" x2="941" y2="857" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="957" y1="850" x2="970" y2="857" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="957" y1="850" x2="970" y2="843" stroke="#6f7883" stroke-width="1.4"/>
+<text x="950" y="842" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<path d="M290,626 L290,684 L640,684 L640,1080 L1105,1080 L1105,940" fill="none" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="297" y1="637" x2="283" y2="637" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="1105" y1="953" x2="1112" y2="940" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="1105" y1="953" x2="1098" y2="940" stroke="#6f7883" stroke-width="1.4"/>
+<text x="1125" y="1010" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<g>
+<rect x="40" y="30" width="270" height="220" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M40 64 v-27 a7,7 0 0 1 7,-7 h256 a7,7 0 0 1 7,7 v27 z" fill="#3a3122"/>
+<line x1="40" y1="64" x2="310" y2="64" stroke="#d8a657" stroke-width="1.2" opacity="0.75"/>
+<text x="52" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#d8a657">person.person</text>
+<text x="51" y="79" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="75" y="79" font-family="Consolas, monospace" font-size="11" fill="#e0b955">personid</text>
+<text x="299" y="79" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="75" y="101" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">firstname</text>
+<text x="299" y="101" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(100)</text>
+<text x="75" y="123" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">middlename</text>
+<text x="299" y="123" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(100)  NULL</text>
+<text x="75" y="145" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">lastname</text>
+<text x="299" y="145" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(100)</text>
+<text x="75" y="167" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">emailaddress</text>
+<text x="299" y="167" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(255)  NULL</text>
+<text x="75" y="189" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">phone</text>
+<text x="299" y="189" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(30)  NULL</text>
+<text x="75" y="211" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">rowguid</text>
+<text x="299" y="211" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">UUID</text>
+<text x="75" y="233" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">modifieddate</text>
+<text x="299" y="233" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP</text>
+</g>
+<g>
+<rect x="350" y="30" width="270" height="220" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M350 64 v-27 a7,7 0 0 1 7,-7 h256 a7,7 0 0 1 7,7 v27 z" fill="#1e2f45"/>
+<line x1="350" y1="64" x2="620" y2="64" stroke="#6fa8dc" stroke-width="1.2" opacity="0.75"/>
+<text x="362" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6fa8dc">sales.customer</text>
+<text x="361" y="79" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="385" y="79" font-family="Consolas, monospace" font-size="11" fill="#e0b955">customerid</text>
+<text x="609" y="79" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="361" y="101" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="385" y="101" font-family="Consolas, monospace" font-size="11" fill="#7aa2f7">personid</text>
+<text x="609" y="101" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT  NULL</text>
+<text x="385" y="123" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">customertype</text>
+<text x="609" y="123" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">CHAR(1)</text>
+<text x="385" y="145" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">accountnumber</text>
+<text x="609" y="145" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(30)</text>
+<text x="385" y="167" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">isactive</text>
+<text x="609" y="167" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BOOLEAN</text>
+<text x="385" y="189" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">createdat</text>
+<text x="609" y="189" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP</text>
+<text x="385" y="211" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">rowguid</text>
+<text x="609" y="211" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">UUID</text>
+<text x="385" y="233" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">modifieddate</text>
+<text x="609" y="233" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP</text>
+</g>
+<g>
+<rect x="40" y="340" width="270" height="286" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M40 374 v-27 a7,7 0 0 1 7,-7 h256 a7,7 0 0 1 7,7 v27 z" fill="#1e2f45"/>
+<line x1="40" y1="374" x2="310" y2="374" stroke="#6fa8dc" stroke-width="1.2" opacity="0.75"/>
+<text x="52" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6fa8dc">sales.store</text>
+<text x="51" y="389" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="75" y="389" font-family="Consolas, monospace" font-size="11" fill="#e0b955">storeid</text>
+<text x="299" y="389" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="75" y="411" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">storename</text>
+<text x="299" y="411" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(200)</text>
+<text x="75" y="433" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">storecode</text>
+<text x="299" y="433" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(30)</text>
+<text x="75" y="455" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">addressline1</text>
+<text x="299" y="455" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(255)</text>
+<text x="75" y="477" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">addressline2</text>
+<text x="299" y="477" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(255)  NULL</text>
+<text x="75" y="499" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">city</text>
+<text x="299" y="499" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(100)</text>
+<text x="75" y="521" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">postalcode</text>
+<text x="299" y="521" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(20)  NULL</text>
+<text x="75" y="543" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">country</text>
+<text x="299" y="543" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(100)</text>
+<text x="75" y="565" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">isactive</text>
+<text x="299" y="565" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BOOLEAN</text>
+<text x="75" y="587" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">openeddate</text>
+<text x="299" y="587" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">DATE  NULL</text>
+<text x="75" y="609" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">rowguid</text>
+<text x="299" y="609" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">UUID</text>
+</g>
+<g>
+<rect x="350" y="340" width="270" height="242" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M350 374 v-27 a7,7 0 0 1 7,-7 h256 a7,7 0 0 1 7,7 v27 z" fill="#1e2f45"/>
+<line x1="350" y1="374" x2="620" y2="374" stroke="#6fa8dc" stroke-width="1.2" opacity="0.75"/>
+<text x="362" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6fa8dc">sales.posterminal</text>
+<text x="361" y="389" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="385" y="389" font-family="Consolas, monospace" font-size="11" fill="#e0b955">posterminalid</text>
+<text x="609" y="389" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="361" y="411" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="385" y="411" font-family="Consolas, monospace" font-size="11" fill="#7aa2f7">storeid</text>
+<text x="609" y="411" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="385" y="433" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">terminalcode</text>
+<text x="609" y="433" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(30)</text>
+<text x="385" y="455" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">serialnumber</text>
+<text x="609" y="455" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(100)  NULL</text>
+<text x="385" y="477" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">modelname</text>
+<text x="609" y="477" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(100)  NULL</text>
+<text x="385" y="499" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">installedat</text>
+<text x="609" y="499" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP  NULL</text>
+<text x="385" y="521" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">lastservicedat</text>
+<text x="609" y="521" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP  NULL</text>
+<text x="385" y="543" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">isactive</text>
+<text x="609" y="543" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BOOLEAN</text>
+<text x="385" y="565" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">rowguid</text>
+<text x="609" y="565" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">UUID</text>
+</g>
+<g>
+<rect x="660" y="340" width="270" height="308" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M660 374 v-27 a7,7 0 0 1 7,-7 h256 a7,7 0 0 1 7,7 v27 z" fill="#1e2f45"/>
+<line x1="660" y1="374" x2="930" y2="374" stroke="#6fa8dc" stroke-width="1.2" opacity="0.75"/>
+<text x="672" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6fa8dc">sales.salesorderheader</text>
+<text x="671" y="389" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="695" y="389" font-family="Consolas, monospace" font-size="11" fill="#e0b955">salesorderid</text>
+<text x="919" y="389" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="671" y="411" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="695" y="411" font-family="Consolas, monospace" font-size="11" fill="#7aa2f7">customerid</text>
+<text x="919" y="411" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT  NULL</text>
+<text x="671" y="433" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="695" y="433" font-family="Consolas, monospace" font-size="11" fill="#7aa2f7">posterminalid</text>
+<text x="919" y="433" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="695" y="455" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">orderdate</text>
+<text x="919" y="455" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP</text>
+<text x="695" y="477" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">status</text>
+<text x="919" y="477" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">SMALLINT</text>
+<text x="695" y="499" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">paymentmethod</text>
+<text x="919" y="499" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(20)</text>
+<text x="695" y="521" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">subtotal</text>
+<text x="919" y="521" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(19,4)</text>
+<text x="695" y="543" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">taxamt</text>
+<text x="919" y="543" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(19,4)</text>
+<text x="695" y="565" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">freight</text>
+<text x="919" y="565" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(19,4)</text>
+<text x="695" y="587" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">totaldue</text>
+<text x="919" y="587" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(19,4) GEN</text>
+<text x="695" y="609" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">comment</text>
+<text x="919" y="609" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(255)  NULL</text>
+<text x="695" y="631" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">rowguid</text>
+<text x="919" y="631" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">UUID</text>
+</g>
+<g>
+<rect x="970" y="340" width="270" height="220" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M970 374 v-27 a7,7 0 0 1 7,-7 h256 a7,7 0 0 1 7,7 v27 z" fill="#1e2f45"/>
+<line x1="970" y1="374" x2="1240" y2="374" stroke="#6fa8dc" stroke-width="1.2" opacity="0.75"/>
+<text x="982" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#6fa8dc">sales.salesorderdetail</text>
+<text x="981" y="389" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="1005" y="389" font-family="Consolas, monospace" font-size="11" fill="#e0b955">salesorderdetailid</text>
+<text x="1229" y="389" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="981" y="411" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="1005" y="411" font-family="Consolas, monospace" font-size="11" fill="#7aa2f7">salesorderid</text>
+<text x="1229" y="411" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="981" y="433" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="1005" y="433" font-family="Consolas, monospace" font-size="11" fill="#7aa2f7">productid</text>
+<text x="1229" y="433" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="1005" y="455" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">orderqty</text>
+<text x="1229" y="455" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">INTEGER</text>
+<text x="1005" y="477" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">unitprice</text>
+<text x="1229" y="477" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(19,4)</text>
+<text x="1005" y="499" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">unitpricediscount</text>
+<text x="1229" y="499" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(5,4)</text>
+<text x="1005" y="521" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">linetotal</text>
+<text x="1229" y="521" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(19,4) GEN</text>
+<text x="1005" y="543" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">rowguid</text>
+<text x="1229" y="543" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">UUID</text>
+</g>
+<g>
+<rect x="40" y="720" width="270" height="132" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M40 754 v-27 a7,7 0 0 1 7,-7 h256 a7,7 0 0 1 7,7 v27 z" fill="#20372f"/>
+<line x1="40" y1="754" x2="310" y2="754" stroke="#4ec9a0" stroke-width="1.2" opacity="0.75"/>
+<text x="52" y="742" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#4ec9a0">production.productcategory</text>
+<text x="51" y="769" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="75" y="769" font-family="Consolas, monospace" font-size="11" fill="#e0b955">productcategoryid</text>
+<text x="299" y="769" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="75" y="791" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">name</text>
+<text x="299" y="791" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(100)</text>
+<text x="75" y="813" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">rowguid</text>
+<text x="299" y="813" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">UUID</text>
+<text x="75" y="835" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">modifieddate</text>
+<text x="299" y="835" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP</text>
+</g>
+<g>
+<rect x="350" y="720" width="270" height="154" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M350 754 v-27 a7,7 0 0 1 7,-7 h256 a7,7 0 0 1 7,7 v27 z" fill="#20372f"/>
+<line x1="350" y1="754" x2="620" y2="754" stroke="#4ec9a0" stroke-width="1.2" opacity="0.75"/>
+<text x="362" y="742" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#4ec9a0">production.productsubcategory</text>
+<text x="361" y="769" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="385" y="769" font-family="Consolas, monospace" font-size="11" fill="#e0b955">productsubcategoryid</text>
+<text x="609" y="769" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="361" y="791" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="385" y="791" font-family="Consolas, monospace" font-size="11" fill="#7aa2f7">productcategoryid</text>
+<text x="609" y="791" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="385" y="813" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">name</text>
+<text x="609" y="813" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(100)</text>
+<text x="385" y="835" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">rowguid</text>
+<text x="609" y="835" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">UUID</text>
+<text x="385" y="857" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">modifieddate</text>
+<text x="609" y="857" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP</text>
+</g>
+<g>
+<rect x="660" y="720" width="270" height="330" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M660 754 v-27 a7,7 0 0 1 7,-7 h256 a7,7 0 0 1 7,7 v27 z" fill="#20372f"/>
+<line x1="660" y1="754" x2="930" y2="754" stroke="#4ec9a0" stroke-width="1.2" opacity="0.75"/>
+<text x="672" y="742" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#4ec9a0">production.product</text>
+<text x="671" y="769" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="695" y="769" font-family="Consolas, monospace" font-size="11" fill="#e0b955">productid</text>
+<text x="919" y="769" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="695" y="791" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">name</text>
+<text x="919" y="791" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(255)</text>
+<text x="695" y="813" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">productnumber</text>
+<text x="919" y="813" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(50)</text>
+<text x="695" y="835" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">color</text>
+<text x="919" y="835" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(50)  NULL</text>
+<text x="695" y="857" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">standardcost</text>
+<text x="919" y="857" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(19,4)</text>
+<text x="695" y="879" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">listprice</text>
+<text x="919" y="879" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(19,4)</text>
+<text x="695" y="901" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">size</text>
+<text x="919" y="901" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">VARCHAR(10)  NULL</text>
+<text x="695" y="923" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">weight</text>
+<text x="919" y="923" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(10,3)  NULL</text>
+<text x="671" y="945" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="695" y="945" font-family="Consolas, monospace" font-size="11" fill="#7aa2f7">productsubcategoryid</text>
+<text x="919" y="945" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="695" y="967" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">sellstartdate</text>
+<text x="919" y="967" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP</text>
+<text x="695" y="989" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">sellenddate</text>
+<text x="919" y="989" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP  NULL</text>
+<text x="695" y="1011" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">isactive</text>
+<text x="919" y="1011" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BOOLEAN</text>
+<text x="695" y="1033" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">rowguid</text>
+<text x="919" y="1033" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">UUID</text>
+</g>
+<g>
+<rect x="970" y="720" width="270" height="220" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<path d="M970 754 v-27 a7,7 0 0 1 7,-7 h256 a7,7 0 0 1 7,7 v27 z" fill="#33253c"/>
+<line x1="970" y1="754" x2="1240" y2="754" stroke="#c08ad8" stroke-width="1.2" opacity="0.75"/>
+<text x="982" y="742" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#c08ad8">inventory.storeinventory</text>
+<text x="981" y="769" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#e0b955">PK</text>
+<text x="1005" y="769" font-family="Consolas, monospace" font-size="11" fill="#e0b955">storeinventoryid</text>
+<text x="1229" y="769" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="981" y="791" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="1005" y="791" font-family="Consolas, monospace" font-size="11" fill="#7aa2f7">storeid</text>
+<text x="1229" y="791" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="981" y="813" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="1005" y="813" font-family="Consolas, monospace" font-size="11" fill="#7aa2f7">productid</text>
+<text x="1229" y="813" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">BIGINT</text>
+<text x="1005" y="835" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">quantityonhand</text>
+<text x="1229" y="835" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(14,3)</text>
+<text x="1005" y="857" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">reorderpoint</text>
+<text x="1229" y="857" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(14,3)</text>
+<text x="1005" y="879" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">safetystocklevel</text>
+<text x="1229" y="879" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">NUMERIC(14,3)</text>
+<text x="1005" y="901" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">laststocktakeat</text>
+<text x="1229" y="901" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">TIMESTAMP  NULL</text>
+<text x="1005" y="923" font-family="Consolas, monospace" font-size="11" fill="#d6dae0">rowguid</text>
+<text x="1229" y="923" text-anchor="end" font-family="Consolas, monospace" font-size="9" fill="#8b939d">UUID</text>
+</g>
+<rect x="40" y="900" width="560" height="150" rx="7" fill="#24272c" stroke="#3a3f47" stroke-width="1.2"/>
+<text x="56" y="926" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#d6dae0">retail_training — учебная модель</text>
+<text x="56" y="952" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#e0b955">PK</text>
+<text x="112" y="952" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8b939d">первичный ключ</text>
+<text x="56" y="973" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#7aa2f7">FK</text>
+<text x="112" y="973" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8b939d">внешний ключ</text>
+<text x="56" y="994" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#8b939d">NULL</text>
+<text x="112" y="994" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8b939d">столбец допускает NULL</text>
+<text x="56" y="1015" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#8b939d">GEN</text>
+<text x="112" y="1015" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8b939d">вычисляемый столбец (STORED)</text>
+<line x1="340" y1="960" x2="430" y2="960" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="351" y1="953" x2="351" y2="967" stroke="#6f7883" stroke-width="1.6"/>
+<line x1="417" y1="960" x2="430" y2="967" stroke="#6f7883" stroke-width="1.4"/>
+<line x1="417" y1="960" x2="430" y2="953" stroke="#6f7883" stroke-width="1.4"/>
+<text x="385" y="950" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">1:N</text>
+<text x="334" y="982" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">лапка — сторона «много»</text>
+<rect x="340" y="991" width="11" height="11" rx="2" fill="#4ec9a0" opacity="0.85"/>
+<text x="358" y="1000" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">production — товары</text>
+<rect x="470" y="991" width="11" height="11" rx="2" fill="#6fa8dc" opacity="0.85"/>
+<text x="488" y="1000" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">sales — продажи</text>
+<rect x="340" y="1013" width="11" height="11" rx="2" fill="#d8a657" opacity="0.85"/>
+<text x="358" y="1022" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">person — люди</text>
+<rect x="470" y="1013" width="11" height="11" rx="2" fill="#c08ad8" opacity="0.85"/>
+<text x="488" y="1022" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8b939d">inventory — остатки</text>
+</svg>

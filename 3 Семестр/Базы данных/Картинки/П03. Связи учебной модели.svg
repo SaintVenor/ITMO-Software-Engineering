@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 560" width="1030" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0caf5"/></marker></defs>
+<line x1="155" y1="270" x2="155" y2="210" stroke="#c0caf5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="163.0" y="244.0" fill="#a9b1d6" font-size="12">N:1</text>
+<line x1="155" y1="150" x2="155" y2="90" stroke="#c0caf5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="163.0" y="124.0" fill="#a9b1d6" font-size="12">N:1</text>
+<line x1="390" y1="299" x2="282" y2="299" stroke="#c0caf5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="318" y="292" fill="#a9b1d6" font-size="12">N:1</text>
+<line x1="515" y1="270" x2="515" y2="210" stroke="#c0caf5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="523.0" y="244.0" fill="#a9b1d6" font-size="12">N:1</text>
+<line x1="640" y1="179" x2="748" y2="179" stroke="#c0caf5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="680" y="172" fill="#a9b1d6" font-size="12">N:1</text>
+<line x1="875" y1="150" x2="875" y2="90" stroke="#c0caf5" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="883.0" y="124.0" fill="#a9b1d6" font-size="12">N:1</text>
+<line x1="640" y1="200" x2="748" y2="282" stroke="#c0caf5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="700" y="228" fill="#a9b1d6" font-size="12">N:1</text>
+<line x1="875" y1="328" x2="875" y2="388" stroke="#c0caf5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="883.0" y="362.0" fill="#a9b1d6" font-size="12">N:1</text>
+<line x1="390" y1="410" x2="282" y2="322" stroke="#c0caf5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="300" y="378" fill="#a9b1d6" font-size="12">N:1</text>
+<line x1="640" y1="419" x2="748" y2="419" stroke="#c0caf5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="680" y="412" fill="#a9b1d6" font-size="12">N:1</text>
+<rect x="30" y="30" width="250" height="58" rx="8" fill="#24283b" stroke="#7aa2f7" stroke-width="1.8"/>
+<text x="42" y="47" fill="#7aa2f7" font-size="11">production.</text>
+<text x="42" y="65" fill="#e6e9f5" font-size="15" font-weight="600">productcategory</text>
+<text x="42" y="81" fill="#8f96b3" font-size="11" font-family="Consolas, monospace">PK productcategoryid</text>
+<rect x="30" y="150" width="250" height="58" rx="8" fill="#24283b" stroke="#7aa2f7" stroke-width="1.8"/>
+<text x="42" y="167" fill="#7aa2f7" font-size="11">production.</text>
+<text x="42" y="185" fill="#e6e9f5" font-size="15" font-weight="600">productsubcategory</text>
+<text x="42" y="201" fill="#8f96b3" font-size="11" font-family="Consolas, monospace">FK productcategoryid</text>
+<rect x="30" y="270" width="250" height="58" rx="8" fill="#24283b" stroke="#7aa2f7" stroke-width="1.8"/>
+<text x="42" y="287" fill="#7aa2f7" font-size="11">production.</text>
+<text x="42" y="305" fill="#e6e9f5" font-size="15" font-weight="600">product</text>
+<text x="42" y="321" fill="#8f96b3" font-size="11" font-family="Consolas, monospace">FK productsubcategoryid</text>
+<rect x="390" y="150" width="250" height="58" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="1.8"/>
+<text x="402" y="167" fill="#9ece6a" font-size="11">sales.</text>
+<text x="402" y="185" fill="#e6e9f5" font-size="15" font-weight="600">salesorderheader</text>
+<text x="402" y="201" fill="#8f96b3" font-size="11" font-family="Consolas, monospace">FK customerid, posterminalid</text>
+<rect x="390" y="270" width="250" height="58" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="1.8"/>
+<text x="402" y="287" fill="#9ece6a" font-size="11">sales.</text>
+<text x="402" y="305" fill="#e6e9f5" font-size="15" font-weight="600">salesorderdetail</text>
+<text x="402" y="321" fill="#8f96b3" font-size="11" font-family="Consolas, monospace">FK salesorderid, productid</text>
+<rect x="390" y="390" width="250" height="58" rx="8" fill="#24283b" stroke="#bb9af7" stroke-width="1.8"/>
+<text x="402" y="407" fill="#bb9af7" font-size="11">inventory.</text>
+<text x="402" y="425" fill="#e6e9f5" font-size="15" font-weight="600">storeinventory</text>
+<text x="402" y="441" fill="#8f96b3" font-size="11" font-family="Consolas, monospace">FK storeid, productid</text>
+<rect x="750" y="30" width="250" height="58" rx="8" fill="#24283b" stroke="#e0af68" stroke-width="1.8"/>
+<text x="762" y="47" fill="#e0af68" font-size="11">person.</text>
+<text x="762" y="65" fill="#e6e9f5" font-size="15" font-weight="600">person</text>
+<text x="762" y="81" fill="#8f96b3" font-size="11" font-family="Consolas, monospace">PK personid</text>
+<rect x="750" y="150" width="250" height="58" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="1.8"/>
+<text x="762" y="167" fill="#9ece6a" font-size="11">sales.</text>
+<text x="762" y="185" fill="#e6e9f5" font-size="15" font-weight="600">customer</text>
+<text x="762" y="201" fill="#8f96b3" font-size="11" font-family="Consolas, monospace">FK personid</text>
+<rect x="750" y="270" width="250" height="58" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="1.8"/>
+<text x="762" y="287" fill="#9ece6a" font-size="11">sales.</text>
+<text x="762" y="305" fill="#e6e9f5" font-size="15" font-weight="600">posterminal</text>
+<text x="762" y="321" fill="#8f96b3" font-size="11" font-family="Consolas, monospace">FK storeid</text>
+<rect x="750" y="390" width="250" height="58" rx="8" fill="#24283b" stroke="#9ece6a" stroke-width="1.8"/>
+<text x="762" y="407" fill="#9ece6a" font-size="11">sales.</text>
+<text x="762" y="425" fill="#e6e9f5" font-size="15" font-weight="600">store</text>
+<text x="762" y="441" fill="#8f96b3" font-size="11" font-family="Consolas, monospace">PK storeid</text>
+<text x="632" y="287" fill="#f7768e" font-size="11" text-anchor="end">связующая M:N</text>
+<text x="632" y="407" fill="#f7768e" font-size="11" text-anchor="end">связующая M:N</text>
+<line x1="30" y1="490" x2="80" y2="490" stroke="#c0caf5" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="92" y="494" fill="#c0caf5" font-size="13">внешний ключ ребёнка → первичный ключ родителя; N:1 читается «много строк ребёнка — одна строка родителя»</text>
+<line x1="30" y1="518" x2="80" y2="518" stroke="#c0caf5" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="92" y="522" fill="#c0caf5" font-size="13">внешний ключ может быть NULL: соединять через LEFT JOIN, если строки ребёнка нельзя терять</text>
+</svg>

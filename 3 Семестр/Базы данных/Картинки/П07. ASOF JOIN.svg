@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e0b050"/>
+    </marker>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9aa4b2"/>
+    </marker>
+  </defs>
+
+  <text x="380" y="28" text-anchor="middle" fill="#e6e6e6" font-size="16" font-weight="600">ASOF LEFT JOIN: store_id = 7, product_id = 42</text>
+
+  <!-- snapshots axis -->
+  <text x="30" y="92" fill="#9aa4b2" font-size="13">снимки</text>
+  <line x1="110" y1="88" x2="730" y2="88" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#axis)"/>
+
+  <!-- orders axis -->
+  <text x="30" y="212" fill="#9aa4b2" font-size="13">заказы</text>
+  <line x1="110" y1="208" x2="730" y2="208" stroke="#9aa4b2" stroke-width="1.5" marker-end="url(#axis)"/>
+
+  <!-- snapshots -->
+  <g font-size="12" text-anchor="middle">
+    <circle cx="200" cy="88" r="7" fill="#5aa0e0"/>
+    <text x="200" y="66" fill="#cfd8e3">01.03</text>
+    <text x="200" y="116" fill="#cfd8e3">stock 30</text>
+
+    <circle cx="400" cy="88" r="7" fill="#5aa0e0"/>
+    <text x="400" y="66" fill="#cfd8e3">15.03</text>
+    <text x="400" y="116" fill="#cfd8e3">stock 12</text>
+
+    <circle cx="600" cy="88" r="7" fill="#5aa0e0"/>
+    <text x="600" y="66" fill="#cfd8e3">31.03</text>
+    <text x="600" y="116" fill="#cfd8e3">stock 5</text>
+  </g>
+
+  <!-- orders -->
+  <g font-size="12" text-anchor="middle">
+    <rect x="133" y="200" width="14" height="16" fill="#e07a6a"/>
+    <text x="140" y="236" fill="#cfd8e3">25.02</text>
+    <text x="140" y="254" fill="#e07a6a">нет пары → 0</text>
+
+    <rect x="313" y="200" width="14" height="16" fill="#7cc47c"/>
+    <text x="320" y="236" fill="#cfd8e3">10.03 14:20</text>
+
+    <rect x="453" y="200" width="14" height="16" fill="#7cc47c"/>
+    <text x="460" y="236" fill="#cfd8e3">20.03 09:05</text>
+
+    <rect x="643" y="200" width="14" height="16" fill="#7cc47c"/>
+    <text x="650" y="236" fill="#cfd8e3">31.03 18:40</text>
+  </g>
+
+  <!-- matches: each order to latest snapshot_ts <= order_ts -->
+  <g stroke="#e0b050" stroke-width="1.6" fill="none">
+    <line x1="318" y1="198" x2="206" y2="98" marker-end="url(#arr)"/>
+    <line x1="458" y1="198" x2="404" y2="98" marker-end="url(#arr)"/>
+    <line x1="648" y1="198" x2="604" y2="98" marker-end="url(#arr)"/>
+  </g>
+
+  <text x="380" y="285" text-anchor="middle" fill="#9aa4b2" font-size="12">каждый заказ берёт последний снимок с snapshot_ts ≤ order_ts; снимок 31.03 = 31.03 00:00, поэтому подходит заказу того же дня</text>
+</svg>

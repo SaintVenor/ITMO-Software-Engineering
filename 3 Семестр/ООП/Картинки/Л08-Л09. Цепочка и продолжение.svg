@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-label="Цепочка: next относится к вызову">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="#8ab4f8"/></marker></defs>
+<rect width="100%" height="100%" rx="18" fill="#151a24"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#eef2f8">
+<text x="36" y="49" font-size="26" font-weight="700">Цепочка: next относится к вызову</text>
+<text x="36" y="82" font-size="17" fill="#bdc7d8">Обработчик хранит собственные зависимости, но не хранит следующее звено</text>
+<rect x="40" y="130" width="300" height="135" rx="12" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="60" y="162" font-size="19" font-weight="600" fill="#8ab4f8">Проверка суммы</text>
+<text x="60" y="193" font-size="17">Нарушение → Inapplicable</text>
+<text x="60" y="218" font-size="17">Иначе → next(request, context)</text>
+<rect x="410" y="130" width="300" height="135" rx="12" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="430" y="162" font-size="19" font-weight="600" fill="#8ab4f8">Проверка срока купона</text>
+<text x="430" y="193" font-size="17">Время — через TimeProvider</text>
+<text x="430" y="218" font-size="17">Иначе → next(request, context)</text>
+<rect x="780" y="130" width="300" height="135" rx="12" fill="#222b3a" stroke="#85dab5" stroke-width="2"/>
+<text x="800" y="162" font-size="19" font-weight="600" fill="#85dab5">Расчёт скидки</text>
+<text x="800" y="193" font-size="17">Финальный обработчик</text>
+<text x="800" y="218" font-size="17">Нет параметра next</text>
+<path d="M340 190 H410" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M710 190 H780" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="353" y="174" font-size="17" fill="#bdc7d8">next</text>
+<text x="723" y="174" font-size="17" fill="#bdc7d8">next</text>
+<rect x="40" y="350" width="1040" height="105" rx="12" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="60" y="382" font-size="19" font-weight="600" fill="#8ab4f8">Построитель цепочки</text>
+<text x="60" y="413" font-size="17">Then&lt;...&gt;() → Then&lt;...&gt;() → FinishWith&lt;DiscountCalculationLink&gt;()</text>
+<text x="60" y="438" font-size="17">Промежуточная конфигурация не является готовой цепочкой.</text>
+<text x="40" y="313" font-size="17" fill="#bdc7d8">При нарушении правила возвращается отказ; остальные звенья не вызываются.</text>
+<text x="40" y="505" font-size="17" fill="#bdc7d8">Порядок и связи задаются при сборке. Общую проверку можно включать в разные цепочки.</text>
+<text x="40" y="541" font-size="17" fill="#bdc7d8">Отказ завершает обработку сразу; финал обрабатывает запрос, прошедший все проверки.</text>
+</g></svg>

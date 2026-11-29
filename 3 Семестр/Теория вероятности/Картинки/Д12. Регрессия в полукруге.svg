@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" width="680" height="330" font-family="Georgia, 'Times New Roman', serif" font-size="18">
+<title>Линия регрессии проходит через середины вертикальных сечений полукруга</title>
+<defs><marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9aa0a6"/></marker></defs>
+<path d="M60 255A180 180 0 0 1 420 255Z" fill="#5b9bd5" fill-opacity=".15" stroke="#5b9bd5" stroke-width="2.5"/>
+<g stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"><path d="M35 255H455"/><path d="M240 275V45"/></g>
+<path d="M60 255A180 90 0 0 1 420 255" fill="none" stroke="#e8c547" stroke-width="2.5"/>
+<path d="M348 111V255" stroke="#ff6b7a" stroke-width="2.5"/>
+<g fill="#ff6b7a"><circle cx="348" cy="111" r="4"/><circle cx="348" cy="183" r="5"/><circle cx="348" cy="255" r="4"/></g>
+<g fill="#9aa0a6"><text x="460" y="261" font-style="italic">x</text><text x="231" y="32" font-style="italic">y</text><text x="219" y="277">O</text><text x="46" y="279">−1</text><text x="416" y="279">1</text></g>
+<text x="344" y="279" fill="#ff6b7a" font-style="italic">x</text>
+<path d="M355 108L396 84H449" fill="none" stroke="#5b9bd5"/>
+<text x="460" y="89" fill="#5b9bd5" font-style="italic">h(x) = √(1 − x²)</text>
+<path d="M356 182L405 160H449" fill="none" stroke="#e8c547"/>
+<text x="460" y="166" fill="#e8c547" font-style="italic">m(x) = h(x)/2</text>
+<text x="340" y="313" text-anchor="middle" fill="#d4d4d4">При заданном x ордината равномерна по высоте сечения.</text>
+</svg>

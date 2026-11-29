@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" width="880" height="360" font-family="Georgia, 'Times New Roman', serif" font-size="19">
+<title>Область накопления вероятности и приращение по прямоугольнику</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9aa0a6"/></marker></defs>
+<g text-anchor="middle" fill="#d4d4d4"><text x="220" y="34">Область для F(x, y)</text><text x="655" y="34">Приращение по четырём углам</text></g>
+<path d="M22 118H295V307H22Z" fill="#5b9bd5" fill-opacity=".23"/>
+<path d="M22 118H295V307" fill="none" stroke="#5b9bd5" stroke-width="2" stroke-dasharray="6 5"/>
+<g fill="none" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#arrow)"><path d="M22 220H400"/><path d="M147 307V65"/><path d="M475 275H846"/><path d="M510 307V65"/></g>
+<g fill="#9aa0a6" font-style="italic"><text x="400" y="242">u</text><text x="126" y="67">v</text><text x="125" y="241">O</text><text x="846" y="297">u</text><text x="489" y="67">v</text><text x="488" y="298">O</text></g>
+<g fill="#5b9bd5" font-style="italic"><text x="301" y="114">(x, y)</text><text x="185" y="170">u &lt; x</text><text x="185" y="198">v &lt; y</text></g>
+<path d="M575 196H759V100H575Z" fill="#ff6b7a" fill-opacity=".19"/>
+<path d="M575 100V196H759" fill="none" stroke="#ff6b7a" stroke-width="2.4"/>
+<path d="M575 100H759V196" fill="none" stroke="#ff6b7a" stroke-width="2.4" stroke-dasharray="6 5"/>
+<path d="M510 196H575V275M510 100H575M759 196V275" fill="none" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<g fill="#d4d4d4" font-style="italic"><text x="565" y="300">x₁</text><text x="750" y="300">x₂</text><text x="479" y="200">y₁</text><text x="479" y="105">y₂</text></g>
+<g fill="#d4d4d4" text-anchor="middle" font-size="16"><text x="220" y="341">Область продолжается влево и вниз</text><text x="655" y="341">Пунктирная граница исключена</text></g>
+</svg>

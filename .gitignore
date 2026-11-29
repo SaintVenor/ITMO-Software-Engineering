@@ -1,0 +1,20 @@
+# Private materials
+/Mentor/
+Личные материалы/
+Черновики/
+.versions/
+*.state.md
+*.pdf
+
+# Local configuration and system files
+.obsidian/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+.venv/

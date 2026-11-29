@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 460" width="1040" height="460">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b93a1"/></marker>
+<style>
+.h{fill:#e6e6e6;font:600 15px sans-serif}
+.t{fill:#e6e6e6;font:600 13px sans-serif}
+.m{fill:#c9ccd1;font:12px monospace}
+.s{fill:#c9ccd1;font:13px sans-serif}
+.box{fill:#2b2d31;stroke:#5c6370;stroke-width:1.2}
+.sub{fill:#262a33;stroke:#7cc4fa;stroke-width:1.2}
+.res{fill:#2b2d31;stroke:#7fd18b;stroke-width:1.2}
+.resb{fill:#2b2d31;stroke:#f28b6d;stroke-width:1.2}
+.sep{stroke:#5c6370}
+.e{stroke:#8b93a1;stroke-width:1.4;fill:none;marker-end:url(#ar)}
+.ok{fill:#7fd18b}
+.bad{fill:#f28b6d}
+.k{fill:#f2c66d}
+</style>
+</defs>
+<rect width="1040" height="460" rx="12" fill="#1e1f22"/>
+<text class="h" x="20" y="30">Коррелированный подзапрос: значение берётся из текущей строки внешнего запроса</text>
+
+<text class="t ok" x="20" y="60">С условием связи od.productid = p.productid</text>
+<g transform="translate(20,72)"><rect class="box" width="200" height="128" rx="8"/><text class="t" x="100" y="19" text-anchor="middle">product AS p</text><line class="sep" x1="0" y1="28" x2="200" y2="28"/><text class="m" x="14" y="52">productid = <tspan class="k">707</tspan></text><text class="m" x="14" y="82">productid = <tspan class="k">708</tspan></text><text class="m" x="14" y="112">productid = <tspan class="k">999</tspan></text></g>
+<rect class="sub" x="270" y="107" width="470" height="26" rx="6"/><text class="m" x="282" y="124">SELECT AVG(od.unitprice) … WHERE od.productid = <tspan class="k">707</tspan></text>
+<rect class="sub" x="270" y="137" width="470" height="26" rx="6"/><text class="m" x="282" y="154">SELECT AVG(od.unitprice) … WHERE od.productid = <tspan class="k">708</tspan></text>
+<rect class="sub" x="270" y="167" width="470" height="26" rx="6"/><text class="m" x="282" y="184">SELECT AVG(od.unitprice) … WHERE od.productid = <tspan class="k">999</tspan></text>
+<path class="e" d="M220,120 L268,120"/><path class="e" d="M220,150 L268,150"/><path class="e" d="M220,180 L268,180"/>
+<path class="e" d="M740,120 L788,120"/><path class="e" d="M740,150 L788,150"/><path class="e" d="M740,180 L788,180"/>
+<rect class="res" x="790" y="107" width="230" height="26" rx="6"/><text class="m" x="802" y="124">среднее по продажам 707</text>
+<rect class="res" x="790" y="137" width="230" height="26" rx="6"/><text class="m" x="802" y="154">среднее по продажам 708</text>
+<rect class="res" x="790" y="167" width="230" height="26" rx="6"/><text class="m" x="802" y="184">NULL: продаж нет</text>
+
+<text class="t bad" x="20" y="245">Условие связи забыли</text>
+<g transform="translate(20,257)"><rect class="box" width="200" height="128" rx="8"/><text class="t" x="100" y="19" text-anchor="middle">product AS p</text><line class="sep" x1="0" y1="28" x2="200" y2="28"/><text class="m" x="14" y="52">productid = 707</text><text class="m" x="14" y="82">productid = 708</text><text class="m" x="14" y="112">productid = 999</text></g>
+<rect class="sub" x="270" y="282" width="470" height="96" rx="6" style="stroke:#f28b6d"/>
+<text class="m" x="505" y="315" text-anchor="middle">SELECT AVG(od.unitprice)</text>
+<text class="m" x="505" y="335" text-anchor="middle">FROM sales.salesorderdetail AS od</text>
+<text class="m bad" x="505" y="355" text-anchor="middle">(на p не ссылается: результат один на всех)</text>
+<path class="e" d="M220,305 L268,305"/><path class="e" d="M220,335 L268,335"/><path class="e" d="M220,365 L268,365"/>
+<path class="e" d="M740,330 L788,305"/><path class="e" d="M740,330 L788,335"/><path class="e" d="M740,330 L788,365"/>
+<rect class="resb" x="790" y="292" width="230" height="26" rx="6"/><text class="m" x="802" y="309">среднее по ВСЕМ продажам</text>
+<rect class="resb" x="790" y="322" width="230" height="26" rx="6"/><text class="m" x="802" y="339">среднее по ВСЕМ продажам</text>
+<rect class="resb" x="790" y="352" width="230" height="26" rx="6"/><text class="m" x="802" y="369">среднее по ВСЕМ продажам</text>
+
+<text class="s" x="20" y="425">Без условия запрос выполняется без ошибки: все строки получают одно и то же число, и заметить это можно только по данным.</text>
+</svg>

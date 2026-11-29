@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 730" width="1400" height="730" font-family="Georgia, 'Times New Roman', serif">
+
+<defs>
+
+<marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+
+</marker>
+
+<marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/>
+
+</marker>
+
+</defs>
+
+<!-- ==================== ПАНЕЛЬ A ==================== -->
+
+<text x="350" y="52" text-anchor="middle" font-size="21" fill="#d4d4d4">Область, правильная по Oy</text>
+
+<!-- оси -->
+
+<line x1="110" y1="600" x2="630" y2="600" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+
+<line x1="110" y1="600" x2="110" y2="120" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+
+<text x="646" y="606" font-size="18" font-style="italic" fill="#9aa0a6">x</text>
+
+<text x="96" y="110" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+
+<text x="86" y="620" font-size="18" fill="#9aa0a6">O</text>
+
+<!-- вспомогательные пунктиры -->
+
+<line x1="200" y1="520" x2="200" y2="600" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+<line x1="480" y1="500" x2="480" y2="600" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+<line x1="320" y1="545" x2="320" y2="600" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+<!-- область -->
+
+<path d="M 200 300 C 250 252 285 244 320 250 C 380 260 440 302 480 330 L 480 500 C 428 494 380 540 320 545 C 272 549 238 532 200 520 Z"
+
+fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.6" stroke-linejoin="round"/>
+
+<text x="252" y="408" font-size="27" font-style="italic" fill="#5b9bd5">D</text>
+
+<!-- подвижная вертикаль -->
+
+<line x1="320" y1="545" x2="320" y2="262" stroke="#ff6b7a" stroke-width="2.4" marker-end="url(#accent)"/>
+
+<circle cx="320" cy="545" r="4.5" fill="#ff6b7a"/>
+
+<circle cx="320" cy="250" r="4.5" fill="#ff6b7a"/>
+
+<!-- подписи границ -->
+
+<text x="418" y="252" font-size="18" font-style="italic" fill="#5b9bd5">y = &#966;<tspan font-size="13" dy="5">2</tspan><tspan dy="-5">(x)</tspan></text>
+
+<text x="352" y="588" font-size="18" font-style="italic" fill="#5b9bd5">y = &#966;<tspan font-size="13" dy="5">1</tspan><tspan dy="-5">(x)</tspan></text>
+
+<!-- отметки на оси -->
+
+<text x="200" y="628" text-anchor="middle" font-size="18" font-style="italic" fill="#9aa0a6">a</text>
+
+<text x="480" y="628" text-anchor="middle" font-size="18" font-style="italic" fill="#9aa0a6">b</text>
+
+<text x="320" y="628" text-anchor="middle" font-size="18" font-style="italic" fill="#ff6b7a">x</text>
+
+<!-- ==================== ПАНЕЛЬ B ==================== -->
+
+<text x="1050" y="52" text-anchor="middle" font-size="21" fill="#d4d4d4">Криволинейный цилиндр над областью</text>
+
+<!-- оси -->
+
+<line x1="900" y1="520" x2="1345" y2="520" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+
+<line x1="900" y1="520" x2="900" y2="100" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+
+<line x1="900" y1="520" x2="792" y2="638" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+
+<text x="1360" y="526" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+
+<text x="886" y="90" font-size="18" font-style="italic" fill="#9aa0a6">z</text>
+
+<text x="772" y="662" font-size="18" font-style="italic" fill="#9aa0a6">x</text>
+
+<text x="868" y="546" font-size="18" fill="#9aa0a6">O</text>
+
+<!-- боковая поверхность -->
+
+<path d="M 880 520 L 880 335 C 942 276 998 292 1058 320 C 1110 344 1150 322 1180 300 L 1180 520
+
+A 150 55 0 0 1 880 520 Z"
+
+fill="#5b9bd5" fill-opacity="0.18" stroke="none"/>
+
+<!-- основание -->
+
+<ellipse cx="1030" cy="520" rx="150" ry="55" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.6"/>
+
+<line x1="880" y1="520" x2="880" y2="335" stroke="#5b9bd5" stroke-width="2"/>
+
+<line x1="1180" y1="520" x2="1180" y2="300" stroke="#5b9bd5" stroke-width="2"/>
+
+<!-- поверхность -->
+
+<path d="M 880 335 C 942 276 998 292 1058 320 C 1110 344 1150 322 1180 300
+
+C 1152 254 1082 232 1030 238 C 976 244 908 288 880 335 Z"
+
+fill="#e8c547" fill-opacity="0.25" stroke="#e8c547" stroke-width="2.6" stroke-linejoin="round"/>
+
+<text x="1200" y="286" font-size="18" font-style="italic" fill="#e8c547">z = f(x, y)</text>
+
+<text x="930" y="556" font-size="27" font-style="italic" fill="#5b9bd5">D</text>
+
+<!-- подвижная вертикаль -->
+
+<line x1="1050" y1="540" x2="1050" y2="306" stroke="#ff6b7a" stroke-width="2.4" marker-end="url(#accent)"/>
+
+<circle cx="1050" cy="540" r="4.5" fill="#ff6b7a"/>
+
+<circle cx="1050" cy="300" r="4.5" fill="#ff6b7a"/>
+
+<text x="1062" y="428" font-size="18" font-style="italic" fill="#ff6b7a">f(x, y)</text>
+
+<text x="1062" y="558" font-size="17" font-style="italic" fill="#ff6b7a">(x, y)</text>
+
+<!-- ==================== ИТОГ ==================== -->
+
+<text x="700" y="700" text-anchor="middle" font-size="20" fill="#d4d4d4">Внешний интеграл идёт по проекции на ось, внутренний — по отрезку сечения</text>
+
+</svg>

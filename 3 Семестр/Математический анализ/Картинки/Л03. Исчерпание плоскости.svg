@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="1400" height="700" font-family="Georgia, 'Times New Roman', serif">
+
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== ПАНЕЛЬ A: круги ==================== -->
+
+  <text x="350" y="52" text-anchor="middle" font-size="21" fill="#d4d4d4">Исчерпание кругами</text>
+
+  <!-- следующий круг, ещё не взятый -->
+  <circle cx="350" cy="370" r="235" fill="none" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <!-- E_1, E_2 -->
+  <circle cx="350" cy="370" r="120" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.2"/>
+  <circle cx="350" cy="370" r="60" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.2"/>
+
+  <!-- текущий E_n -->
+  <circle cx="350" cy="370" r="180" fill="none" stroke="#ff6b7a" stroke-width="2.6"/>
+
+  <!-- оси -->
+  <line x1="90" y1="370" x2="620" y2="370" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="350" y1="640" x2="350" y2="100" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="634" y="376" font-size="18" font-style="italic" fill="#9aa0a6">x</text>
+  <text x="336" y="92" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="330" y="392" font-size="18" fill="#9aa0a6">O</text>
+
+  <!-- радиус n -->
+  <line x1="350" y1="370" x2="477" y2="243" stroke="#ff6b7a" stroke-width="2" marker-end="url(#accent)"/>
+  <text x="420" y="292" font-size="18" font-style="italic" fill="#ff6b7a">n</text>
+
+  <!-- подписи -->
+  <text x="364" y="352" font-size="18" font-style="italic" fill="#5b9bd5">E<tspan font-size="13" dy="5">1</tspan></text>
+  <text x="250" y="300" font-size="18" font-style="italic" fill="#5b9bd5">E<tspan font-size="13" dy="5">2</tspan></text>
+  <text x="200" y="228" font-size="18" font-style="italic" fill="#ff6b7a">E<tspan font-size="13" dy="5">n</tspan></text>
+  <text x="150" y="560" font-size="17" font-style="italic" fill="#9aa0a6">E<tspan font-size="12" dy="5">n+1</tspan></text>
+  <text x="350" y="672" text-anchor="middle" font-size="17" font-style="italic" fill="#d4d4d4">x² + y² &lt; n²</text>
+
+  <!-- ==================== ПАНЕЛЬ B: квадраты ==================== -->
+
+  <text x="1050" y="52" text-anchor="middle" font-size="21" fill="#d4d4d4">Исчерпание квадратами</text>
+
+  <!-- следующий квадрат -->
+  <rect x="815" y="135" width="470" height="470" fill="none" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <!-- E_1, E_2 -->
+  <rect x="930" y="250" width="240" height="240" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.2"/>
+  <rect x="990" y="310" width="120" height="120" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.2"/>
+
+  <!-- текущий E_n -->
+  <rect x="870" y="190" width="360" height="360" fill="none" stroke="#ff6b7a" stroke-width="2.6"/>
+
+  <!-- оси -->
+  <line x1="790" y1="370" x2="1320" y2="370" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="1050" y1="640" x2="1050" y2="100" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="1334" y="376" font-size="18" font-style="italic" fill="#9aa0a6">x</text>
+  <text x="1036" y="92" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="1030" y="392" font-size="18" fill="#9aa0a6">O</text>
+
+  <!-- отметки ±n -->
+  <text x="1236" y="394" font-size="18" font-style="italic" fill="#ff6b7a">n</text>
+  <text x="840" y="394" font-size="18" font-style="italic" fill="#ff6b7a">−n</text>
+
+  <!-- подписи -->
+  <text x="1064" y="352" font-size="18" font-style="italic" fill="#5b9bd5">E<tspan font-size="13" dy="5">1</tspan></text>
+  <text x="944" y="276" font-size="18" font-style="italic" fill="#5b9bd5">E<tspan font-size="13" dy="5">2</tspan></text>
+  <text x="884" y="216" font-size="18" font-style="italic" fill="#ff6b7a">E<tspan font-size="13" dy="5">n</tspan></text>
+  <text x="828" y="160" font-size="17" font-style="italic" fill="#9aa0a6">E<tspan font-size="12" dy="5">n+1</tspan></text>
+  <text x="1050" y="672" text-anchor="middle" font-size="17" font-style="italic" fill="#d4d4d4">|x| &lt; n, |y| &lt; n</text>
+
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c9ccd6"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7bd88f"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="600" fill="#1c1d22"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="600" fill="#e8e9ee">Два контура практики 3</text>
+
+  <!-- Левая панель -->
+  <rect x="24" y="60" width="436" height="420" rx="14" fill="#23252d" stroke="#6ea8fe" stroke-width="1.5"/>
+  <text x="242" y="88" text-anchor="middle" font-size="16" font-weight="600" fill="#6ea8fe">Рабочий контур (облачная модель)</text>
+
+  <rect x="50" y="106" width="384" height="62" rx="10" fill="#2d3039" stroke="#4a4f5c"/>
+  <text x="242" y="132" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e9ee">Студент</text>
+  <text x="242" y="154" text-anchor="middle" font-size="13" fill="#b8bcc8">ставит задачи, даёт оценку, проверяет diff и события</text>
+
+  <rect x="50" y="210" width="384" height="96" rx="10" fill="#2d3039" stroke="#6ea8fe"/>
+  <text x="242" y="238" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e9ee">OpenCode · агент Build</text>
+  <text x="242" y="262" text-anchor="middle" font-size="13" fill="#b8bcc8">openai/gpt-5 через VseLLM</text>
+  <text x="242" y="284" text-anchor="middle" font-size="13" fill="#b8bcc8">выполняет команды, готовит эталоны, ведёт отчёт</text>
+
+  <rect x="50" y="350" width="384" height="104" rx="10" fill="#2d3039" stroke="#4a4f5c"/>
+  <text x="242" y="378" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e9ee">Репозиторий (форк)</text>
+  <text x="242" y="402" text-anchor="middle" font-size="13" fill="#b8bcc8">REPORT.md · lab/results/*.json, *.jsonl</text>
+  <text x="242" y="424" text-anchor="middle" font-size="13" fill="#b8bcc8">эталоны с file:line существуют только здесь</text>
+  <text x="242" y="444" text-anchor="middle" font-size="12" fill="#8d92a0">сырые события с reasoning — вне репозитория</text>
+
+  <line x1="242" y1="168" x2="242" y2="208" stroke="#c9ccd6" stroke-width="1.6" marker-start="url(#a)" marker-end="url(#a)"/>
+  <line x1="242" y1="306" x2="242" y2="348" stroke="#c9ccd6" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- Граница -->
+  <line x1="480" y1="64" x2="480" y2="478" stroke="#f0a35e" stroke-width="2" stroke-dasharray="7 6"/>
+
+  <!-- Правая панель -->
+  <rect x="500" y="60" width="436" height="420" rx="14" fill="#23252d" stroke="#7bd88f" stroke-width="1.5"/>
+  <text x="718" y="88" text-anchor="middle" font-size="16" font-weight="600" fill="#7bd88f">Тестируемый контур (локально)</text>
+
+  <rect x="526" y="106" width="384" height="72" rx="10" fill="#2d3039" stroke="#4a4f5c"/>
+  <text x="718" y="134" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e9ee">experiment.py → /api/chat</text>
+  <text x="718" y="158" text-anchor="middle" font-size="13" fill="#b8bcc8">один запрос, без инструментов, этапы 10–50</text>
+
+  <rect x="526" y="210" width="340" height="96" rx="10" fill="#2d3039" stroke="#4a4f5c"/>
+  <text x="696" y="238" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e9ee">opencode run --agent local-guide</text>
+  <text x="696" y="262" text-anchor="middle" font-size="13" fill="#b8bcc8">права: read, glob, grep; прочее deny; steps: 8</text>
+  <text x="696" y="284" text-anchor="middle" font-size="13" fill="#b8bcc8">demo/, новая сессия на вопрос, этапы 50–80</text>
+
+  <rect x="526" y="350" width="384" height="104" rx="10" fill="#2d3039" stroke="#7bd88f"/>
+  <text x="718" y="378" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e9ee">Ollama · localhost:11434</text>
+  <text x="718" y="402" text-anchor="middle" font-size="13" fill="#b8bcc8">qwen3.5:4b, qwen3.5:9b, itmo-agent (контекст 65536)</text>
+  <text x="718" y="424" text-anchor="middle" font-size="13" fill="#b8bcc8">GGUF Q4_K_M · 100% GPU · OLLAMA_NO_CLOUD=1</text>
+  <text x="718" y="444" text-anchor="middle" font-size="12" fill="#8d92a0">/api/chat — нативный API, /v1 — OpenAI-совместимый</text>
+
+  <line x1="888" y1="178" x2="888" y2="348" stroke="#7bd88f" stroke-width="1.6" marker-end="url(#g)"/>
+  <line x1="696" y1="306" x2="696" y2="348" stroke="#7bd88f" stroke-width="1.6" marker-end="url(#g)"/>
+
+  <!-- Запуски через границу -->
+  <line x1="434" y1="236" x2="524" y2="146" stroke="#c9ccd6" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="434" y1="258" x2="524" y2="258" stroke="#c9ccd6" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="452" y="266" width="56" height="18" rx="4" fill="#1c1d22"/><text x="480" y="279" text-anchor="middle" font-size="12" fill="#c9ccd6">запуск</text>
+
+  <!-- Результаты обратно -->
+  <path d="M526,296 C 480,330 470,380 436,392" fill="none" stroke="#c9ccd6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+
+  <!-- Подпись границы -->
+  <rect x="24" y="500" width="912" height="80" rx="12" fill="#2a241d" stroke="#f0a35e" stroke-width="1.2"/>
+  <text x="480" y="530" text-anchor="middle" font-size="14" font-weight="600" fill="#f0a35e">Граница контуров</text>
+  <text x="480" y="554" text-anchor="middle" font-size="13" fill="#e2d6c8">через неё проходит только текст вопроса; эталоны, REPORT.md и история рабочего чата не передаются</text>
+  <text x="480" y="572" text-anchor="middle" font-size="12" fill="#b3a898">обратно идут файлы результатов, а не пересказ</text>
+</svg>
