@@ -148,10 +148,61 @@ def frontmatter(lines, required, report):
     return end + 1
 
 
-def check_markdown(path, contents, draft, catalogue, unstaged_attachments, report):
+def check_links(path, number, line, catalogue, unstaged_attachments, removed, report, only_removed=False):
+    for match in WIKI.finditer(line):
+        target = unquote(re.split(r"[|#]", match[2], maxsplit=1)[0].strip())
+        if not target or re.match(r"^\w+://", target):
+            continue
+        matches = catalogue.wikilink(path, target)
+        lost = not matches and removed is not None and removed.wikilink(path, target)
+        if lost:
+            report("ERROR", number, f"цель wikilink удалена из индекса: {target}")
+        if lost or only_removed:
+            continue
+        if not matches:
+            # Bare raster embeds can point to attachments elsewhere in the vault.
+            # SVGs are repository assets, as are known unstaged attachments.
+            attachment = PurePosixPath(target)
+            local_attachment = (
+                attachment.suffix.lower() == ".svg" and not target.startswith("../")
+                or (unstaged_attachments is not None and key(attachment.name) in unstaged_attachments)
+            )
+            level = "ERROR" if unstaged_attachments is not None and match[1] and local_attachment else "WARN"
+            report(level, number, f"цель wikilink не найдена: {target}")
+        elif matches > 1:
+            report("WARN", number, f"неоднозначный wikilink: {target}")
+    for match in MD_LINK.finditer(line):
+        value = match[2].strip("<>")
+        try:
+            url = urlsplit(value)
+        except ValueError:
+            if not only_removed:
+                report("WARN", number, f"некорректная ссылка: {value}")
+            continue
+        if url.scheme or url.netloc or not url.path:
+            continue
+        target = unquote(url.path)
+        if target.startswith("/"):
+            if not only_removed:
+                report("WARN", number, f"абсолютная ссылка зависит от окружения: {target}")
+            continue
+        relative = key(posixpath.normpath(posixpath.join(posixpath.dirname(path), target)))
+        if relative not in catalogue.paths and relative not in catalogue.dirs:
+            if removed is not None and (relative in removed.paths or relative in removed.dirs):
+                report("ERROR", number, f"цель Markdown-ссылки удалена из индекса: {target}")
+                continue
+            if only_removed:
+                continue
+            level = "ERROR" if unstaged_attachments is not None and match[1] and not relative.startswith("../") else "WARN"
+            report(level, number, f"цель Markdown-ссылки не найдена: {target}")
+
+
+def check_markdown(path, contents, draft, catalogue, unstaged_attachments, removed, report):
     lines = contents.splitlines()
     required = bool(lesson_numbers(path))
     start = frontmatter(lines, required, report)
+    for number, line in enumerate(lines[:start], 1):
+        check_links(path, number, line, catalogue, unstaged_attachments, removed, report)
     block = None
     environments = []
     possible_yaml = None
@@ -192,40 +243,7 @@ def check_markdown(path, contents, draft, catalogue, unstaged_attachments, repor
                 else:
                     environments.pop()
 
-        for match in WIKI.finditer(line):
-            target = unquote(re.split(r"[|#]", match[2], maxsplit=1)[0].strip())
-            if not target or re.match(r"^\w+://", target):
-                continue
-            matches = catalogue.wikilink(path, target)
-            if not matches:
-                # Bare raster embeds can point to attachments elsewhere in the vault.
-                # SVGs are repository assets, as are known unstaged attachments.
-                attachment = PurePosixPath(target)
-                local_attachment = (
-                    attachment.suffix.lower() == ".svg" and not target.startswith("../")
-                    or (unstaged_attachments is not None and key(attachment.name) in unstaged_attachments)
-                )
-                level = "ERROR" if unstaged_attachments is not None and match[1] and local_attachment else "WARN"
-                report(level, number, f"цель wikilink не найдена: {target}")
-            elif matches > 1:
-                report("WARN", number, f"неоднозначный wikilink: {target}")
-        for match in MD_LINK.finditer(line):
-            value = match[2].strip("<>")
-            try:
-                url = urlsplit(value)
-            except ValueError:
-                report("WARN", number, f"некорректная ссылка: {value}")
-                continue
-            if url.scheme or url.netloc or not url.path:
-                continue
-            target = unquote(url.path)
-            if target.startswith("/"):
-                report("WARN", number, f"абсолютная ссылка зависит от окружения: {target}")
-                continue
-            relative = key(posixpath.normpath(posixpath.join(posixpath.dirname(path), target)))
-            if relative not in catalogue.paths and relative not in catalogue.dirs:
-                level = "ERROR" if unstaged_attachments is not None and match[1] and not relative.startswith("../") else "WARN"
-                report(level, number, f"цель Markdown-ссылки не найдена: {target}")
+        check_links(path, number, line, catalogue, unstaged_attachments, removed, report)
 
     if block is not None:
         report("ERROR", block, "блок $$ не закрыт")
@@ -252,7 +270,15 @@ def main():
     root = Path(git(cwd, "rev-parse", "--show-toplevel").decode("utf-8").strip()).resolve()
     indexed = paths_from_git(root, "ls-files", "--cached")
     public = {path for path in indexed if not forbidden(path)}
+    removed = None
+    backlinks = set()
     if args.staged:
+        # With rename detection disabled, a move also exposes its former path.
+        deleted = paths_from_git(root, "diff", "--cached", "--no-renames", "--diff-filter=D", "--name-only")
+        deleted = {path for path in deleted if not forbidden(path)}
+        if deleted:
+            removed = Catalogue(deleted)
+            backlinks = {path for path in public if path.lower().endswith(".md")}
         selected = paths_from_git(root, "diff", "--cached", "--name-only", "--diff-filter=ACMRT", "-M")
     else:
         public.update(path for path in paths_from_git(root, "ls-files", "--others", "--exclude-standard")
@@ -306,7 +332,7 @@ def main():
         for path in sorted(indexed):
             if forbidden(path):
                 report("ERROR", None, "запрещённый путь в индексе Git")
-    for path in sorted(selected):
+    for path in sorted(selected | backlinks):
         file = PurePosixPath(path)
         draft = forbidden(path)
         if (draft and args.staged) or file.suffix.lower() not in {".md", ".svg"}:
@@ -329,7 +355,12 @@ def main():
                 if ElementTree.fromstring(contents).tag != "{http://www.w3.org/2000/svg}svg":
                     report("ERROR", 1, "корневой элемент должен быть SVG с пространством имён SVG")
             else:
-                check_markdown(path, contents.decode("utf-8-sig"), draft, catalogue, unstaged_attachments, report)
+                note = contents.decode("utf-8-sig")
+                if path in selected:
+                    check_markdown(path, note, draft, catalogue, unstaged_attachments, removed, report)
+                else:
+                    for number, line in markdown_lines(note.splitlines(), 0):
+                        check_links(path, number, line, catalogue, None, removed, report, only_removed=True)
         except ElementTree.ParseError as exc:
             report("ERROR", exc.position[0], f"некорректный SVG: {exc}")
         except (OSError, UnicodeError, subprocess.CalledProcessError) as exc:
