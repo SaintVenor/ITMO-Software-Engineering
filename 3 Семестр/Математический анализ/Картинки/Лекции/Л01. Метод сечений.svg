@@ -1,0 +1,44 @@
+<svg viewBox="0 0 640 430" width="640" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+  <defs>
+    <marker id="s1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- оси -->
+  <line x1="180" y1="300" x2="180" y2="50" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#s1)"/>
+  <line x1="180" y1="300" x2="600" y2="300" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#s1)"/>
+  <line x1="180" y1="300" x2="92" y2="392" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#s1)"/>
+  <text x="170" y="44" font-size="15" font-style="italic" fill="#94a3b8">z</text>
+  <text x="606" y="305" font-size="15" font-style="italic" fill="#94a3b8">y</text>
+  <text x="78" y="404" font-size="15" font-style="italic" fill="#94a3b8">x</text>
+  <text x="166" y="318" font-size="13" fill="#94a3b8">O</text>
+
+  <!-- область D на полу -->
+  <ellipse cx="330" cy="300" rx="120" ry="42" fill="#60a5fa" fill-opacity="0.13" stroke="#60a5fa" stroke-width="1.8"/>
+  <text x="238" y="326" font-size="16" font-style="italic" fill="#60a5fa">D</text>
+
+  <!-- бледные пластины -->
+  <g opacity="0.35">
+    <path d="M 258 316 L 402 316 L 402 240 C 360 210 300 214 258 244 Z" fill="#fbbf24" fill-opacity="0.13" stroke="#fbbf24" stroke-width="1"/>
+    <path d="M 240 336 L 384 336 L 384 258 C 342 226 282 232 240 262 Z" fill="#fbbf24" fill-opacity="0.13" stroke="#fbbf24" stroke-width="1"/>
+    <path d="M 294 278 L 438 278 L 438 206 C 396 178 336 180 294 208 Z" fill="#fbbf24" fill-opacity="0.13" stroke="#fbbf24" stroke-width="1"/>
+    <path d="M 312 258 L 456 258 L 456 190 C 414 164 354 164 312 190 Z" fill="#fbbf24" fill-opacity="0.13" stroke="#fbbf24" stroke-width="1"/>
+  </g>
+
+  <!-- выделенная пластина -->
+  <path d="M 276 297 L 420 297 L 420 223 C 378 194 318 197 276 226 Z"
+        fill="#fb7185" fill-opacity="0.28" stroke="#fb7185" stroke-width="2"/>
+  <text x="344" y="266" text-anchor="middle" font-size="17" font-style="italic" fill="#fb7185">S(x)</text>
+
+  <!-- толщина -->
+  <line x1="276" y1="305" x2="262" y2="320" stroke="#fb7185" stroke-width="1.6"/>
+  <line x1="420" y1="305" x2="406" y2="320" stroke="#fb7185" stroke-width="1.6"/>
+  <text x="252" y="336" font-size="14" font-style="italic" fill="#fb7185">dx</text>
+
+  <!-- проекция на Ox -->
+  <line x1="276" y1="297" x2="205" y2="372" stroke="#fb7185" stroke-width="1" stroke-dasharray="4 4" opacity="0.8"/>
+  <text x="212" y="388" font-size="14" font-style="italic" fill="#fb7185">x</text>
+
+  <text x="330" y="416" text-anchor="middle" font-size="14" fill="#e2e8f0">Объём пластины ≈ S(x)·dx; суммируя, получаем V = ∫ S(x) dx</text>
+</svg>

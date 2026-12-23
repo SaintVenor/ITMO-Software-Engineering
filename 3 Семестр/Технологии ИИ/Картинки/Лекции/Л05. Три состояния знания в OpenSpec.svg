@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b95a7"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="400" rx="16" fill="#1b1f27"/>
+  <text x="40" y="44" fill="#e8ecf2" font-size="22" font-weight="700">Три состояния знания в OpenSpec</text>
+  <text x="40" y="70" fill="#9aa4b4" font-size="14">Факт системы, намерение и история хранятся раздельно</text>
+
+  <g font-size="14">
+    <!-- main specs -->
+    <rect x="40" y="105" width="270" height="165" rx="12" fill="#1f3a31" stroke="#5ed1a0"/>
+    <text x="60" y="135" fill="#5ed1a0" font-size="12" font-weight="700" letter-spacing="1">ФАКТ</text>
+    <text x="60" y="160" fill="#e8ecf2" font-family="JetBrains Mono, Consolas, monospace" font-size="15">openspec/specs/</text>
+    <text x="60" y="190" fill="#c3cbd8">Текущее согласованное</text>
+    <text x="60" y="210" fill="#c3cbd8">поведение системы,</text>
+    <text x="60" y="230" fill="#c3cbd8">по доменам</text>
+
+    <!-- change -->
+    <rect x="365" y="105" width="270" height="165" rx="12" fill="#243049" stroke="#6fa8ff"/>
+    <text x="385" y="135" fill="#6fa8ff" font-size="12" font-weight="700" letter-spacing="1">НАМЕРЕНИЕ</text>
+    <text x="385" y="160" fill="#e8ecf2" font-family="JetBrains Mono, Consolas, monospace" font-size="15">changes/&lt;имя&gt;/</text>
+    <text x="385" y="190" fill="#c3cbd8">proposal · design · tasks</text>
+    <text x="385" y="210" fill="#c3cbd8">delta specs:</text>
+    <text x="385" y="232" fill="#8fb6ff" font-family="JetBrains Mono, Consolas, monospace" font-size="12">ADDED · MODIFIED · REMOVED</text>
+
+    <!-- archive -->
+    <rect x="690" y="105" width="270" height="165" rx="12" fill="#2a2f3a" stroke="#b9c2d0"/>
+    <text x="710" y="135" fill="#b9c2d0" font-size="12" font-weight="700" letter-spacing="1">ИСТОРИЯ</text>
+    <text x="710" y="160" fill="#e8ecf2" font-family="JetBrains Mono, Consolas, monospace" font-size="15">changes/archive/</text>
+    <text x="710" y="190" fill="#c3cbd8">Завершённые изменения</text>
+    <text x="710" y="210" fill="#c3cbd8">и причины решений.</text>
+    <text x="710" y="230" fill="#c3cbd8">Не заменяет main specs</text>
+  </g>
+
+  <!-- archive merge -->
+  <path d="M500 270 V320 H175 V273" stroke="#5ed1a0" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M500 320 H825 V273" stroke="#b9c2d0" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <circle cx="500" cy="320" r="5" fill="#e8a54b"/>
+  <text x="500" y="350" fill="#e8a54b" font-size="14" text-anchor="middle" font-weight="700">archive — только после реализации, проверок и приёмки</text>
+  <text x="175" y="350" fill="#c3cbd8" font-size="12" text-anchor="middle">ADDED → добавить</text>
+  <text x="175" y="368" fill="#c3cbd8" font-size="12" text-anchor="middle">MODIFIED → заменить · REMOVED → удалить</text>
+  <text x="825" y="350" fill="#c3cbd8" font-size="12" text-anchor="middle">change переносится целиком</text>
+
+  <!-- reads -->
+  <path d="M310 187 H362" stroke="#8b95a7" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="336" y="178" fill="#8b95a7" font-size="11" text-anchor="middle">основа</text>
+</svg>

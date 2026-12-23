@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img"><title>Порты и адаптеры: два вида стрелок</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#93c5fd"/></marker></defs>
+<rect width="1200" height="720" rx="18" fill="#111827"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#f3f4f6">
+<text x="40" y="52" font-size="30" font-weight="700">Порты и адаптеры: два вида стрелок</text>
+<text x="40" y="87" font-size="19" fill="#cbd5e1">Сценарий обращается к инфраструктуре, но не зависит от её конкретного типа.</text>
+<text x="40" y="140" font-size="24" fill="#6ee7b7">Во время исполнения: направление обращения</text>
+<rect x="40" y="180" width="300" height="110" rx="12" fill="#1f2937" stroke="#93c5fd" stroke-width="2"/>
+<text x="58" y="212" font-size="23" fill="#93c5fd">Входной адаптер</text>
+<text x="58" y="245" font-size="18" fill="#cbd5e1">Program: запускает операцию</text>
+<rect x="450" y="180" width="300" height="110" rx="12" fill="#1f2937" stroke="#93c5fd" stroke-width="2"/>
+<text x="468" y="212" font-size="23" fill="#93c5fd">Сценарий</text>
+<text x="468" y="245" font-size="18" fill="#cbd5e1">TransferService</text>
+<rect x="860" y="180" width="300" height="110" rx="12" fill="#1f2937" stroke="#93c5fd" stroke-width="2"/>
+<text x="878" y="212" font-size="23" fill="#93c5fd">Выходной адаптер</text>
+<text x="878" y="245" font-size="18" fill="#cbd5e1">InMemory…Repository</text>
+<path d="M340 235 L450 235" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M750 235 L860 235" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="40" y="358" font-size="24" fill="#6ee7b7">В исходном коде: зависимость от контракта ядра</text>
+<rect x="40" y="405" width="300" height="105" rx="12" fill="#1f2937" stroke="#93c5fd" stroke-width="2"/>
+<text x="58" y="437" font-size="23" fill="#93c5fd">Application</text>
+<text x="58" y="470" font-size="18" fill="#cbd5e1">TransferService</text>
+<rect x="420" y="405" width="360" height="105" rx="12" fill="#1f2937" stroke="#6ee7b7" stroke-width="2"/>
+<text x="438" y="437" font-size="23" fill="#6ee7b7">Порт в Application</text>
+<text x="438" y="470" font-size="18" fill="#cbd5e1">IStudentGroupRepository</text>
+<rect x="860" y="405" width="300" height="105" rx="12" fill="#1f2937" stroke="#93c5fd" stroke-width="2"/>
+<text x="878" y="437" font-size="23" fill="#93c5fd">Infrastructure</text>
+<text x="878" y="470" font-size="18" fill="#cbd5e1">InMemory…Repository</text>
+<path d="M340 458 L420 458" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M860 458 L780 458" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="70" y="553" font-size="18" fill="#cbd5e1">использует интерфейс</text>
+<text x="870" y="553" font-size="18" fill="#cbd5e1">реализует интерфейс</text>
+<text x="40" y="616" font-size="20" fill="#f3f4f6">Порт задаёт нужную приложению возможность; адаптер выбирает технический способ.</text>
+<text x="40" y="658" font-size="18" fill="#cbd5e1">В коде слайдов нет отдельного ITransferService: вход — публичная операция TransferService.</text>
+</g></svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 640" width="1400" height="640" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/></marker>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/></marker>
+  </defs>
+  <text x="350" y="46" text-anchor="middle" font-size="21" fill="#d4d4d4">Геометрическое распределение, p = 0,3</text>
+  <text x="1050" y="46" text-anchor="middle" font-size="21" fill="#d4d4d4">После n = 3 неудач: условное распределение</text>
+  <line x1="90" y1="560" x2="650" y2="560" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="90" y1="560" x2="90" y2="140" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="664" y="566" font-size="18" font-style="italic" fill="#9aa0a6">k</text>
+  <text x="82" y="130" font-size="18" font-style="italic" fill="#9aa0a6"></text>
+  <text x="66" y="580" font-size="18" fill="#9aa0a6">O</text>
+  <rect x="100.0" y="200.0" width="40" height="360.0" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="150.0" y="308.0" width="40" height="252.0" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="200.0" y="383.6" width="40" height="176.4" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="250.0" y="436.5" width="40" height="123.5" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="257.0" y="436.5" width="26" height="123.5" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="300.0" y="473.6" width="40" height="86.4" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="307.0" y="473.6" width="26" height="86.4" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="350.0" y="499.5" width="40" height="60.5" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="357.0" y="499.5" width="26" height="60.5" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="400.0" y="517.6" width="40" height="42.4" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="407.0" y="517.6" width="26" height="42.4" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="450.0" y="530.4" width="40" height="29.6" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="457.0" y="530.4" width="26" height="29.6" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="500.0" y="539.2" width="40" height="20.8" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="507.0" y="539.2" width="26" height="20.8" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="550.0" y="545.5" width="40" height="14.5" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="557.0" y="545.5" width="26" height="14.5" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <text x="120.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">1</text>
+  <text x="170.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">2</text>
+  <text x="220.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">3</text>
+  <text x="270.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">4</text>
+  <text x="320.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">5</text>
+  <text x="370.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">6</text>
+  <text x="420.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">7</text>
+  <text x="470.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">8</text>
+  <text x="520.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">9</text>
+  <text x="570.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">10</text>
+  <line x1="245" y1="560" x2="245" y2="170" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <text x="255" y="190" font-size="17" font-style="italic" fill="#ff6b7a">τ &gt; 3: хвост, вероятность q³ ≈ 0,343</text>
+  <text x="150" y="188" font-size="17" font-style="italic" fill="#5b9bd5">q<tspan font-size="12" dy="-7">k−1</tspan><tspan dy="7">p</tspan></text>
+  <line x1="790" y1="560" x2="1350" y2="560" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="790" y1="560" x2="790" y2="140" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="1364" y="566" font-size="18" font-style="italic" fill="#9aa0a6">j</text>
+  <text x="782" y="130" font-size="18" font-style="italic" fill="#9aa0a6"></text>
+  <text x="766" y="580" font-size="18" fill="#9aa0a6">O</text>
+  <rect x="800.0" y="200.0" width="40" height="360.0" fill="none" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="807.0" y="200.0" width="26" height="360.0" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="850.0" y="308.0" width="40" height="252.0" fill="none" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="857.0" y="308.0" width="26" height="252.0" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="900.0" y="383.6" width="40" height="176.4" fill="none" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="907.0" y="383.6" width="26" height="176.4" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="950.0" y="436.5" width="40" height="123.5" fill="none" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="957.0" y="436.5" width="26" height="123.5" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="1000.0" y="473.6" width="40" height="86.4" fill="none" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="1007.0" y="473.6" width="26" height="86.4" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="1050.0" y="499.5" width="40" height="60.5" fill="none" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="1057.0" y="499.5" width="26" height="60.5" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="1100.0" y="517.6" width="40" height="42.4" fill="none" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="1107.0" y="517.6" width="26" height="42.4" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="1150.0" y="530.4" width="40" height="29.6" fill="none" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="1157.0" y="530.4" width="26" height="29.6" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="1200.0" y="539.2" width="40" height="20.8" fill="none" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="1207.0" y="539.2" width="26" height="20.8" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <rect x="1250.0" y="545.5" width="40" height="14.5" fill="none" stroke="#5b9bd5" stroke-width="2"/>
+  <rect x="1257.0" y="545.5" width="26" height="14.5" fill="#ff6b7a" fill-opacity="0.35" stroke="#ff6b7a" stroke-width="2"/>
+  <text x="820.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">1</text>
+  <text x="870.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">2</text>
+  <text x="920.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">3</text>
+  <text x="970.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">4</text>
+  <text x="1020.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">5</text>
+  <text x="1070.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">6</text>
+  <text x="1120.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">7</text>
+  <text x="1170.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">8</text>
+  <text x="1220.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">9</text>
+  <text x="1270.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">10</text>
+  <text x="890" y="188" font-size="17" font-style="italic" fill="#ff6b7a">P(τ = 3 + j | τ &gt; 3) = q<tspan font-size="12" dy="-7">j−1</tspan><tspan dy="7">p</tspan></text>
+  <text x="1050" y="620" text-anchor="middle" font-size="16" fill="#d4d4d4">синий контур — исходное распределение: столбики совпадают</text>
+  <text x="350" y="620" text-anchor="middle" font-size="16" fill="#d4d4d4">хвост, делённый на q³ и сдвинутый на 3 влево, — справа</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 620" width="1400" height="620" font-family="Georgia, 'Times New Roman', serif">
+<defs><marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/></marker></defs>
+<text x="350" y="42" text-anchor="middle" font-size="21" fill="#d4d4d4" font-style="normal">Нулевая длина множества с полной вероятностью</text>
+<text x="1050" y="42" text-anchor="middle" font-size="22" fill="#d4d4d4" font-style="normal">Непрерывная лестница Кантора</text>
+<text x="66" y="146" text-anchor="middle" font-size="18" fill="#5b9bd5" font-style="italic">C0</text>
+<rect x="110.0000" y="131" width="500.0000" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<text x="350" y="174" text-anchor="middle" font-size="16" fill="#d4d4d4" font-style="normal">Исходный отрезок [0; 1]</text>
+<text x="66" y="228" text-anchor="middle" font-size="18" fill="#5b9bd5" font-style="italic">C1</text>
+<rect x="110.0000" y="213" width="166.6667" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="443.3333" y="213" width="166.6667" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<text x="350" y="256" text-anchor="middle" font-size="16" fill="#d4d4d4" font-style="normal">2 отрезков; общая длина (2/3)ⁿ</text>
+<text x="66" y="310" text-anchor="middle" font-size="18" fill="#5b9bd5" font-style="italic">C2</text>
+<rect x="110.0000" y="295" width="55.5556" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="221.1111" y="295" width="55.5556" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="443.3333" y="295" width="55.5556" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="554.4444" y="295" width="55.5556" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<text x="350" y="338" text-anchor="middle" font-size="16" fill="#d4d4d4" font-style="normal">4 отрезков; общая длина (2/3)ⁿ</text>
+<text x="66" y="392" text-anchor="middle" font-size="18" fill="#5b9bd5" font-style="italic">C3</text>
+<rect x="110.0000" y="377" width="18.5185" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="147.0370" y="377" width="18.5185" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="221.1111" y="377" width="18.5185" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="258.1481" y="377" width="18.5185" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="443.3333" y="377" width="18.5185" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="480.3704" y="377" width="18.5185" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="554.4444" y="377" width="18.5185" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<rect x="591.4815" y="377" width="18.5185" height="18" fill="none" stroke="#5b9bd5" stroke-width="2.6"/>
+<text x="350" y="420" text-anchor="middle" font-size="16" fill="#d4d4d4" font-style="normal">8 отрезков; общая длина (2/3)ⁿ</text>
+<text x="110" y="112" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="normal">0</text>
+<text x="610" y="112" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="normal">1</text>
+<text x="350" y="489" text-anchor="middle" font-size="22" fill="#ff6b7a" font-style="normal">λ(C) = 0,  P(ξ ∈ C) = 1</text>
+<text x="350" y="525" text-anchor="middle" font-size="18" fill="#d4d4d4" font-style="normal">Каждый отрезок шага n несёт массу 2⁻ⁿ</text>
+<line x1="775" y1="435" x2="1340" y2="435" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+<line x1="820" y1="435" x2="820" y2="87" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+<text x="1358" y="441" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="italic">x</text>
+<text x="800" y="78" text-anchor="middle" font-size="18" fill="#5b9bd5" font-style="italic">F(x)</text>
+<text x="800" y="460" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="normal">O</text>
+<line x1="820" y1="358.75" x2="1285" y2="358.75" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="798" y="364.75" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="normal">¼</text>
+<line x1="820" y1="282.5" x2="1285" y2="282.5" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="798" y="288.5" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="normal">½</text>
+<line x1="820" y1="206.25" x2="1285" y2="206.25" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="798" y="212.25" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="normal">¾</text>
+<line x1="820" y1="130" x2="1285" y2="130" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="798" y="136" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="normal">1</text>
+<line x1="970.0" y1="435" x2="970.0" y2="282.5" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="970.0" y="465" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="normal">⅓</text>
+<line x1="1120.0" y1="435" x2="1120.0" y2="282.5" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="1120.0" y="465" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="normal">⅔</text>
+<line x1="1270" y1="435" x2="1270" y2="130" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="1270" y="465" text-anchor="middle" font-size="18" fill="#9aa0a6" font-style="normal">1</text>
+<path d="M 775.0000 435.0000 L 820.0000 435.0000 L 820.0000 435.0000 L 820.6173 430.2344 L 821.2346 430.2344 L 821.8519 425.4688 L 823.7037 425.4688 L 824.3210 420.7031 L 824.9383 420.7031 L 825.5556 415.9375 L 831.1111 415.9375 L 831.7284 411.1719 L 832.3457 411.1719 L 832.9630 406.4062 L 834.8148 406.4062 L 835.4321 401.6406 L 836.0494 401.6406 L 836.6667 396.8750 L 853.3333 396.8750 L 853.9506 392.1094 L 854.5679 392.1094 L 855.1852 387.3438 L 857.0370 387.3438 L 857.6543 382.5781 L 858.2716 382.5781 L 858.8889 377.8125 L 864.4444 377.8125 L 865.0617 373.0469 L 865.6790 373.0469 L 866.2963 368.2812 L 868.1481 368.2812 L 868.7654 363.5156 L 869.3827 363.5156 L 870.0000 358.7500 L 920.0000 358.7500 L 920.6173 353.9844 L 921.2346 353.9844 L 921.8519 349.2188 L 923.7037 349.2188 L 924.3210 344.4531 L 924.9383 344.4531 L 925.5556 339.6875 L 931.1111 339.6875 L 931.7284 334.9219 L 932.3457 334.9219 L 932.9630 330.1562 L 934.8148 330.1562 L 935.4321 325.3906 L 936.0494 325.3906 L 936.6667 320.6250 L 953.3333 320.6250 L 953.9506 315.8594 L 954.5679 315.8594 L 955.1852 311.0938 L 957.0370 311.0938 L 957.6543 306.3281 L 958.2716 306.3281 L 958.8889 301.5625 L 964.4444 301.5625 L 965.0617 296.7969 L 965.6790 296.7969 L 966.2963 292.0312 L 968.1481 292.0312 L 968.7654 287.2656 L 969.3827 287.2656 L 970.0000 282.5000 L 1120.0000 282.5000 L 1120.6173 277.7344 L 1121.2346 277.7344 L 1121.8519 272.9688 L 1123.7037 272.9688 L 1124.3210 268.2031 L 1124.9383 268.2031 L 1125.5556 263.4375 L 1131.1111 263.4375 L 1131.7284 258.6719 L 1132.3457 258.6719 L 1132.9630 253.9062 L 1134.8148 253.9062 L 1135.4321 249.1406 L 1136.0494 249.1406 L 1136.6667 244.3750 L 1153.3333 244.3750 L 1153.9506 239.6094 L 1154.5679 239.6094 L 1155.1852 234.8438 L 1157.0370 234.8438 L 1157.6543 230.0781 L 1158.2716 230.0781 L 1158.8889 225.3125 L 1164.4444 225.3125 L 1165.0617 220.5469 L 1165.6790 220.5469 L 1166.2963 215.7812 L 1168.1481 215.7812 L 1168.7654 211.0156 L 1169.3827 211.0156 L 1170.0000 206.2500 L 1220.0000 206.2500 L 1220.6173 201.4844 L 1221.2346 201.4844 L 1221.8519 196.7188 L 1223.7037 196.7188 L 1224.3210 191.9531 L 1224.9383 191.9531 L 1225.5556 187.1875 L 1231.1111 187.1875 L 1231.7284 182.4219 L 1232.3457 182.4219 L 1232.9630 177.6562 L 1234.8148 177.6562 L 1235.4321 172.8906 L 1236.0494 172.8906 L 1236.6667 168.1250 L 1253.3333 168.1250 L 1253.9506 163.3594 L 1254.5679 163.3594 L 1255.1852 158.5938 L 1257.0370 158.5938 L 1257.6543 153.8281 L 1258.2716 153.8281 L 1258.8889 149.0625 L 1264.4444 149.0625 L 1265.0617 144.2969 L 1265.6790 144.2969 L 1266.2963 139.5312 L 1268.1481 139.5312 L 1268.7654 134.7656 L 1269.3827 134.7656 L 1270.0000 130.0000 L 1320.0000 130.0000" fill="none" stroke="#5b9bd5" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="970.0" y1="282.5" x2="1120.0" y2="282.5" stroke="#ff6b7a" stroke-width="3" />
+<text x="1050" y="492" text-anchor="middle" font-size="18" fill="#ff6b7a" font-style="normal">На [⅓; ⅔] нет прироста вероятности</text>
+<text x="1050" y="525" text-anchor="middle" font-size="16" fill="#d4d4d4" font-style="normal">Показано непрерывное приближение, шаг 6</text>
+<text x="700" y="586" text-anchor="middle" font-size="21" fill="#d4d4d4" font-style="normal">Вероятность каждой точки равна нулю, но плотности нет</text>
+</svg>

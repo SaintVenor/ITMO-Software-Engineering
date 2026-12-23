@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="dim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+  </defs>
+
+  <text x="450" y="30" text-anchor="middle" font-size="20" fill="#d4d4d4">Окружность диаметра 2l пересекает стыки ровно в двух точках</text>
+
+  <!-- стыки -->
+  <line x1="150" y1="75" x2="150" y2="455" stroke="#9aa0a6" stroke-width="1.6"/>
+  <line x1="350" y1="75" x2="350" y2="455" stroke="#9aa0a6" stroke-width="1.6"/>
+  <line x1="550" y1="75" x2="550" y2="455" stroke="#9aa0a6" stroke-width="1.6"/>
+  <line x1="750" y1="75" x2="750" y2="455" stroke="#9aa0a6" stroke-width="1.6"/>
+
+  <!-- ширина доски -->
+  <line x1="553" y1="62" x2="747" y2="62" stroke="#9aa0a6" stroke-width="1.2" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <text x="650" y="55" text-anchor="middle" font-size="18" font-style="italic" fill="#9aa0a6">2l</text>
+
+  <!-- окружности -->
+  <circle cx="300" cy="190" r="100" fill="#5b9bd5" fill-opacity="0.15" stroke="#5b9bd5" stroke-width="2.6"/>
+  <circle cx="610" cy="300" r="100" fill="#5b9bd5" fill-opacity="0.15" stroke="#5b9bd5" stroke-width="2.6"/>
+  <text x="180" y="78" font-size="18" fill="#5b9bd5">длина 2&#960;l</text>
+
+  <!-- точки пересечения -->
+  <circle cx="350" cy="103.4" r="5.5" fill="#ff6b7a"/>
+  <circle cx="350" cy="276.6" r="5.5" fill="#ff6b7a"/>
+  <circle cx="550" cy="220" r="5.5" fill="#ff6b7a"/>
+  <circle cx="550" cy="380" r="5.5" fill="#ff6b7a"/>
+
+  <!-- игла для сравнения -->
+  <line x1="200" y1="420" x2="387.9" y2="351.6" stroke="#e8c547" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="350" cy="365.4" r="5.5" fill="#ff6b7a"/>
+  <text x="396" y="350" font-size="18" fill="#e8c547">игла длины 2l</text>
+</svg>

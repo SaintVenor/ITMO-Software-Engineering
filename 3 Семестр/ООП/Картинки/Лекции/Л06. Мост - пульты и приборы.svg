@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" width="820" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Мост</title>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bdbdbd"/></marker><marker id="arrok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7ccf8a"/></marker><marker id="arrbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef7b7b"/></marker><marker id="arracc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c792ea"/></marker><marker id="tri" viewBox="0 0 14 14" refX="1" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 z" fill="#1e1e1e" stroke="#6ea8fe" stroke-width="1.5"/></marker><marker id="dia" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,5 L8,1 L15,5 L8,9 z" fill="#bdbdbd"/></marker>
+</defs>
+<text x="210" y="26" font-size="15" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Наследование в двух направлениях</text>
+<text x="620" y="26" font-size="15" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Мост: фигура содержит цвет</text>
+<rect x="150" y="44" width="120" height="38" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="210.0" y="68.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Фигура</text>
+<rect x="10" y="130" width="96" height="38" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="58.0" y="154.0" font-size="10" fill="#e6e6e6" text-anchor="middle" font-weight="bold">КрасныйКруг</text>
+<path d="M58,130 L58,106 L210,106 L210,84" fill="none" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="112" y="130" width="96" height="38" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="160.0" y="154.0" font-size="10" fill="#e6e6e6" text-anchor="middle" font-weight="bold">СинийКруг</text>
+<path d="M160,130 L160,106 L210,106 L210,84" fill="none" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="214" y="130" width="96" height="38" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="262.0" y="154.0" font-size="10" fill="#e6e6e6" text-anchor="middle" font-weight="bold">КрасныйКвадрат</text>
+<path d="M262,130 L262,106 L210,106 L210,84" fill="none" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="316" y="130" width="96" height="38" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="364.0" y="154.0" font-size="10" fill="#e6e6e6" text-anchor="middle" font-weight="bold">СинийКвадрат</text>
+<path d="M364,130 L364,106 L210,106 L210,84" fill="none" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="210" y="194" font-size="12" fill="#ef7b7b" text-anchor="middle" font-weight="normal">n · m классов-комбинаций</text>
+<rect x="450" y="44" width="110" height="38" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="505.0" y="68.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Фигура</text>
+<rect x="680" y="44" width="110" height="38" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="735.0" y="68.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Цвет</text>
+<line x1="560" y1="63" x2="678" y2="63" stroke="#c792ea" stroke-width="2" marker-end="url(#arracc)"/>
+<text x="619" y="56" font-size="12" fill="#c792ea" text-anchor="middle" font-weight="bold">мост</text>
+<rect x="420" y="130" width="80" height="34" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="460.0" y="152.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Круг</text>
+<path d="M460,130 L460,106 L505,106 L505,84" fill="none" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="510" y="130" width="80" height="34" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="550.0" y="152.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Квадрат</text>
+<path d="M550,130 L550,106 L505,106 L505,84" fill="none" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="650" y="130" width="80" height="34" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="690.0" y="152.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Красный</text>
+<path d="M690,130 L690,106 L735,106 L735,84" fill="none" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="740" y="130" width="80" height="34" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="780.0" y="152.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Синий</text>
+<path d="M780,130 L780,106 L735,106 L735,84" fill="none" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="620" y="194" font-size="12" fill="#7ccf8a" text-anchor="middle" font-weight="normal">n + m классов</text>
+<line x1="20" y1="215" x2="800" y2="215" stroke="#a8a8a8" stroke-width="0.8" stroke-dasharray="2 4"/>
+<text x="410" y="244" font-size="15" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Пример лекции: уровни абстракций</text>
+<text x="110" y="285" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal" font-style="italic">высокий уровень</text>
+<text x="110" y="430" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal" font-style="italic">низкий уровень</text>
+<rect x="330" y="256" width="160" height="50" rx="6" fill="#1f3350" stroke="#6ea8fe" stroke-width="1.5"/>
+<text x="410.0" y="276.0" font-size="11" fill="#a8a8a8" text-anchor="middle" font-weight="normal" font-style="italic">«interface»</text>
+<text x="410.0" y="293.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">IControl</text>
+<rect x="240" y="340" width="140" height="36" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="310.0" y="363.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Control</text>
+<rect x="440" y="340" width="160" height="36" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="520.0" y="363.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">FaultyControl</text>
+<line x1="310" y1="340" x2="363.5" y2="312.0" stroke="#6ea8fe" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="520" y1="340" x2="456.8" y2="311.4" stroke="#6ea8fe" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<rect x="330" y="400" width="160" height="50" rx="6" fill="#1f3350" stroke="#6ea8fe" stroke-width="1.5"/>
+<text x="410.0" y="420.0" font-size="11" fill="#a8a8a8" text-anchor="middle" font-weight="normal" font-style="italic">«interface»</text>
+<text x="410.0" y="437.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">IDevice</text>
+<rect x="240" y="480" width="140" height="36" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="310.0" y="503.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Tv</text>
+<rect x="440" y="480" width="160" height="36" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="520.0" y="503.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Radio</text>
+<line x1="310" y1="480" x2="363.2" y2="455.4" stroke="#6ea8fe" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="520" y1="480" x2="457.1" y2="454.8" stroke="#6ea8fe" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<path d="M600,358 L660,358 L660,425 L492,425" fill="none" stroke="#c792ea" stroke-width="1.5" marker-end="url(#arracc)"/>
+<path d="M240,358 L200,358 L200,425 L328,425" fill="none" stroke="#c792ea" stroke-width="1.5" marker-end="url(#arracc)"/>
+<text x="670" y="380" font-size="12" fill="#c792ea" text-anchor="start" font-weight="normal">пульт держит</text>
+<text x="670" y="396" font-size="12" fill="#c792ea" text-anchor="start" font-weight="normal">IDevice в поле:</text>
+<text x="670" y="412" font-size="12" fill="#c792ea" text-anchor="start" font-weight="normal">это и есть мост</text>
+<text x="410" y="546" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal" font-style="italic">любой пульт работает с любым прибором: 2 + 2 класса вместо 2 · 2</text>
+</svg>

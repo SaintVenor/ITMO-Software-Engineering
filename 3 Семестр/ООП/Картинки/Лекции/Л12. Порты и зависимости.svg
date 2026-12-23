@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" role="img" aria-labelledby="title desc">
+  <title id="title">Входной и выходные порты терминала</title>
+  <desc id="desc">Консоль вызывает ядро через ISender. Ядро через порты вызывает хранилища. Код обоих адаптеров зависит от контрактов приложения.</desc>
+  <defs>
+    <marker id="call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8fc4ff"/></marker>
+    <marker id="dependency" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#efcd77"/></marker>
+  </defs>
+  <rect width="1000" height="350" rx="20" fill="#141b27"/>
+  <g fill="#202b3c" stroke="#77889e" stroke-width="2">
+    <rect x="30" y="116" width="201" height="106" rx="12"/>
+    <rect x="769" y="116" width="201" height="106" rx="12"/>
+  </g>
+  <rect x="310" y="55" width="380" height="234" rx="16" fill="#17243a" stroke="#8fc4ff" stroke-width="2"/>
+  <g text-anchor="middle" font-family="Segoe UI, sans-serif" fill="#f2f5fb">
+    <text x="130" y="152" font-size="24" font-weight="600">Консоль</text>
+    <text x="130" y="185" font-size="19" fill="#c6d3e4">первичный адаптер</text>
+    <text x="500" y="90" font-size="24" font-weight="600">Контракт и ядро приложения</text>
+    <text x="500" y="200" font-size="20">Обработчики и SessionContext</text>
+    <text x="870" y="152" font-size="24" font-weight="600">InMemory</text>
+    <text x="870" y="185" font-size="19" fill="#c6d3e4">адаптеры хранения</text>
+  </g>
+  <g fill="#283e5b">
+    <rect x="332" y="116" width="336" height="47" rx="8"/>
+    <rect x="332" y="219" width="336" height="48" rx="8"/>
+  </g>
+  <g text-anchor="middle" font-family="Consolas, monospace" fill="#d7e9ff">
+    <text x="500" y="146" font-size="22">ISender + сообщения</text>
+    <text x="500" y="249" font-size="16">IPetitionRepository · IPilotRepository</text>
+  </g>
+  <g fill="none" stroke="#8fc4ff" stroke-width="3" marker-end="url(#call)">
+    <path d="M231 139 H329"/>
+    <path d="M669 243 H719 V140 H767"/>
+    <path d="M190 320 H231"/>
+  </g>
+  <g fill="none" stroke="#efcd77" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#dependency)">
+    <path d="M231 193 H307"/>
+    <path d="M769 193 H693"/>
+    <path d="M513 320 H554"/>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="19">
+    <text x="244" y="326" fill="#8fc4ff">Вызов</text>
+    <text x="569" y="326" fill="#efcd77">Зависимость кода адаптера</text>
+  </g>
+</svg>

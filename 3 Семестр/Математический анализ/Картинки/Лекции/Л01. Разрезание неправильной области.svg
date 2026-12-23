@@ -1,0 +1,44 @@
+<svg viewBox="0 0 660 300" width="660" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+  <defs>
+    <clipPath id="ringR">
+      <path d="M 590 155 A 90 90 0 1 1 410 155 A 90 90 0 1 1 590 155 Z
+               M 545 155 A 45 45 0 1 0 455 155 A 45 45 0 1 0 545 155 Z" clip-rule="evenodd"/>
+    </clipPath>
+    <marker id="rm" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <!-- ЛЕВАЯ ПАНЕЛЬ -->
+  <path d="M 260 155 A 90 90 0 1 1 80 155 A 90 90 0 1 1 260 155 Z
+           M 215 155 A 45 45 0 1 0 125 155 A 45 45 0 1 0 215 155 Z"
+        fill-rule="evenodd" fill="#60a5fa" fill-opacity="0.16" stroke="#60a5fa" stroke-width="2"/>
+  <text x="170" y="161" text-anchor="middle" font-size="17" font-style="italic" fill="#e2e8f0">D</text>
+
+  <line x1="190" y1="272" x2="190" y2="38" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#rm)"/>
+  <circle cx="190" cy="67" r="4" fill="#fb7185"/>
+  <circle cx="190" cy="115" r="4" fill="#fb7185"/>
+  <circle cx="190" cy="195" r="4" fill="#fb7185"/>
+  <circle cx="190" cy="243" r="4" fill="#fb7185"/>
+  <text x="202" y="34" font-size="14" font-style="italic" fill="#fb7185">∥ Oy</text>
+
+  <!-- ПРАВАЯ ПАНЕЛЬ -->
+  <g clip-path="url(#ringR)">
+    <rect x="405" y="50" width="50" height="212" fill="#60a5fa" fill-opacity="0.30"/>
+    <rect x="455" y="50" width="90" height="105" fill="#fbbf24" fill-opacity="0.30"/>
+    <rect x="455" y="155" width="90" height="107" fill="#34d399" fill-opacity="0.30"/>
+    <rect x="545" y="50" width="50" height="212" fill="#c084fc" fill-opacity="0.30"/>
+  </g>
+
+  <path d="M 590 155 A 90 90 0 1 1 410 155 A 90 90 0 1 1 590 155 Z
+           M 545 155 A 45 45 0 1 0 455 155 A 45 45 0 1 0 545 155 Z"
+        fill-rule="evenodd" fill="none" stroke="#60a5fa" stroke-width="2"/>
+
+  <line x1="455" y1="58" x2="455" y2="252" stroke="#e2e8f0" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
+  <line x1="545" y1="58" x2="545" y2="252" stroke="#e2e8f0" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75"/>
+
+  <text x="431" y="161" text-anchor="middle" font-size="15" font-style="italic" fill="#e2e8f0">D₁</text>
+  <text x="500" y="92" text-anchor="middle" font-size="15" font-style="italic" fill="#e2e8f0">D₂</text>
+  <text x="500" y="233" text-anchor="middle" font-size="15" font-style="italic" fill="#e2e8f0">D₃</text>
+  <text x="569" y="161" text-anchor="middle" font-size="15" font-style="italic" fill="#e2e8f0">D₄</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+  </defs>
+  <text x="270" y="44" font-size="21" fill="#d4d4d4">Вероятность разорения первого игрока, <tspan font-style="italic">m</tspan> = 10</text>
+  <line x1="130" y1="540" x2="810" y2="540" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="130" y1="540" x2="130" y2="70" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="106" y="562" font-size="18" fill="#9aa0a6">O</text>
+  <text x="820" y="546" font-size="18" font-style="italic" fill="#9aa0a6">k</text>
+  <text x="142" y="80" font-size="18" font-style="italic" fill="#9aa0a6">r<tspan font-size="13" dy="5">k</tspan></text>
+  <text x="118" y="126" text-anchor="end" font-size="16" fill="#9aa0a6">1</text>
+  <line x1="130" y1="120" x2="770" y2="120" stroke="#9aa0a6" stroke-width="1" stroke-dasharray="4 6"/>
+  <text x="118" y="336.0" text-anchor="end" font-size="16" fill="#9aa0a6">0,5</text>
+  <text x="130.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">0</text>
+  <text x="194.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">1</text>
+  <text x="258.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">2</text>
+  <text x="322.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">3</text>
+  <text x="386.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">4</text>
+  <text x="450.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">5</text>
+  <text x="514.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">6</text>
+  <text x="578.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">7</text>
+  <text x="642.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">8</text>
+  <text x="706.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">9</text>
+  <text x="770.0" y="564" text-anchor="middle" font-size="15" fill="#9aa0a6">10</text>
+  <polyline points="130.0,120.0 194.0,132.6 258.0,148.4 322.0,168.2 386.0,192.8 450.0,223.7 514.0,262.2 578.0,310.4 642.0,370.6 706.0,445.9 770.0,540.0" fill="none" stroke="#e8c547" stroke-width="2.4"/>
+  <circle cx="130.0" cy="120.0" r="3.6" fill="#e8c547"/>
+  <circle cx="194.0" cy="132.6" r="3.6" fill="#e8c547"/>
+  <circle cx="258.0" cy="148.4" r="3.6" fill="#e8c547"/>
+  <circle cx="322.0" cy="168.2" r="3.6" fill="#e8c547"/>
+  <circle cx="386.0" cy="192.8" r="3.6" fill="#e8c547"/>
+  <circle cx="450.0" cy="223.7" r="3.6" fill="#e8c547"/>
+  <circle cx="514.0" cy="262.2" r="3.6" fill="#e8c547"/>
+  <circle cx="578.0" cy="310.4" r="3.6" fill="#e8c547"/>
+  <circle cx="642.0" cy="370.6" r="3.6" fill="#e8c547"/>
+  <circle cx="706.0" cy="445.9" r="3.6" fill="#e8c547"/>
+  <circle cx="770.0" cy="540.0" r="3.6" fill="#e8c547"/>
+  <polyline points="130.0,120.0 194.0,162.0 258.0,204.0 322.0,246.0 386.0,288.0 450.0,330.0 514.0,372.0 578.0,414.0 642.0,456.0 706.0,498.0 770.0,540.0" fill="none" stroke="#9aa0a6" stroke-width="2.4" stroke-dasharray="6 6"/>
+  <circle cx="130.0" cy="120.0" r="3.6" fill="#9aa0a6"/>
+  <circle cx="194.0" cy="162.0" r="3.6" fill="#9aa0a6"/>
+  <circle cx="258.0" cy="204.0" r="3.6" fill="#9aa0a6"/>
+  <circle cx="322.0" cy="246.0" r="3.6" fill="#9aa0a6"/>
+  <circle cx="386.0" cy="288.0" r="3.6" fill="#9aa0a6"/>
+  <circle cx="450.0" cy="330.0" r="3.6" fill="#9aa0a6"/>
+  <circle cx="514.0" cy="372.0" r="3.6" fill="#9aa0a6"/>
+  <circle cx="578.0" cy="414.0" r="3.6" fill="#9aa0a6"/>
+  <circle cx="642.0" cy="456.0" r="3.6" fill="#9aa0a6"/>
+  <circle cx="706.0" cy="498.0" r="3.6" fill="#9aa0a6"/>
+  <circle cx="770.0" cy="540.0" r="3.6" fill="#9aa0a6"/>
+  <polyline points="130.0,120.0 194.0,214.1 258.0,289.4 322.0,349.6 386.0,397.8 450.0,436.3 514.0,467.2 578.0,491.8 642.0,511.6 706.0,527.4 770.0,540.0" fill="none" stroke="#5b9bd5" stroke-width="2.4"/>
+  <circle cx="130.0" cy="120.0" r="3.6" fill="#5b9bd5"/>
+  <circle cx="194.0" cy="214.1" r="3.6" fill="#5b9bd5"/>
+  <circle cx="258.0" cy="289.4" r="3.6" fill="#5b9bd5"/>
+  <circle cx="322.0" cy="349.6" r="3.6" fill="#5b9bd5"/>
+  <circle cx="386.0" cy="397.8" r="3.6" fill="#5b9bd5"/>
+  <circle cx="450.0" cy="436.3" r="3.6" fill="#5b9bd5"/>
+  <circle cx="514.0" cy="467.2" r="3.6" fill="#5b9bd5"/>
+  <circle cx="578.0" cy="491.8" r="3.6" fill="#5b9bd5"/>
+  <circle cx="642.0" cy="511.6" r="3.6" fill="#5b9bd5"/>
+  <circle cx="706.0" cy="527.4" r="3.6" fill="#5b9bd5"/>
+  <circle cx="770.0" cy="540.0" r="3.6" fill="#5b9bd5"/>
+  <line x1="700" y1="110" x2="740" y2="110" stroke="#e8c547" stroke-width="2.4"/>
+  <text x="752" y="116" font-size="17" font-style="italic" fill="#e8c547">p = 4/9, λ = 5/4</text>
+  <line x1="700" y1="142" x2="740" y2="142" stroke="#9aa0a6" stroke-width="2.4" stroke-dasharray="6 6"/>
+  <text x="752" y="148" font-size="17" font-style="italic" fill="#9aa0a6">p = q = 1/2</text>
+  <line x1="700" y1="174" x2="740" y2="174" stroke="#5b9bd5" stroke-width="2.4"/>
+  <text x="752" y="180" font-size="17" font-style="italic" fill="#5b9bd5">p = 5/9, λ = 4/5</text>
+  <circle cx="450.0" cy="436.3" r="6" fill="none" stroke="#ff6b7a" stroke-width="2.2"/>
+  <text x="436.0" y="468.3" text-anchor="end" font-size="16" fill="#ff6b7a">≈ 0,25</text>
+  <circle cx="450.0" cy="223.7" r="6" fill="none" stroke="#ff6b7a" stroke-width="2.2"/>
+  <text x="462.0" y="211.7" font-size="16" fill="#ff6b7a">≈ 0,75</text>
+  <text x="150" y="620" font-size="18" fill="#d4d4d4">При равных капиталах (<tspan font-style="italic">k</tspan> = 5) небольшой перекос <tspan font-style="italic">p</tspan> сильно сдвигает исход</text>
+</svg>

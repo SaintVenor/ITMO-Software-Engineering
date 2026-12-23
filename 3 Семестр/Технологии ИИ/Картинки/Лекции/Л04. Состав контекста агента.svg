@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="520" rx="16" fill="#1b1d23"/>
+  <text x="450" y="40" text-anchor="middle" fill="#e6e8ee" font-size="22" font-weight="600">Что лежит в контекстном окне агента на шаге k</text>
+  <text x="450" y="64" text-anchor="middle" fill="#9aa3b2" font-size="13">пропорции условные: порядок величин, а не замер</text>
+
+  <!-- window frame -->
+  <rect x="60" y="100" width="780" height="300" rx="8" fill="none" stroke="#4a5160" stroke-width="2"/>
+  <text x="60" y="92" fill="#9aa3b2" font-size="12">контекстное окно (вход + выход)</text>
+
+  <!-- constant part -->
+  <rect x="62" y="102" width="70" height="296" fill="#3a4a6b"/>
+  <rect x="132" y="102" width="130" height="296" fill="#4b3f6b"/>
+  <rect x="262" y="102" width="40" height="296" fill="#2f5a46"/>
+  <rect x="302" y="102" width="28" height="296" fill="#5a4a2f"/>
+  <!-- dynamic -->
+  <rect x="330" y="102" width="50" height="296" fill="#5a3a3f"/>
+  <rect x="380" y="102" width="330" height="296" fill="#3f4552"/>
+  <rect x="710" y="102" width="128" height="296" fill="#262a33" stroke="#4a5160" stroke-dasharray="5 4"/>
+
+  <!-- labels vertical -->
+  <g fill="#e6e8ee" font-size="13">
+    <text transform="translate(102,250) rotate(-90)" text-anchor="middle">system prompt обвязки</text>
+    <text transform="translate(197,250) rotate(-90)" text-anchor="middle">описания инструментов</text>
+    <text transform="translate(212,250) rotate(-90)" text-anchor="middle" font-size="11" fill="#c9cfdb" dy="18">встроенные + MCP</text>
+    <text transform="translate(286,250) rotate(-90)" text-anchor="middle">AGENTS.md</text>
+    <text transform="translate(320,250) rotate(-90)" text-anchor="middle" font-size="12">индекс скиллов</text>
+    <text transform="translate(360,250) rotate(-90)" text-anchor="middle" font-size="12">загруженный скилл</text>
+    <text x="545" y="230" text-anchor="middle">история шагов:</text>
+    <text x="545" y="252" text-anchor="middle">рассуждения, вызовы,</text>
+    <text x="545" y="274" text-anchor="middle">результаты инструментов</text>
+    <text x="545" y="300" text-anchor="middle" font-size="12" fill="#c9cfdb">(вывод файлов, тестов, поиска)</text>
+    <text x="774" y="246" text-anchor="middle">место</text>
+    <text x="774" y="266" text-anchor="middle">под ответ</text>
+  </g>
+
+  <!-- braces -->
+  <path d="M62,420 L62,432 L330,432 L330,420" fill="none" stroke="#6ea8fe" stroke-width="2"/>
+  <text x="196" y="454" text-anchor="middle" fill="#6ea8fe" font-size="13" font-weight="600">постоянная часть C₀</text>
+  <text x="196" y="474" text-anchor="middle" fill="#9aa3b2" font-size="12">пересылается в каждом вызове</text>
+
+  <path d="M330,420 L330,432 L710,432 L710,420" fill="none" stroke="#f0a35e" stroke-width="2"/>
+  <text x="520" y="454" text-anchor="middle" fill="#f0a35e" font-size="13" font-weight="600">растущая часть</text>
+  <text x="520" y="474" text-anchor="middle" fill="#9aa3b2" font-size="12">каждый шаг дописывает действие и наблюдение</text>
+
+  <text x="450" y="504" text-anchor="middle" fill="#9aa3b2" font-size="12">управление контекстом = решать, что из этого нужно именно на этом вызове</text>
+</svg>

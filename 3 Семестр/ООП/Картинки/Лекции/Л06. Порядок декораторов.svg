@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 305" width="820" height="305" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Порядок декораторов</title>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bdbdbd"/></marker><marker id="arrok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7ccf8a"/></marker><marker id="arrbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef7b7b"/></marker><marker id="arracc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c792ea"/></marker><marker id="tri" viewBox="0 0 14 14" refX="1" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 z" fill="#1e1e1e" stroke="#6ea8fe" stroke-width="1.5"/></marker><marker id="dia" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,5 L8,1 L15,5 L8,9 z" fill="#bdbdbd"/></marker>
+</defs>
+<text x="410" y="26" font-size="15" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Порядок декораторов меняет то, что измеряет метрика</text>
+<text x="40" y="77" font-size="13" fill="#a8a8a8" text-anchor="start" font-weight="normal">вызов</text>
+<line x1="84" y1="72" x2="126" y2="72" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="130" y="50" width="150" height="44" rx="6" fill="#33243f" stroke="#c792ea" stroke-width="1.5"/>
+<text x="205.0" y="77.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Metrics</text>
+<line x1="280" y1="72" x2="326" y2="72" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="330" y="50" width="150" height="44" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="405.0" y="77.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Logging</text>
+<line x1="480" y1="72" x2="526" y2="72" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="530" y="50" width="150" height="44" rx="6" fill="#1f3a26" stroke="#7ccf8a" stroke-width="1.5"/>
+<text x="605.0" y="77.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Service</text>
+<path d="M324,106 L324,114 L686,114 L686,106" fill="none" stroke="#c792ea" stroke-width="1.5"/>
+<text x="505.0" y="134" font-size="12" fill="#c792ea" text-anchor="middle" font-weight="normal">замер: логирование + сервис</text>
+<text x="40" y="197" font-size="13" fill="#a8a8a8" text-anchor="start" font-weight="normal">вызов</text>
+<line x1="84" y1="192" x2="126" y2="192" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="130" y="170" width="150" height="44" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="205.0" y="197.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Logging</text>
+<line x1="280" y1="192" x2="326" y2="192" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="330" y="170" width="150" height="44" rx="6" fill="#33243f" stroke="#c792ea" stroke-width="1.5"/>
+<text x="405.0" y="197.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Metrics</text>
+<line x1="480" y1="192" x2="526" y2="192" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="530" y="170" width="150" height="44" rx="6" fill="#1f3a26" stroke="#7ccf8a" stroke-width="1.5"/>
+<text x="605.0" y="197.0" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Service</text>
+<path d="M524,226 L524,234 L686,234 L686,226" fill="none" stroke="#c792ea" stroke-width="1.5"/>
+<text x="605.0" y="254" font-size="12" fill="#c792ea" text-anchor="middle" font-weight="normal">замер: только сервис</text>
+<text x="410" y="292" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal" font-style="italic">декоратор метрик измеряет всё, что находится внутри него</text>
+</svg>

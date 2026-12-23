@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 640" width="1400" height="640" font-family="Georgia, 'Times New Roman', serif">
+
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/>
+    </marker>
+    <marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e8c547"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== ПАНЕЛЬ A: гладкая ==================== -->
+
+  <text x="360" y="52" text-anchor="middle" font-size="21" fill="#d4d4d4">Гладкая кривая</text>
+
+  <line x1="110" y1="560" x2="640" y2="560" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="110" y1="560" x2="110" y2="100" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="656" y="566" font-size="18" font-style="italic" fill="#9aa0a6">x</text>
+  <text x="96" y="90" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="86" y="580" font-size="18" fill="#9aa0a6">O</text>
+
+  <path d="M 170 480 C 270 350 360 440 450 320 C 510 240 540 220 590 180"
+        fill="none" stroke="#5b9bd5" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="170" cy="480" r="4.5" fill="#5b9bd5"/>
+  <circle cx="590" cy="180" r="4.5" fill="#5b9bd5"/>
+  <text x="150" y="502" font-size="18" font-style="italic" fill="#5b9bd5">A</text>
+  <text x="602" y="176" font-size="18" font-style="italic" fill="#5b9bd5">B</text>
+  <text x="330" y="440" font-size="22" font-style="italic" fill="#5b9bd5">L</text>
+
+  <!-- касательная -->
+  <line x1="384" y1="408" x2="450" y2="320" stroke="#ff6b7a" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <line x1="450" y1="320" x2="516" y2="232" stroke="#ff6b7a" stroke-width="2.4" marker-end="url(#accent)"/>
+  <circle cx="450" cy="320" r="4.5" fill="#ff6b7a"/>
+  <text x="500" y="222" text-anchor="end" font-size="17" fill="#ff6b7a">касательная</text>
+  <text x="466" y="352" font-size="17" font-style="italic" fill="#ff6b7a">(x′(t), y′(t))</text>
+
+  <text x="360" y="612" text-anchor="middle" font-size="18" font-style="italic" fill="#d4d4d4">x′² + y′² &gt; 0 в каждой точке</text>
+
+  <!-- ==================== ПАНЕЛЬ B: кусочно-гладкая ==================== -->
+
+  <text x="1060" y="52" text-anchor="middle" font-size="21" fill="#d4d4d4">Кусочно-гладкая кривая</text>
+
+  <line x1="790" y1="560" x2="1340" y2="560" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="790" y1="560" x2="790" y2="100" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="1356" y="566" font-size="18" font-style="italic" fill="#9aa0a6">x</text>
+  <text x="776" y="90" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="766" y="580" font-size="18" fill="#9aa0a6">O</text>
+
+  <path d="M 850 470 C 880 340 920 270 980 260 C 1030 310 1080 410 1150 390 C 1190 310 1240 230 1300 210"
+        fill="none" stroke="#5b9bd5" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="round"/>
+  <circle cx="850" cy="470" r="4.5" fill="#5b9bd5"/>
+  <circle cx="1300" cy="210" r="4.5" fill="#5b9bd5"/>
+  <text x="875" y="345" text-anchor="end" font-size="22" font-style="italic" fill="#5b9bd5">L</text>
+
+  <!-- продолжение касательной слева в угловой точке -->
+  <line x1="980" y1="260" x2="1070" y2="245" stroke="#e8c547" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#gold)"/>
+
+  <circle cx="980" cy="260" r="5.5" fill="#e8c547"/>
+  <circle cx="1150" cy="390" r="5.5" fill="#e8c547"/>
+  <text x="1160" y="432" text-anchor="middle" font-size="17" fill="#e8c547">угловые точки</text>
+
+  <text x="1060" y="612" text-anchor="middle" font-size="18" fill="#d4d4d4">касательная есть всюду, кроме угловых точек</text>
+
+</svg>

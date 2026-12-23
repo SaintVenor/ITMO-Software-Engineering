@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" font-family="Georgia, 'Times New Roman', serif">
+
+  <defs>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/>
+    </marker>
+  </defs>
+
+  <text x="400" y="48" text-anchor="middle" font-size="21" fill="#d4d4d4">Область с выколотой окрестностью особой точки</text>
+
+  <!-- G_ε: область G с дырой U(x°, ε) -->
+  <path fill-rule="evenodd"
+        d="M 170 300 C 160 200 260 130 380 135 C 520 140 640 190 640 300 C 640 410 540 470 400 470 C 260 470 180 400 170 300 Z
+           M 310 300 a 80 80 0 1 0 160 0 a 80 80 0 1 0 -160 0 Z"
+        fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2.6" stroke-linejoin="round"/>
+
+  <!-- граница окрестности -->
+  <circle cx="390" cy="300" r="80" fill="none" stroke="#ff6b7a" stroke-width="2.6"/>
+
+  <!-- меньшая окрестность при уменьшении ε -->
+  <circle cx="390" cy="300" r="40" fill="none" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <!-- радиус ε -->
+  <line x1="390" y1="300" x2="444" y2="246" stroke="#ff6b7a" stroke-width="2" marker-end="url(#accent)"/>
+  <text x="428" y="286" font-size="19" font-style="italic" fill="#ff6b7a">ε</text>
+
+  <!-- особая точка -->
+  <circle cx="390" cy="300" r="5" fill="#e8c547"/>
+  <text x="380" y="326" text-anchor="end" font-size="19" font-style="italic" fill="#e8c547">x°</text>
+
+  <!-- подписи -->
+  <text x="390" y="362" text-anchor="middle" font-size="17" font-style="italic" fill="#ff6b7a">U(x°, ε)</text>
+  <text x="540" y="306" font-size="26" font-style="italic" fill="#5b9bd5">G<tspan font-size="17" dy="6">ε</tspan></text>
+
+  <text x="400" y="525" text-anchor="middle" font-size="18" fill="#d4d4d4">G<tspan font-size="13" dy="5">ε</tspan><tspan dy="-5"> = G \ U(x°, ε): при ε → 0 дыра стягивается к особой точке</tspan></text>
+
+</svg>

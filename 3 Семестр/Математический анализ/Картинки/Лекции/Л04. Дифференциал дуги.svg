@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 660" width="1400" height="660" font-family="Georgia, 'Times New Roman', serif">
+
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== ПАНЕЛЬ A ==================== -->
+
+  <text x="370" y="52" text-anchor="middle" font-size="21" fill="#d4d4d4">Разбиение кривой</text>
+
+  <line x1="110" y1="580" x2="650" y2="580" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="110" y1="580" x2="110" y2="100" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="666" y="586" font-size="18" font-style="italic" fill="#9aa0a6">x</text>
+  <text x="96" y="90" font-size="18" font-style="italic" fill="#9aa0a6">y</text>
+  <text x="86" y="600" font-size="18" fill="#9aa0a6">O</text>
+
+  <path d="M 170 480 C 300 470 420 380 600 150" fill="none" stroke="#5b9bd5" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- точки разбиения -->
+  <circle cx="170" cy="480" r="4.5" fill="#5b9bd5"/>
+  <circle cx="247.4" cy="463.9" r="4" fill="#5b9bd5"/>
+  <circle cx="325.7" cy="425.8" r="4" fill="#5b9bd5"/>
+  <circle cx="522.8" cy="244.3" r="4" fill="#5b9bd5"/>
+  <circle cx="600" cy="150" r="4.5" fill="#5b9bd5"/>
+
+  <text x="150" y="505" font-size="18" font-style="italic" fill="#5b9bd5">A</text>
+  <text x="612" y="148" font-size="18" font-style="italic" fill="#5b9bd5">B</text>
+  <text x="240" y="502" font-size="22" font-style="italic" fill="#5b9bd5">L</text>
+
+  <!-- элемент разбиения -->
+  <path d="M 387.1 380.9 C 408.1 363.5 429.8 343.5 452.3 320.8" fill="none" stroke="#ff6b7a" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="387.1" cy="380.9" r="4.5" fill="#ff6b7a"/>
+  <circle cx="452.3" cy="320.8" r="4.5" fill="#ff6b7a"/>
+  <circle cx="419.1" cy="352.9" r="6" fill="none" stroke="#ff6b7a" stroke-width="2"/>
+
+  <text x="398" y="410" font-size="18" font-style="italic" fill="#ff6b7a">M<tspan font-size="13" dy="5">k−1</tspan></text>
+  <text x="466" y="330" font-size="18" font-style="italic" fill="#ff6b7a">M<tspan font-size="13" dy="5">k</tspan></text>
+  <text x="403" y="338" text-anchor="end" font-size="17" font-style="italic" fill="#ff6b7a">(ξ<tspan font-size="12" dy="5">k</tspan><tspan dy="-5">, η</tspan><tspan font-size="12" dy="5">k</tspan><tspan dy="-5">)</tspan></text>
+  <text x="448" y="374" font-size="18" font-style="italic" fill="#ff6b7a">Δl<tspan font-size="13" dy="5">k</tspan></text>
+
+  <text x="370" y="632" text-anchor="middle" font-size="19" font-style="italic" fill="#d4d4d4">σ = Σ f(ξ<tspan font-size="13" dy="5">k</tspan><tspan dy="-5">, η</tspan><tspan font-size="13" dy="5">k</tspan><tspan dy="-5">) Δl</tspan><tspan font-size="13" dy="5">k</tspan></text>
+
+  <!-- ==================== ПАНЕЛЬ B ==================== -->
+
+  <text x="1030" y="52" text-anchor="middle" font-size="21" fill="#d4d4d4">Элемент дуги</text>
+
+  <line x1="820" y1="520" x2="1240" y2="520" stroke="#9aa0a6" stroke-width="1.6"/>
+  <line x1="1240" y1="520" x2="1240" y2="200" stroke="#9aa0a6" stroke-width="1.6"/>
+  <polyline points="1220,520 1220,500 1240,500" fill="none" stroke="#9aa0a6" stroke-width="1.2"/>
+  <line x1="820" y1="520" x2="1240" y2="200" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <path d="M 820 520 C 960 470 1110 350 1240 200" fill="none" stroke="#ff6b7a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="820" cy="520" r="4.5" fill="#ff6b7a"/>
+  <circle cx="1240" cy="200" r="4.5" fill="#ff6b7a"/>
+
+  <text x="1030" y="552" text-anchor="middle" font-size="20" font-style="italic" fill="#9aa0a6">dx</text>
+  <text x="1256" y="366" font-size="20" font-style="italic" fill="#9aa0a6">dy</text>
+  <text x="1080" y="442" font-size="20" font-style="italic" fill="#ff6b7a">dl</text>
+  <text x="930" y="400" text-anchor="middle" font-size="16" fill="#9aa0a6">хорда</text>
+
+  <text x="1030" y="632" text-anchor="middle" font-size="19" font-style="italic" fill="#d4d4d4">dl = √(dx² + dy²)</text>
+
+</svg>

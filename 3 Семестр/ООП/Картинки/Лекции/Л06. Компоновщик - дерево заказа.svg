@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Компоновщик</title>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bdbdbd"/></marker><marker id="arrok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7ccf8a"/></marker><marker id="arrbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ef7b7b"/></marker><marker id="arracc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c792ea"/></marker><marker id="tri" viewBox="0 0 14 14" refX="1" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 z" fill="#1e1e1e" stroke="#6ea8fe" stroke-width="1.5"/></marker><marker id="dia" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="16" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,5 L8,1 L15,5 L8,9 z" fill="#bdbdbd"/></marker>
+</defs>
+<text x="190" y="26" font-size="15" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Структура</text>
+<text x="620" y="26" font-size="15" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Дерево заказа: один вызов Price</text>
+<rect x="110" y="44" width="160" height="66" rx="6" fill="#1f3350" stroke="#6ea8fe" stroke-width="1.5"/>
+<text x="190.0" y="59" font-size="11" fill="#a8a8a8" text-anchor="middle" font-weight="normal" font-style="italic">«interface»</text>
+<text x="190.0" y="78" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">IOrderItem</text>
+<line x1="110" y1="86" x2="270" y2="86" stroke="#6ea8fe" stroke-width="1"/>
+<text x="120" y="104" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal" font-family="JetBrains Mono, Consolas, Menlo, monospace">Price: decimal</text>
+<rect x="20" y="180" width="150" height="70" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="95.0" y="195" font-size="11" fill="#a8a8a8" text-anchor="middle" font-weight="normal" font-style="italic">терминальный узел</text>
+<text x="95.0" y="214" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Product</text>
+<line x1="20" y1="222" x2="170" y2="222" stroke="#9a9aa5" stroke-width="1"/>
+<text x="30" y="240" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal" font-family="JetBrains Mono, Consolas, Menlo, monospace">Name, Price</text>
+<rect x="210" y="180" width="160" height="70" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="290.0" y="195" font-size="11" fill="#a8a8a8" text-anchor="middle" font-weight="normal" font-style="italic">агрегатный узел</text>
+<text x="290.0" y="214" font-size="14" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Box</text>
+<line x1="210" y1="222" x2="370" y2="222" stroke="#9a9aa5" stroke-width="1"/>
+<text x="220" y="240" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal" font-family="JetBrains Mono, Consolas, Menlo, monospace">Σ цен детей</text>
+<line x1="95" y1="180" x2="151.2" y2="119.5" stroke="#6ea8fe" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<line x1="270" y1="180" x2="227.6" y2="120.6" stroke="#6ea8fe" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#tri)"/>
+<path d="M272,77 L395,77 L395,215 L372,215" fill="none" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#dia)"/>
+<text x="402" y="140" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">0..*</text>
+<text x="402" y="156" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">дети</text>
+<text x="195" y="290" font-size="12" fill="#ef7b7b" text-anchor="middle" font-weight="normal">Add/Remove в интерфейсе нет:</text>
+<text x="195" y="307" font-size="12" fill="#ef7b7b" text-anchor="middle" font-weight="normal">дерево собирается конструкторами</text>
+<rect x="555" y="50" width="130" height="58" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="620.0" y="71" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Box</text>
+<line x1="555" y1="79" x2="685" y2="79" stroke="#9a9aa5" stroke-width="1"/>
+<text x="565" y="97" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal" font-family="JetBrains Mono, Consolas, Menlo, monospace">Price = 5100</text>
+<rect x="450" y="160" width="140" height="40" rx="6" fill="#1f3a26" stroke="#7ccf8a" stroke-width="1.5"/>
+<text x="520.0" y="185.0" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Клавиатура</text>
+<text x="520" y="220" font-size="12" fill="#7ccf8a" text-anchor="middle" font-weight="normal">3500</text>
+<rect x="655" y="160" width="130" height="58" rx="6" fill="#2a2a2e" stroke="#9a9aa5" stroke-width="1.5"/>
+<text x="720.0" y="181" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="bold" font-family="JetBrains Mono, Consolas, Menlo, monospace">Box</text>
+<line x1="655" y1="189" x2="785" y2="189" stroke="#9a9aa5" stroke-width="1"/>
+<text x="665" y="207" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal" font-family="JetBrains Mono, Consolas, Menlo, monospace">Price = 1600</text>
+<rect x="590" y="270" width="100" height="40" rx="6" fill="#1f3a26" stroke="#7ccf8a" stroke-width="1.5"/>
+<text x="640.0" y="295.0" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Мышь</text>
+<text x="640" y="330" font-size="12" fill="#7ccf8a" text-anchor="middle" font-weight="normal">1200</text>
+<rect x="710" y="270" width="100" height="40" rx="6" fill="#1f3a26" stroke="#7ccf8a" stroke-width="1.5"/>
+<text x="760.0" y="295.0" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Коврик</text>
+<text x="760" y="330" font-size="12" fill="#7ccf8a" text-anchor="middle" font-weight="normal">400</text>
+<line x1="600" y1="108" x2="530" y2="158" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="640" y1="108" x2="710" y2="158" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="700" y1="218" x2="650" y2="268" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="740" y1="218" x2="760" y2="268" stroke="#bdbdbd" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="620" y="360" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal" font-style="italic">вызов идёт вниз, суммы поднимаются вверх</text>
+</svg>

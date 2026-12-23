@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-label="Состояния сдачи лабораторной">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="#8ab4f8"/></marker></defs>
+<rect width="100%" height="100%" rx="18" fill="#151a24"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#eef2f8">
+<text x="36" y="49" font-size="26" font-weight="700">Состояния сдачи лабораторной</text>
+<text x="36" y="82" font-size="17" fill="#bdc7d8">Стрелки показывают только разрешённые переходы; остальные Try-операции возвращают false</text>
+<rect x="45" y="150" width="280" height="110" rx="12" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="65" y="182" font-size="19" font-weight="600" fill="#8ab4f8">Inactive</text>
+<text x="65" y="213" font-size="17">Можно активировать</text>
+<text x="65" y="238" font-size="17">Можно заблокировать</text>
+<rect x="420" y="150" width="280" height="110" rx="12" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="440" y="182" font-size="19" font-weight="600" fill="#8ab4f8">Active</text>
+<text x="440" y="213" font-size="17">Можно оценить</text>
+<text x="440" y="238" font-size="17">Деактивировать или бан</text>
+<rect x="795" y="150" width="280" height="110" rx="12" fill="#222b3a" stroke="#8ab4f8" stroke-width="2"/>
+<text x="815" y="182" font-size="19" font-weight="600" fill="#8ab4f8">Completed</text>
+<text x="815" y="213" font-size="17">Оценка и время сохранены</text>
+<text x="815" y="238" font-size="17">Можно только заблокировать</text>
+<path d="M325 180 H420" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="332" y="161" font-size="17" fill="#bdc7d8">Activate</text>
+<path d="M420 235 H325" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="332" y="291" font-size="17" fill="#bdc7d8">Deactivate</text>
+<path d="M700 200 H795" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="718" y="179" font-size="17" fill="#bdc7d8">Rate</text>
+<rect x="420" y="460" width="280" height="110" rx="12" fill="#222b3a" stroke="#f5a5a5" stroke-width="2"/>
+<text x="440" y="492" font-size="19" font-weight="600" fill="#f5a5a5">Banned</text>
+<text x="440" y="523" font-size="17">Баллы очищены</text>
+<text x="440" y="548" font-size="17">Переходов больше нет</text>
+<path d="M185 260 V385 H450 V460" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="195" y="357" font-size="17" fill="#bdc7d8">Ban</text>
+<path d="M560 260 V460" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="574" y="357" font-size="17" fill="#bdc7d8">Ban</text>
+<path d="M935 260 V385 H670 V460" fill="none" stroke="#8ab4f8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="947" y="357" font-size="17" fill="#bdc7d8">Ban</text>
+<text x="45" y="620" font-size="17" fill="#bdc7d8">Состояния выбирают переход; ядро изменяет данные; фасад направляет вызов текущему состоянию.</text>
+<text x="45" y="656" font-size="17" fill="#bdc7d8">При бане CompletedAt сохраняется. Доступ к публичному ядру требует отдельного контроля.</text>
+</g></svg>

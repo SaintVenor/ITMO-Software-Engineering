@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8b95a7"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e8a54b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="430" rx="16" fill="#1b1f27"/>
+  <text x="40" y="44" fill="#e8ecf2" font-size="22" font-weight="700">Цикл изменения в OpenSpec</text>
+  <text x="40" y="70" fill="#9aa4b4" font-size="14">Команды двигают цикл; решения и приёмка — за человеком</text>
+
+  <!-- lanes -->
+  <text x="40" y="112" fill="#6fa8ff" font-size="12" font-weight="700" letter-spacing="1">АГЕНТ</text>
+  <text x="40" y="312" fill="#5ed1a0" font-size="12" font-weight="700" letter-spacing="1">ЧЕЛОВЕК</text>
+
+  <!-- boxes -->
+  <g font-size="15">
+    <rect x="40" y="125" width="150" height="88" rx="10" fill="#243049" stroke="#6fa8ff"/>
+    <text x="115" y="155" fill="#e8ecf2" text-anchor="middle" font-weight="700">Explore</text>
+    <text x="115" y="178" fill="#c3cbd8" text-anchor="middle" font-size="12">выяснить, какие</text>
+    <text x="115" y="194" fill="#c3cbd8" text-anchor="middle" font-size="12">решения нужны</text>
+
+    <rect x="225" y="125" width="150" height="88" rx="10" fill="#243049" stroke="#6fa8ff"/>
+    <text x="300" y="155" fill="#e8ecf2" text-anchor="middle" font-weight="700">Propose</text>
+    <text x="300" y="178" fill="#c3cbd8" text-anchor="middle" font-size="12">proposal · delta specs</text>
+    <text x="300" y="194" fill="#c3cbd8" text-anchor="middle" font-size="12">design · tasks</text>
+
+    <rect x="410" y="235" width="150" height="88" rx="10" fill="#1f3a31" stroke="#5ed1a0"/>
+    <text x="485" y="265" fill="#e8ecf2" text-anchor="middle" font-weight="700">Review</text>
+    <text x="485" y="288" fill="#c3cbd8" text-anchor="middle" font-size="12">уточнить решения</text>
+    <text x="485" y="304" fill="#c3cbd8" text-anchor="middle" font-size="12">до кода</text>
+
+    <rect x="595" y="125" width="150" height="88" rx="10" fill="#243049" stroke="#6fa8ff"/>
+    <text x="670" y="155" fill="#e8ecf2" text-anchor="middle" font-weight="700">Apply</text>
+    <text x="670" y="178" fill="#c3cbd8" text-anchor="middle" font-size="12">код и тесты</text>
+    <text x="670" y="194" fill="#c3cbd8" text-anchor="middle" font-size="12">по tasks</text>
+
+    <rect x="595" y="235" width="150" height="88" rx="10" fill="#1f3a31" stroke="#5ed1a0"/>
+    <text x="670" y="265" fill="#e8ecf2" text-anchor="middle" font-weight="700">Проверки</text>
+    <text x="670" y="288" fill="#c3cbd8" text-anchor="middle" font-size="12">tests · diff</text>
+    <text x="670" y="304" fill="#c3cbd8" text-anchor="middle" font-size="12">приёмка по поведению</text>
+
+    <rect x="800" y="235" width="160" height="88" rx="10" fill="#2a2f3a" stroke="#b9c2d0"/>
+    <text x="880" y="265" fill="#e8ecf2" text-anchor="middle" font-weight="700">Sync / Archive</text>
+    <text x="880" y="288" fill="#c3cbd8" text-anchor="middle" font-size="12">delta → main specs</text>
+    <text x="880" y="304" fill="#c3cbd8" text-anchor="middle" font-size="12">change → archive/</text>
+  </g>
+
+  <!-- commands -->
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#8fb6ff" text-anchor="middle">
+    <text x="115" y="230">/opsx:explore</text>
+    <text x="300" y="230">/opsx:propose</text>
+    <text x="670" y="118">/opsx:apply</text>
+    <text x="880" y="340">/opsx:archive</text>
+  </g>
+
+  <!-- flow arrows -->
+  <g stroke="#8b95a7" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M190 169 H222"/>
+    <path d="M375 190 L432 233"/>
+    <path d="M540 233 L615 214"/>
+    <path d="M670 213 V232"/>
+    <path d="M745 279 H797"/>
+  </g>
+
+  <!-- back loop: new facts -->
+  <path d="M640 323 C640 395, 485 395, 485 326" stroke="#e8a54b" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#r)"/>
+  <text x="565" y="410" fill="#e8a54b" font-size="13" text-anchor="middle">новый факт или ошибка → вернуться к решению и обновить артефакты</text>
+
+  <text x="40" y="410" fill="#6f7a8c" font-size="11">Синтаксис команд — текущие версии OpenSpec</text>
+</svg>

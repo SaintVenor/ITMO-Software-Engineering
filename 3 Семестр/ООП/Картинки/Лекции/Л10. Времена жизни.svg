@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730" role="img"><title>Времена жизни и захваченная зависимость</title>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#93c5fd"/></marker></defs>
+<rect width="1200" height="730" rx="18" fill="#111827"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#f3f4f6">
+<text x="40" y="52" font-size="30" font-weight="700">Времена жизни и захваченная зависимость</text>
+<text x="40" y="87" font-size="19" fill="#cbd5e1">Повторное разрешение регистрации ≠ повторный вызов метода уже созданного объекта.</text>
+<rect x="40" y="125" width="350" height="205" rx="12" fill="#1f2937" stroke="#6ee7b7" stroke-width="2"/>
+<text x="58" y="157" font-size="23" fill="#6ee7b7">Scope A</text>
+<text x="58" y="190" font-size="18" fill="#cbd5e1">Получение 1: transient T1</text>
+<text x="58" y="218" font-size="18" fill="#cbd5e1">Получение 2: transient T2</text>
+<text x="58" y="246" font-size="18" fill="#cbd5e1">Оба используют scoped A</text>
+<rect x="430" y="125" width="350" height="205" rx="12" fill="#1f2937" stroke="#6ee7b7" stroke-width="2"/>
+<text x="448" y="157" font-size="23" fill="#6ee7b7">Scope B</text>
+<text x="448" y="190" font-size="18" fill="#cbd5e1">Получение 1: transient T3</text>
+<text x="448" y="218" font-size="18" fill="#cbd5e1">Получение 2: transient T4</text>
+<text x="448" y="246" font-size="18" fill="#cbd5e1">Оба используют scoped B</text>
+<rect x="820" y="125" width="340" height="205" rx="12" fill="#1f2937" stroke="#93c5fd" stroke-width="2"/>
+<text x="838" y="157" font-size="23" fill="#93c5fd">Корневой контейнер</text>
+<text x="838" y="190" font-size="18" fill="#cbd5e1">Singleton S</text>
+<text x="838" y="218" font-size="18" fill="#cbd5e1">общий для A и B</text>
+<text x="838" y="246" font-size="18" fill="#cbd5e1">в рамках регистрации</text>
+<path d="M390 260 L410 260 L410 355 L985 355 L985 330" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M780 260 L820 260" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="40" y="410" font-size="26" fill="#fda4af">Ошибка: singleton захватывает scoped-сервис</text>
+<rect x="40" y="445" width="400" height="100" rx="12" fill="#1f2937" stroke="#fda4af" stroke-width="2"/>
+<text x="58" y="477" font-size="23" fill="#fda4af">ReportService — singleton</text>
+<text x="58" y="510" font-size="18" fill="#cbd5e1">хранит поле IReportBuilder</text>
+<rect x="740" y="445" width="420" height="100" rx="12" fill="#1f2937" stroke="#fda4af" stroke-width="2"/>
+<text x="758" y="477" font-size="23" fill="#fda4af">ReportBuilder — scoped</text>
+<text x="758" y="510" font-size="18" fill="#cbd5e1">предназначен для одной области</text>
+<path d="M440 495 L740 495" fill="none" stroke="#93c5fd" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="487" y="476" font-size="18" fill="#fda4af">удерживает ссылку</text>
+<text x="40" y="596" font-size="22" fill="#f3f4f6">Объект не заменяется автоматически при следующем запросе.</text>
+<text x="40" y="633" font-size="19" fill="#cbd5e1">ValidateScopes обнаруживает singleton → scoped; исправление согласует границы работы.</text>
+<text x="40" y="675" font-size="19" fill="#cbd5e1">После Dispose области ссылка может существовать, но ресурс уже непригоден.</text>
+</g></svg>

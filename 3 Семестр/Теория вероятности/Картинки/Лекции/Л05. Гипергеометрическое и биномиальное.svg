@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 660" width="1400" height="660" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/></marker>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/></marker>
+  </defs>
+  <text x="700" y="40" text-anchor="middle" font-size="21" fill="#d4d4d4">Выбор без возврата и с возвратом, доля белых K/N = 0,3</text>
+  <text x="370" y="90" text-anchor="middle" font-size="19" font-style="italic" fill="#d4d4d4">N = 20, K = 6, n = 5</text>
+  <line x1="90" y1="560" x2="650" y2="560" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="90" y1="560" x2="90" y2="120" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="664" y="566" font-size="18" font-style="italic" fill="#9aa0a6">k</text>
+  <text x="82" y="110" font-size="18" font-style="italic" fill="#9aa0a6"></text>
+  <text x="66" y="580" font-size="18" fill="#9aa0a6">O</text>
+  <rect x="116.5" y="433.3" width="53.7" height="126.7" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="112.5" y1="395.1" x2="174.2" y2="395.1" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="143.3" cy="395.1" r="4" fill="#e8c547"/>
+  <rect x="203.1" y="180.0" width="53.7" height="380.0" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="199.1" y1="206.7" x2="260.9" y2="206.7" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="230.0" cy="206.7" r="4" fill="#e8c547"/>
+  <rect x="289.8" y="214.5" width="53.7" height="345.5" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="285.8" y1="257.2" x2="347.5" y2="257.2" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="316.7" cy="257.2" r="4" fill="#e8c547"/>
+  <rect x="376.5" y="444.8" width="53.7" height="115.2" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="372.5" y1="430.2" x2="434.2" y2="430.2" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="403.3" cy="430.2" r="4" fill="#e8c547"/>
+  <rect x="463.1" y="546.7" width="53.7" height="13.3" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="459.1" y1="532.2" x2="520.9" y2="532.2" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="490.0" cy="532.2" r="4" fill="#e8c547"/>
+  <rect x="549.8" y="559.6" width="53.7" height="0.4" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="545.8" y1="557.6" x2="607.5" y2="557.6" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="576.7" cy="557.6" r="4" fill="#e8c547"/>
+  <text x="143.3" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">0</text>
+  <text x="230.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">1</text>
+  <text x="316.7" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">2</text>
+  <text x="403.3" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">3</text>
+  <text x="490.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">4</text>
+  <text x="576.7" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">5</text>
+  <text x="630" y="140" text-anchor="end" font-size="16" fill="#ff6b7a">max |разность| = 0,043</text>
+  <text x="1070" y="90" text-anchor="middle" font-size="19" font-style="italic" fill="#d4d4d4">N = 200, K = 60, n = 5</text>
+  <line x1="790" y1="560" x2="1350" y2="560" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="790" y1="560" x2="790" y2="120" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="1364" y="566" font-size="18" font-style="italic" fill="#9aa0a6">k</text>
+  <text x="782" y="110" font-size="18" font-style="italic" fill="#9aa0a6"></text>
+  <text x="766" y="580" font-size="18" fill="#9aa0a6">O</text>
+  <rect x="816.5" y="387.7" width="53.7" height="172.3" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="812.5" y1="383.9" x2="874.2" y2="383.9" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="843.3" cy="383.9" r="4" fill="#e8c547"/>
+  <rect x="903.1" y="180.0" width="53.7" height="380.0" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="899.1" y1="182.7" x2="960.9" y2="182.7" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="930.0" cy="182.7" r="4" fill="#e8c547"/>
+  <rect x="989.8" y="232.7" width="53.7" height="327.3" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="985.8" y1="236.6" x2="1047.5" y2="236.6" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="1016.7" cy="236.6" r="4" fill="#e8c547"/>
+  <rect x="1076.5" y="422.4" width="53.7" height="137.6" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="1072.5" y1="421.4" x2="1134.2" y2="421.4" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="1103.3" cy="421.4" r="4" fill="#e8c547"/>
+  <rect x="1163.1" y="531.8" width="53.7" height="28.2" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="1159.1" y1="530.3" x2="1220.9" y2="530.3" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="1190.0" cy="530.3" r="4" fill="#e8c547"/>
+  <rect x="1249.8" y="557.7" width="53.7" height="2.3" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="1245.8" y1="557.5" x2="1307.5" y2="557.5" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="1276.7" cy="557.5" r="4" fill="#e8c547"/>
+  <text x="843.3" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">0</text>
+  <text x="930.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">1</text>
+  <text x="1016.7" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">2</text>
+  <text x="1103.3" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">3</text>
+  <text x="1190.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">4</text>
+  <text x="1276.7" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">5</text>
+  <text x="1330" y="140" text-anchor="end" font-size="16" fill="#ff6b7a">max |разность| = 0,004</text>
+  <rect x="440" y="598" width="26" height="16" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <text x="474" y="612" font-size="17" fill="#5b9bd5">гипергеометрическое</text>
+  <line x1="760" y1="606" x2="790" y2="606" stroke="#e8c547" stroke-width="3"/><circle cx="775" cy="606" r="4" fill="#e8c547"/>
+  <text x="798" y="612" font-size="17" fill="#e8c547">биномиальное B(5; 0,3)</text>
+  <text x="700" y="648" text-anchor="middle" font-size="16" fill="#d4d4d4">С ростом N гипергеометрическое прижимается к биномиальному; при малом N оно уже — выбор без возврата меньше разбрасывает</text>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 660" width="1400" height="660" font-family="Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa0a6"/></marker>
+    <marker id="accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ff6b7a"/></marker>
+  </defs>
+  <text x="700" y="40" text-anchor="middle" font-size="21" fill="#d4d4d4">Биномиальное при np = λ = 2 и распределение Пуассона</text>
+  <text x="370" y="90" text-anchor="middle" font-size="19" font-style="italic" fill="#d4d4d4">n = 5, p = 0,4</text>
+  <line x1="90" y1="560" x2="650" y2="560" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="90" y1="560" x2="90" y2="120" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="664" y="566" font-size="18" font-style="italic" fill="#9aa0a6">k</text>
+  <text x="82" y="110" font-size="18" font-style="italic" fill="#9aa0a6"></text>
+  <text x="66" y="580" font-size="18" fill="#9aa0a6">O</text>
+  <rect x="111.0" y="411.2" width="35.8" height="148.8" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="107.0" y1="474.5" x2="150.8" y2="474.5" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="128.9" cy="474.5" r="4" fill="#e8c547"/>
+  <rect x="168.8" y="262.4" width="35.8" height="297.6" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="164.8" y1="275.0" x2="208.6" y2="275.0" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="186.7" cy="275.0" r="4" fill="#e8c547"/>
+  <rect x="226.5" y="262.4" width="35.8" height="297.6" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="222.5" y1="180.0" x2="266.4" y2="180.0" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="244.4" cy="180.0" r="4" fill="#e8c547"/>
+  <rect x="284.3" y="361.6" width="35.8" height="198.4" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="280.3" y1="306.7" x2="324.1" y2="306.7" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="302.2" cy="306.7" r="4" fill="#e8c547"/>
+  <rect x="342.1" y="460.8" width="35.8" height="99.2" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="338.1" y1="475.6" x2="381.9" y2="475.6" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="360.0" cy="475.6" r="4" fill="#e8c547"/>
+  <rect x="399.9" y="520.3" width="35.8" height="39.7" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="395.9" y1="548.7" x2="439.7" y2="548.7" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="417.8" cy="548.7" r="4" fill="#e8c547"/>
+  <rect x="457.6" y="546.8" width="35.8" height="13.2" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="453.6" y1="560.0" x2="497.5" y2="560.0" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="475.6" cy="560.0" r="4" fill="#e8c547"/>
+  <rect x="515.4" y="556.2" width="35.8" height="3.8" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="511.4" y1="560.0" x2="555.2" y2="560.0" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="533.3" cy="560.0" r="4" fill="#e8c547"/>
+  <rect x="573.2" y="559.1" width="35.8" height="0.9" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="569.2" y1="560.0" x2="613.0" y2="560.0" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="591.1" cy="560.0" r="4" fill="#e8c547"/>
+  <text x="128.9" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">0</text>
+  <text x="186.7" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">1</text>
+  <text x="244.4" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">2</text>
+  <text x="302.2" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">3</text>
+  <text x="360.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">4</text>
+  <text x="417.8" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">5</text>
+  <text x="475.6" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">6</text>
+  <text x="533.3" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">7</text>
+  <text x="591.1" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">8</text>
+  <text x="630" y="140" text-anchor="end" font-size="16" fill="#ff6b7a">max |разность| = 0,075</text>
+  <text x="1070" y="90" text-anchor="middle" font-size="19" font-style="italic" fill="#d4d4d4">n = 50, p = 0,04</text>
+  <line x1="790" y1="560" x2="1350" y2="560" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <line x1="790" y1="560" x2="790" y2="120" stroke="#9aa0a6" stroke-width="1.6" marker-end="url(#axis)"/>
+  <text x="1364" y="566" font-size="18" font-style="italic" fill="#9aa0a6">k</text>
+  <text x="782" y="110" font-size="18" font-style="italic" fill="#9aa0a6"></text>
+  <text x="766" y="580" font-size="18" fill="#9aa0a6">O</text>
+  <rect x="811.0" y="373.8" width="35.8" height="186.2" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="807.0" y1="381.3" x2="850.8" y2="381.3" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="828.9" cy="381.3" r="4" fill="#e8c547"/>
+  <rect x="868.8" y="187.7" width="35.8" height="372.3" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="864.8" y1="187.8" x2="908.6" y2="187.8" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="886.7" cy="187.8" r="4" fill="#e8c547"/>
+  <rect x="926.5" y="187.7" width="35.8" height="372.3" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="922.5" y1="180.0" x2="966.4" y2="180.0" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="944.4" cy="180.0" r="4" fill="#e8c547"/>
+  <rect x="984.3" y="311.8" width="35.8" height="248.2" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="980.3" y1="306.7" x2="1024.1" y2="306.7" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="1002.2" cy="306.7" r="4" fill="#e8c547"/>
+  <rect x="1042.1" y="435.9" width="35.8" height="124.1" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="1038.1" y1="436.0" x2="1081.9" y2="436.0" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="1060.0" cy="436.0" r="4" fill="#e8c547"/>
+  <rect x="1099.9" y="510.4" width="35.8" height="49.6" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="1095.9" y1="512.5" x2="1139.7" y2="512.5" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="1117.8" cy="512.5" r="4" fill="#e8c547"/>
+  <rect x="1157.6" y="543.5" width="35.8" height="16.5" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="1153.6" y1="545.1" x2="1197.5" y2="545.1" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="1175.6" cy="545.1" r="4" fill="#e8c547"/>
+  <rect x="1215.4" y="555.3" width="35.8" height="4.7" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="1211.4" y1="556.1" x2="1255.2" y2="556.1" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="1233.3" cy="556.1" r="4" fill="#e8c547"/>
+  <rect x="1273.2" y="558.8" width="35.8" height="1.2" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <line x1="1269.2" y1="559.1" x2="1313.0" y2="559.1" stroke="#e8c547" stroke-width="3"/>
+  <circle cx="1291.1" cy="559.1" r="4" fill="#e8c547"/>
+  <text x="828.9" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">0</text>
+  <text x="886.7" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">1</text>
+  <text x="944.4" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">2</text>
+  <text x="1002.2" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">3</text>
+  <text x="1060.0" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">4</text>
+  <text x="1117.8" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">5</text>
+  <text x="1175.6" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">6</text>
+  <text x="1233.3" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">7</text>
+  <text x="1291.1" y="584" text-anchor="middle" font-size="15" font-style="italic" fill="#9aa0a6">8</text>
+  <text x="1330" y="140" text-anchor="end" font-size="16" fill="#ff6b7a">max |разность| = 0,006</text>
+  <rect x="440" y="598" width="26" height="16" fill="#5b9bd5" fill-opacity="0.25" stroke="#5b9bd5" stroke-width="2"/>
+  <text x="474" y="612" font-size="17" fill="#5b9bd5">Пуассона Π(2)</text>
+  <line x1="760" y1="606" x2="790" y2="606" stroke="#e8c547" stroke-width="3"/><circle cx="775" cy="606" r="4" fill="#e8c547"/>
+  <text x="798" y="612" font-size="17" fill="#e8c547">биномиальное B(n; λ/n)</text>
+  <text x="700" y="648" text-anchor="middle" font-size="16" fill="#d4d4d4">Погрешность не больше min(p, λp): 0,4 при n = 5 и 0,04 при n = 50</text>
+</svg>

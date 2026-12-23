@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc">
+  <title id="title">Вызов Send через конвейер</title>
+  <desc id="desc">Отправитель вызывает валидатор, аудит и обработчик. Обработчик обращается к репозиторию. При закрытой сессии валидатор прерывает цепочку.</desc>
+  <defs>
+    <marker id="call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8fc4ff"/></marker>
+    <marker id="stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#ff9caa"/></marker>
+  </defs>
+  <rect width="1000" height="300" rx="20" fill="#141b27"/>
+  <rect x="200" y="25" width="585" height="149" rx="14" fill="#17243a" stroke="#516887" stroke-width="2"/>
+  <text x="223" y="55" font-family="Segoe UI, sans-serif" font-size="20" fill="#c6d3e4">Конвейер</text>
+  <g fill="#253650" stroke="#77889e" stroke-width="2">
+    <rect x="25" y="82" width="130" height="68" rx="10"/>
+    <rect x="220" y="82" width="153" height="68" rx="10"/>
+    <rect x="420" y="82" width="137" height="68" rx="10"/>
+    <rect x="604" y="82" width="159" height="68" rx="10"/>
+    <rect x="833" y="82" width="142" height="68" rx="10"/>
+  </g>
+  <g font-family="Segoe UI, sans-serif" fill="#f2f5fb" text-anchor="middle" font-size="21">
+    <text x="90" y="123" font-family="Consolas, monospace">Send</text>
+    <text x="296" y="110">Валидатор</text><text x="296" y="137">сессии</text>
+    <text x="489" y="123">Аудит</text>
+    <text x="684" y="123">Обработчик</text>
+    <text x="904" y="123" font-size="19">Репозиторий</text>
+  </g>
+  <g fill="none" stroke="#8fc4ff" stroke-width="3" marker-end="url(#call)">
+    <path d="M155 116 H218"/>
+    <path d="M374 116 H418"/>
+    <path d="M558 116 H602"/>
+    <path d="M764 116 H831"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="15" fill="#8fc4ff" text-anchor="middle">
+    <text x="398" y="100">next</text><text x="582" y="100">next</text>
+  </g>
+  <path d="M296 151 V206" fill="none" stroke="#ff9caa" stroke-width="3" marker-end="url(#stop)"/>
+  <rect x="75" y="209" width="445" height="64" rx="11" fill="#382731" stroke="#ff9caa" stroke-width="2"/>
+  <g font-family="Segoe UI, sans-serif" text-anchor="middle">
+    <text x="297" y="236" font-size="19" fill="#ffc8d0">Требуется вход, сессия закрыта</text>
+    <text x="297" y="259" font-size="17" fill="#ffdce1">Исключение до аудита и обработчика</text>
+    <text x="757" y="230" font-size="18" fill="#c6d3e4">Результат возвращается</text>
+    <text x="757" y="254" font-size="18" fill="#c6d3e4">через вызванные поведения</text>
+  </g>
+</svg>

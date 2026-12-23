@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">
+  <style>
+    .t { fill: #dcddde; }
+    .ttl { fill: #dcddde; font-size: 16px; font-weight: 600; }
+    .cap { fill: #a8a8a8; font-size: 13px; }
+    .lbl1 { fill: #2aa198; font-weight: 600; }
+    .lbl2 { fill: #e5a50a; font-weight: 600; }
+  </style>
+  <text x="20" y="32" class="ttl">БД и Матан — отношения из одного атрибута ИСУ (совместимы по объединению)</text>
+
+  <circle cx="220" cy="170" r="115" fill="#2aa198" fill-opacity="0.18" stroke="#2aa198" stroke-width="1.5"/>
+  <circle cx="360" cy="170" r="115" fill="#e5a50a" fill-opacity="0.18" stroke="#e5a50a" stroke-width="1.5"/>
+  <text x="150" y="100" class="lbl1" text-anchor="middle">БД</text>
+  <text x="430" y="100" class="lbl2" text-anchor="middle">Матан</text>
+  <g text-anchor="middle">
+    <text x="160" y="175" class="t">501002</text>
+    <text x="290" y="175" class="t">501001</text>
+    <text x="420" y="175" class="t">501003</text>
+  </g>
+
+  <g class="t">
+    <text x="515" y="110">БД ∪ Матан = { 501001, 501002, 501003 }</text>
+    <text x="515" y="150">БД ∩ Матан = { 501001 }</text>
+    <text x="515" y="190">БД − Матан = { 501002 }</text>
+    <text x="515" y="230">Матан − БД = { 501003 }</text>
+  </g>
+
+  <text x="20" y="305" class="cap">БД = π ИСУ (σ Дисциплина = 'БД' (Сдача)),  Матан = π ИСУ (σ Дисциплина = 'Матан' (Сдача))</text>
+</svg>
