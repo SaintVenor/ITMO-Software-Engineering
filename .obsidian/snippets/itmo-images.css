@@ -1,0 +1,12 @@
+.theme-light img:not([src^="https:" i],[src^="http:" i]):is([src$=".svg" i],[src*=".svg?" i],[src*=".svg#" i]) {
+  color-scheme: light;
+}
+.theme-dark img:not([src^="https:" i],[src^="http:" i]):is([src$=".svg" i],[src*=".svg?" i],[src*=".svg#" i]) {
+  color-scheme: dark;
+}
+/* pdf-dark.css выводит страницы на тёмной подложке при любой теме. */
+@media print {
+  body img:not([src^="https:" i],[src^="http:" i]):is([src$=".svg" i],[src*=".svg?" i],[src*=".svg#" i]) {
+    color-scheme: dark !important;
+  }
+}

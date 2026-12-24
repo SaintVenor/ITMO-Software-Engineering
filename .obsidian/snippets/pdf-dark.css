@@ -1,0 +1,37 @@
+@media print {
+  .print,
+  .print .markdown-preview-view,
+  .print .markdown-rendered {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background-color: #1e1e1e !important;
+    color: #dcddde !important;
+  }
+
+  .print h1, .print h2, .print h3,
+  .print h4, .print h5, .print h6 {
+    color: #a8c8ff !important;
+  }
+
+  .print code, .print pre {
+    background-color: #2a2a2a !important;
+    color: #e0e0e0 !important;
+  }
+
+  .print table, .print th, .print td {
+    color: #dcddde !important;
+    border-color: #555 !important;
+  }
+}
+
+@media print {
+  .print mjx-container,
+  .print mjx-container *,
+  .print .math,
+  .print .MathJax,
+  .print .cm-math {
+    color: #dcddde !important;
+    fill: #dcddde !important;
+    stroke: none !important;
+  }
+}

@@ -1,0 +1,31 @@
+/* Obsidian. Порядок папок внутри предметов ИТМО.
+   Меняет только отображение в дереве файлов. */
+
+.nav-files-container :is(.nav-folder-children, .tree-item-children):has(
+  > .nav-folder > .nav-folder-title[data-path*=" Семестр/"]:is(
+    [data-path$="/Лекции"], [data-path$="/Практики"], [data-path$="/Домашние работы"]
+  ):not([data-path*="/Черновики/"], [data-path*="/Картинки/"])
+) {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-files-container .nav-folder:has(> .nav-folder-title[data-path*=" Семестр/"][data-path$="/Лекции"]:not([data-path*="/Черновики/"], [data-path*="/Картинки/"])) {
+  order: -3;
+}
+
+.nav-files-container .nav-folder:has(> .nav-folder-title[data-path*=" Семестр/"][data-path$="/Практики"]:not([data-path*="/Черновики/"], [data-path*="/Картинки/"])) {
+  order: -2;
+}
+
+.nav-files-container .nav-folder:has(> .nav-folder-title[data-path*=" Семестр/"][data-path$="/Домашние работы"]:not([data-path*="/Черновики/"], [data-path*="/Картинки/"])) {
+  order: -1;
+}
+
+/* Скрываем в проводнике целиком, включая содержимое раскрытых папок.
+   Сами изображения и ссылки остаются доступны. */
+.nav-files-container .nav-file:has(> .nav-file-title[data-path="README.md"]),
+.nav-files-container .nav-file:has(> .nav-file-title[data-path*=" Семестр/"][data-path$="/README.md"]:not([data-path*="/Источники/"])),
+.nav-files-container .nav-folder:has(> .nav-folder-title[data-path*=" Семестр/"][data-path$="/Картинки"]) {
+  display: none;
+}

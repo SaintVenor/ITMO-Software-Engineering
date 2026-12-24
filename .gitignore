@@ -5,6 +5,8 @@
 
 !/.github/
 !/.github/workflows/
+!/.obsidian/
+!/.obsidian/snippets/
 !/.site/
 !/3 Семестр/
 !/3 Семестр/Базы данных/
@@ -30,6 +32,10 @@
 !/3 Семестр/Технологии ИИ/Лекции/
 
 !/.github/workflows/pages.yml
+!/.obsidian/appearance.json
+!/.obsidian/snippets/itmo-folders.css
+!/.obsidian/snippets/itmo-images.css
+!/.obsidian/snippets/pdf-dark.css
 !/.site/app.js
 !/.site/art.mjs
 !/.site/build.mjs
