@@ -4,6 +4,7 @@
 !/.gitignore
 
 !/.github/
+!/.github/ISSUE_TEMPLATE/
 !/.github/workflows/
 !/.obsidian/
 !/.obsidian/snippets/
@@ -32,6 +33,7 @@
 !/3 Семестр/Технологии ИИ/Картинки/Лекции/
 !/3 Семестр/Технологии ИИ/Лекции/
 
+!/.github/ISSUE_TEMPLATE/correction.yml
 !/.github/workflows/pages.yml
 !/.obsidian/appearance.json
 !/.obsidian/snippets/itmo-folders.css

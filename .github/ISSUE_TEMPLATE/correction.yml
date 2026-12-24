@@ -1,0 +1,43 @@
+name: Ошибка в материале
+description: Сообщить о неточности в конспекте, задаче или рисунке
+title: "[Исправление] "
+body:
+  - type: markdown
+    attributes:
+      value: "Проверьте, нет ли уже такого сообщения. Обсуждение публичное. Не прикладывайте личные заметки или данные прогресса."
+  - type: input
+    id: course
+    attributes:
+      label: Семестр и предмет
+      placeholder: 3 семестр, теория вероятности
+    validations:
+      required: true
+  - type: input
+    id: material
+    attributes:
+      label: Лекция, билет или вопрос
+      placeholder: Л01. События, классическая и геометрическая вероятности
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Раздел или фрагмент
+      placeholder: Операции над событиями, рисунок после определения
+  - type: input
+    id: link
+    attributes:
+      label: Ссылка на страницу или файл
+      placeholder: https://saintvenor.github.io/ITMO-Software-Engineering/3-prob-01.html
+  - type: textarea
+    id: problem
+    attributes:
+      label: В чём ошибка?
+      description: Укажите, что именно вызывает сомнения и почему.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Как можно исправить?
+      description: Если знаете верный вариант, приведите его или дайте ссылку на источник.
