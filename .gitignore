@@ -3,6 +3,9 @@
 *
 !/.gitignore
 
+!/.github/
+!/.github/workflows/
+!/.site/
 !/3 Семестр/
 !/3 Семестр/Базы данных/
 !/3 Семестр/Базы данных/Картинки/
@@ -26,6 +29,16 @@
 !/3 Семестр/Технологии ИИ/Картинки/Лекции/
 !/3 Семестр/Технологии ИИ/Лекции/
 
+!/.github/workflows/pages.yml
+!/.site/app.js
+!/.site/art.mjs
+!/.site/build.mjs
+!/.site/convert.mjs
+!/.site/mark.svg
+!/.site/package-lock.json
+!/.site/package.json
+!/.site/style.css
+!/.site/views.mjs
 !/3 Семестр/README.md
 !/3 Семестр/Базы данных/README.md
 !/3 Семестр/Базы данных/Картинки/Лекции/Л01. Доступ клиентов к данным через СУБД.svg
