@@ -67,11 +67,11 @@ function reader(p,courses){
  <a class="source" href="${p.url.replace('.html','.md')}" download="${esc(p.name)}.md">${icon('download')}Скачать Markdown</a></aside></div>
  <dialog id="zoom">${control('closeZoom','Закрыть',icon('close'))}<img alt=""></dialog>`
 }
-export function render(courses,course=null,page=null){
+export function render(asset,courses,course=null,page=null){
  const title=page?.title||course?.name||'Программная инженерия'
  return `<!DOCTYPE html><html lang="ru" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · Конспекты ИТМО</title>
  <link rel="icon" href="mark.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem('itmo:theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
- ${page?'<link rel="stylesheet" href="katex.min.css">':''}<link rel="stylesheet" href="style.css"></head>
+ ${page?`<link rel="stylesheet" href="${asset('katex.min.css')}">`:''}<link rel="stylesheet" href="${asset('style.css')}"></head>
  <body class="${page?'reading':''}" data-course="${course?.key||''}">
  <header><nav>${page?control('tree','Дерево предметов',icon('tree')):''}<a class="logo" href="index.html"><img src="mark.svg" alt="" width="34" height="34"><b>Конспекты <span>ИТМО</span></b></a>
  <button id="find" aria-label="Поиск по конспектам">${icon('search')}<span>Поиск по конспектам</span><kbd>Ctrl K</kbd></button>
@@ -80,5 +80,5 @@ export function render(courses,course=null,page=null){
  ${page?reader(page,courses):home(courses,course)}
  ${page?'':`<footer><span>Записи студента ИТМО · Подготовлены с помощью ИИ</span><a href="${repo}">Исходники на GitHub ↗</a></footer>`}
  <dialog id="search"><form method="dialog">${icon('search')}<input type="search" aria-label="Поиск" placeholder="Тема, термин или фраза" autofocus><button aria-label="Закрыть">${icon('close')}</button></form><div id="results"></div></dialog>
- <script src="search.js" defer></script><script src="app.js" defer></script>${page?.body.includes('class="mermaid"')?'<script defer src="mermaid.min.js"></script>':''}</body></html>`
+ <script src="${asset('search.js')}" defer></script><script src="${asset('app.js')}" defer></script>${page?.body.includes('class="mermaid"')?`<script defer src="${asset('mermaid.min.js')}"></script>`:''}</body></html>`
 }

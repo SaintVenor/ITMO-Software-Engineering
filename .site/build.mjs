@@ -62,8 +62,14 @@ for(const family of ['onest','golos-text']){
 cp('node_modules/katex/dist/katex.min.css','katex.min.css')
 cp('node_modules/katex/dist/fonts','fonts')
 cp('node_modules/mermaid/dist/mermaid.min.js','mermaid.min.js')
-emit('index.html',render(courses))
-for(const c of courses)emit(c.url,render(courses,c))
-for(const p of pages)if(!p.html)emit(p.url,render(courses,p.course,p))
 emit('search.js','window.catalog='+JSON.stringify(pages.map(p=>[p.title,p.course.name,p.url,p.search||'',p.num?'Лекция '+p.num:p.section]))+';')
+// Keep stable paths for cached documents and revalidate changed assets in new ones.
+const assetsByName=new Map()
+function asset(name){
+ if(!assetsByName.has(name))assetsByName.set(name,name+'?v='+hash(fs.readFileSync(join(dist,name))))
+ return assetsByName.get(name)
+}
+emit('index.html',render(asset,courses))
+for(const c of courses)emit(c.url,render(asset,courses,c))
+for(const p of pages)if(!p.html)emit(p.url,render(asset,courses,p.course,p))
 emit('.nojekyll','')
