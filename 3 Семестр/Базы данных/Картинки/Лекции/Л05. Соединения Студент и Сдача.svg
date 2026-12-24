@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+<style>
+  :root { --cdcddde:#34445c; --ca8a8a8:#4b576c; --ce5a50a:#8f680a; --c2b2b2b:#eaeaea; --c5c5c5c:#62728d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --cdcddde:#dcddde; --ca8a8a8:#a8a8a8; --ce5a50a:#e5a50a; --c2b2b2b:#2b2b2b; --c5c5c5c:#5c5c5c; }
+  }
+</style>
+
   <style>
-    .t { fill: #dcddde; }
-    .ttl { fill: #dcddde; font-size: 16px; font-weight: 600; }
-    .sub { fill: #a8a8a8; font-size: 13px; }
-    .cap { fill: #a8a8a8; font-size: 12px; }
-    .null { fill: #e5a50a; }
-    .head { fill: #2b2b2b; }
-    .grid { fill: none; stroke: #5c5c5c; stroke-width: 1; }
+    .t { fill: var(--cdcddde); }
+    .ttl { fill: var(--cdcddde); font-size: 16px; font-weight: 600; }
+    .sub { fill: var(--ca8a8a8); font-size: 13px; }
+    .cap { fill: var(--ca8a8a8); font-size: 12px; }
+    .null { fill: var(--ce5a50a); }
+    .head { fill: var(--c2b2b2b); }
+    .grid { fill: none; stroke: var(--c5c5c5c); stroke-width: 1; }
   </style>
 
   <!-- Естественное соединение -->
@@ -34,7 +41,7 @@
   <text x="320" y="32" class="ttl">Студент ⟕ Сдача</text>
   <text x="320" y="52" class="sub">левое внешнее соединение</text>
   <rect x="320" y="70" width="270" height="28" class="head"/>
-  <rect x="320" y="210" width="270" height="28" fill="#e5a50a" fill-opacity="0.22"/>
+  <rect x="320" y="210" width="270" height="28" fill="var(--ce5a50a)" fill-opacity="0.22"/>
   <rect x="320" y="70" width="270" height="168" class="grid"/>
   <line x1="320" y1="98" x2="590" y2="98" class="grid"/>
   <line x1="320" y1="126" x2="590" y2="126" class="grid"/>

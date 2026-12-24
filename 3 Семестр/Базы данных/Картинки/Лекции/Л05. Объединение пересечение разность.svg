@@ -1,15 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">
+<style>
+  :root { --cdcddde:#34445c; --ca8a8a8:#4b576c; --c2aa198:#22a59b; --ce5a50a:#8f680a; }
+  @media (prefers-color-scheme: dark) {
+    :root { --cdcddde:#dcddde; --ca8a8a8:#a8a8a8; --c2aa198:#2aa198; --ce5a50a:#e5a50a; }
+  }
+</style>
+
   <style>
-    .t { fill: #dcddde; }
-    .ttl { fill: #dcddde; font-size: 16px; font-weight: 600; }
-    .cap { fill: #a8a8a8; font-size: 13px; }
-    .lbl1 { fill: #2aa198; font-weight: 600; }
-    .lbl2 { fill: #e5a50a; font-weight: 600; }
+    .t { fill: var(--cdcddde); }
+    .ttl { fill: var(--cdcddde); font-size: 16px; font-weight: 600; }
+    .cap { fill: var(--ca8a8a8); font-size: 13px; }
+    .lbl1 { fill: var(--c2aa198); font-weight: 600; }
+    .lbl2 { fill: var(--ce5a50a); font-weight: 600; }
   </style>
   <text x="20" y="32" class="ttl">БД и Матан — отношения из одного атрибута ИСУ (совместимы по объединению)</text>
 
-  <circle cx="220" cy="170" r="115" fill="#2aa198" fill-opacity="0.18" stroke="#2aa198" stroke-width="1.5"/>
-  <circle cx="360" cy="170" r="115" fill="#e5a50a" fill-opacity="0.18" stroke="#e5a50a" stroke-width="1.5"/>
+  <circle cx="220" cy="170" r="115" fill="var(--c2aa198)" fill-opacity="0.18" stroke="var(--c2aa198)" stroke-width="1.5"/>
+  <circle cx="360" cy="170" r="115" fill="var(--ce5a50a)" fill-opacity="0.18" stroke="var(--ce5a50a)" stroke-width="1.5"/>
   <text x="150" y="100" class="lbl1" text-anchor="middle">БД</text>
   <text x="430" y="100" class="lbl2" text-anchor="middle">Матан</text>
   <g text-anchor="middle">

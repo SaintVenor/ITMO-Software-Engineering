@@ -1,12 +1,19 @@
 <svg viewBox="0 0 480 495" width="480" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+<style>
+  :root { --c60a5fa:#0d5aba; --cf59e0b:#8f5e0a; --c94a3b8:#4c596e; --cfb7185:#ba0d26; --cf1f5f9:#172339; --ce2e8f0:#172339; }
+  @media (prefers-color-scheme: dark) {
+    :root { --c60a5fa:#60a5fa; --cf59e0b:#f59e0b; --c94a3b8:#94a3b8; --cfb7185:#fb7185; --cf1f5f9:#f1f5f9; --ce2e8f0:#e2e8f0; }
+  }
+</style>
+
   <defs>
     <pattern id="hatchA" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="8" stroke="#60a5fa" stroke-width="2.5" opacity="0.75"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--c60a5fa)" stroke-width="2.5" opacity="0.75"/>
     </pattern>
   </defs>
 
   <!-- ячейки B \ A: пересекают границу -->
-  <g fill="#f59e0b" opacity="0.30">
+  <g fill="var(--cf59e0b)" opacity="0.30">
     <rect x="200" y="60" width="40" height="40"/><rect x="240" y="60" width="40" height="40"/>
     <rect x="200" y="340" width="40" height="40"/><rect x="240" y="340" width="40" height="40"/>
     <rect x="160" y="100" width="40" height="40"/><rect x="280" y="100" width="40" height="40"/>
@@ -40,7 +47,7 @@
   </g>
 
   <!-- координатная сетка -->
-  <g stroke="#94a3b8" stroke-width="1" opacity="0.45">
+  <g stroke="var(--c94a3b8)" stroke-width="1" opacity="0.45">
     <line x1="40" y1="20" x2="440" y2="20"/><line x1="40" y1="60" x2="440" y2="60"/>
     <line x1="40" y1="100" x2="440" y2="100"/><line x1="40" y1="140" x2="440" y2="140"/>
     <line x1="40" y1="180" x2="440" y2="180"/><line x1="40" y1="220" x2="440" y2="220"/>
@@ -56,15 +63,15 @@
   </g>
 
   <!-- множество E -->
-  <circle cx="240" cy="220" r="140" fill="none" stroke="#fb7185" stroke-width="2.5"/>
-  <text x="240" y="228" text-anchor="middle" font-size="20" font-style="italic" fill="#f1f5f9">E</text>
-  <text x="392" y="112" font-size="16" font-style="italic" fill="#fb7185">∂E</text>
-  <line x1="388" y1="118" x2="352" y2="146" stroke="#fb7185" stroke-width="1.2" opacity="0.9"/>
+  <circle cx="240" cy="220" r="140" fill="none" stroke="var(--cfb7185)" stroke-width="2.5"/>
+  <text x="240" y="228" text-anchor="middle" font-size="20" font-style="italic" fill="var(--cf1f5f9)">E</text>
+  <text x="392" y="112" font-size="16" font-style="italic" fill="var(--cfb7185)">∂E</text>
+  <line x1="388" y1="118" x2="352" y2="146" stroke="var(--cfb7185)" stroke-width="1.2" opacity="0.9"/>
 
   <!-- легенда -->
-  <rect x="40" y="443" width="20" height="20" fill="url(#hatchA)" stroke="#94a3b8" stroke-width="0.8"/>
-  <text x="70" y="458" font-size="14" fill="#e2e8f0">A — ячейки целиком внутри E, A ⊂ E</text>
-  <rect x="40" y="471" width="20" height="20" fill="#f59e0b" opacity="0.30"/>
-  <rect x="40" y="471" width="20" height="20" fill="none" stroke="#94a3b8" stroke-width="0.8"/>
-  <text x="70" y="486" font-size="14" fill="#e2e8f0">B \ A — ячейки, задевающие границу; B ⊃ E</text>
+  <rect x="40" y="443" width="20" height="20" fill="url(#hatchA)" stroke="var(--c94a3b8)" stroke-width="0.8"/>
+  <text x="70" y="458" font-size="14" fill="var(--ce2e8f0)">A — ячейки целиком внутри E, A ⊂ E</text>
+  <rect x="40" y="471" width="20" height="20" fill="var(--cf59e0b)" opacity="0.30"/>
+  <rect x="40" y="471" width="20" height="20" fill="none" stroke="var(--c94a3b8)" stroke-width="0.8"/>
+  <text x="70" y="486" font-size="14" fill="var(--ce2e8f0)">B \ A — ячейки, задевающие границу; B ⊃ E</text>
 </svg>

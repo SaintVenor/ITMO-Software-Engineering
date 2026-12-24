@@ -1,44 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" role="img" aria-labelledby="title desc">
+<style>
+  :root { --c8fc4ff:#0d5fba; --cefcd77:#8f690a; --c141b27:#f5f7fb; --c202b3c:#dbe4f2; --c77889e:#5e6d87; --c17243a:#e0e9f8; --cf2f5fb:#172339; --cc6d3e4:#34445c; --c283e5b:#b7ceec; --cd7e9ff:#172339; }
+  @media (prefers-color-scheme: dark) {
+    :root { --c8fc4ff:#8fc4ff; --cefcd77:#efcd77; --c141b27:#141b27; --c202b3c:#202b3c; --c77889e:#77889e; --c17243a:#17243a; --cf2f5fb:#f2f5fb; --cc6d3e4:#c6d3e4; --c283e5b:#283e5b; --cd7e9ff:#d7e9ff; }
+  }
+</style>
+
   <title id="title">Входной и выходные порты терминала</title>
   <desc id="desc">Консоль вызывает ядро через ISender. Ядро через порты вызывает хранилища. Код обоих адаптеров зависит от контрактов приложения.</desc>
   <defs>
-    <marker id="call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8fc4ff"/></marker>
-    <marker id="dependency" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#efcd77"/></marker>
+    <marker id="call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--c8fc4ff)"/></marker>
+    <marker id="dependency" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="var(--cefcd77)"/></marker>
   </defs>
-  <rect width="1000" height="350" rx="20" fill="#141b27"/>
-  <g fill="#202b3c" stroke="#77889e" stroke-width="2">
+  <rect width="1000" height="350" rx="20" fill="var(--c141b27)"/>
+  <g fill="var(--c202b3c)" stroke="var(--c77889e)" stroke-width="2">
     <rect x="30" y="116" width="201" height="106" rx="12"/>
     <rect x="769" y="116" width="201" height="106" rx="12"/>
   </g>
-  <rect x="310" y="55" width="380" height="234" rx="16" fill="#17243a" stroke="#8fc4ff" stroke-width="2"/>
-  <g text-anchor="middle" font-family="Segoe UI, sans-serif" fill="#f2f5fb">
+  <rect x="310" y="55" width="380" height="234" rx="16" fill="var(--c17243a)" stroke="var(--c8fc4ff)" stroke-width="2"/>
+  <g text-anchor="middle" font-family="Segoe UI, sans-serif" fill="var(--cf2f5fb)">
     <text x="130" y="152" font-size="24" font-weight="600">Консоль</text>
-    <text x="130" y="185" font-size="19" fill="#c6d3e4">первичный адаптер</text>
+    <text x="130" y="185" font-size="19" fill="var(--cc6d3e4)">первичный адаптер</text>
     <text x="500" y="90" font-size="24" font-weight="600">Контракт и ядро приложения</text>
     <text x="500" y="200" font-size="20">Обработчики и SessionContext</text>
     <text x="870" y="152" font-size="24" font-weight="600">InMemory</text>
-    <text x="870" y="185" font-size="19" fill="#c6d3e4">адаптеры хранения</text>
+    <text x="870" y="185" font-size="19" fill="var(--cc6d3e4)">адаптеры хранения</text>
   </g>
-  <g fill="#283e5b">
+  <g fill="var(--c283e5b)">
     <rect x="332" y="116" width="336" height="47" rx="8"/>
     <rect x="332" y="219" width="336" height="48" rx="8"/>
   </g>
-  <g text-anchor="middle" font-family="Consolas, monospace" fill="#d7e9ff">
+  <g text-anchor="middle" font-family="Consolas, monospace" fill="var(--cd7e9ff)">
     <text x="500" y="146" font-size="22">ISender + сообщения</text>
     <text x="500" y="249" font-size="16">IPetitionRepository · IPilotRepository</text>
   </g>
-  <g fill="none" stroke="#8fc4ff" stroke-width="3" marker-end="url(#call)">
+  <g fill="none" stroke="var(--c8fc4ff)" stroke-width="3" marker-end="url(#call)">
     <path d="M231 139 H329"/>
     <path d="M669 243 H719 V140 H767"/>
     <path d="M190 320 H231"/>
   </g>
-  <g fill="none" stroke="#efcd77" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#dependency)">
+  <g fill="none" stroke="var(--cefcd77)" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#dependency)">
     <path d="M231 193 H307"/>
     <path d="M769 193 H693"/>
     <path d="M513 320 H554"/>
   </g>
   <g font-family="Segoe UI, sans-serif" font-size="19">
-    <text x="244" y="326" fill="#8fc4ff">Вызов</text>
-    <text x="569" y="326" fill="#efcd77">Зависимость кода адаптера</text>
+    <text x="244" y="326" fill="var(--c8fc4ff)">Вызов</text>
+    <text x="569" y="326" fill="var(--cefcd77)">Зависимость кода адаптера</text>
   </g>
 </svg>

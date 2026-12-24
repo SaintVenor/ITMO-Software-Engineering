@@ -92,8 +92,23 @@ if($('article')){
  window.addEventListener('scroll',refresh,{passive:true});refresh()
  window.addEventListener('DOMContentLoaded',async()=>{
   if(window.mermaid){
-   mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral',flowchart:{useMaxWidth:true}})
-   await mermaid.run({querySelector:'.mermaid'})
+   const diagrams=all('pre.mermaid').map(node=>[node,node.textContent])
+   let rendering=false
+   async function draw(){
+    if(rendering)return
+    rendering=true
+    try{
+     let theme
+     do{
+      theme=root.dataset.theme
+      mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:theme==='dark'?'dark':'neutral',flowchart:{useMaxWidth:true}})
+      for(const [node,source] of diagrams){node.removeAttribute('data-processed');node.textContent=source}
+      await mermaid.run({nodes:diagrams.map(([node])=>node)})
+     }while(theme!==root.dataset.theme)
+    }finally{rendering=false}
+   }
+   new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['data-theme']})
+   await draw()
   }
   refresh()
  })
