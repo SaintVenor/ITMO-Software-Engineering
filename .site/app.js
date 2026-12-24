@@ -2,11 +2,6 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],ro
 function put(k,v){try{localStorage.setItem('itmo:'+k,v)}catch{}}
 function get(k){try{return localStorage.getItem('itmo:'+k)}catch{}}
 $('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';put('theme',root.dataset.theme)}
-all('.tabs button').forEach(b=>b.onclick=()=>{
- const parent=b.closest('section')
- for(const el of parent.querySelectorAll('.tabs button'))el.classList.toggle('on',b===el)
- for(const card of parent.querySelectorAll('.card'))card.hidden=b.dataset.show!=='all'&&b.dataset.show!==card.dataset.type
-})
 const norm=s=>s.toLowerCase().replaceAll('ё','е')
 const input=$('#search input'),results=$('#results')
 function search(){
@@ -14,7 +9,7 @@ function search(){
  const q=norm(input.value.trim())
  let hits=catalog.map(([title,c,url,text,num])=>{
   const i=q?norm(text).indexOf(q):-1
-  const rank=!q?1:norm(title).includes(q)?3:norm(c).includes(q)?2:i>=0?1:0
+  const rank=!q?1:norm(title).includes(q)?3:norm(c+' '+num+' '+title).includes(q)?2:i>=0?1:0
   return {title,c,url,text,num,i,rank}
  }).filter(r=>r.rank).sort((a,b)=>b.rank-a.rank).slice(0,40)
  if(!hits.length)results.textContent='Ничего не найдено'
@@ -41,15 +36,43 @@ window.addEventListener('keydown',e=>{
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#find').click()}
 })
 const course=document.body.dataset.course,uri=location.pathname.split('/').pop()
-if($('#resume')){
- const a=all('.row').find(el=>el.getAttribute('href')===get('last:'+course))
- if(a){$('#resume').href=a.href;$('#resume').textContent='Продолжить чтение · '+a.querySelector('span').textContent+' →';$('#resume').hidden=false}
+const folders=all('details[data-id]'),bulk=$('#bulk'),resume=$('#resume')
+function updateBulk(){
+ if(bulk)bulk.querySelector('span').textContent=folders.every(d=>d.open)?'Свернуть всё':'Развернуть всё'
 }
+if(bulk){
+ const link=all('.leaf').find(a=>a.getAttribute('href')===get(course?'last:'+course:'last'))
+ if(link){
+  resume.href=link.href
+  resume.textContent='Продолжить · '+link.closest('.subject').querySelector('.subject-name').textContent+' / '+link.querySelector('span').textContent
+  resume.hidden=false
+ }
+ bulk.onclick=()=>{
+  const open=!folders.every(d=>d.open)
+  for(const d of folders)d.open=open
+  updateBulk()
+ }
+}
+for(const d of folders){
+ const k='branch:'+d.dataset.id
+ if(!course&&get(k)!==null)d.open=get(k)==='1'
+ d.addEventListener('toggle',event=>{
+  if(event.target!==d)return
+  if(!course||event.oldState==='open'||d.matches(':focus-within'))put(k,d.open?'1':'0')
+  updateBulk()
+ })
+}
+for(const a of all('.leaf'))a.addEventListener('click',()=>{
+ put('last',a.getAttribute('href'))
+ put('last:'+a.closest('.subject').dataset.id,a.getAttribute('href'))
+})
+updateBulk()
+
 if($('article')){
  const mobile=()=>innerWidth<=1100
  const active=$('.current')
- if(active)$('#left').scrollTop=Math.max(0,active.offsetTop-220)
- put('last:'+course,uri)
+ if(active)$('#left').scrollTop=Math.max(0,active.offsetTop-$('#left').clientHeight*.65)
+ put('last:'+course,uri);put('last',uri)
  for(const [button,side] of [['tree','left'],['toc','right']]){
   if(get(side)==='hide')root.classList.add('hide-'+side)
   $('#'+button).onclick=()=>{

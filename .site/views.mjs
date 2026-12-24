@@ -13,29 +13,55 @@ const shapes={
 }
 const icon=k=>`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${shapes[k]}</svg>`
 const control=(id,title,content)=>`<button class="tool" id="${id}" aria-label="${title}" title="${title}">${content}</button>`
-const card=(kind,title,sub,url,exam=false)=>`<a class="card ${kind}" data-type="${exam?'exam':'lecture'}" href="${url}"><div class="cover">${art(kind)}</div><div class="caption"><div><h2>${esc(title)}</h2><span>${esc(sub)}</span></div>${icon('arrow')}</div></a>`
-const lessonLabel=p=>p.exam?'Экзамен':p.num?'Лекция '+p.num:'Лекция'
-function home(courses){
- return `<main class="home">${Array.from(new Set(courses.map(c=>c.sem))).reverse().map(sem=>{
-  const group=courses.filter(c=>c.sem===sem), exams=group.flatMap(c=>c.exams)
-  return `<section><div class="intro"><div><p class="eyebrow">Программная инженерия</p><h1>${sem.toLowerCase()}</h1></div>
-  ${exams.length&&group.some(c=>c.notes.length)?'<div class="tabs"><button class="on" data-show="all">Все</button><button data-show="lecture">Лекции</button><button data-show="exam">Экзамены</button></div>':''}</div>
-  <div class="cards">${group.filter(c=>c.notes.length).map(c=>card(c.kind,c.name,c.notes.length+' '+plural(c.notes.length),c.url)).join('')}${exams.map(p=>card('exam',p.title,p.course.name,p.url,true)).join('')}</div></section>`
- }).join('')}</main>`
+const pictograms={
+ db:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/>',
+ math:'<path d="M2 14h20M9 3v18M3 19C13 19 10 5 21 5"/>',
+ oop:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
+ prob:'<path d="M2 19h20M2 16c7 0 5-12 10-12s3 12 10 12M12 9v1m0 3v1"/>',
+ ai:'<circle cx="12" cy="4" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="12" cy="20" r="2"/><path d="m6 10 5-5m2 0 5 5M6 14l5 5m2 0 5-5M7 12h10M12 6v12"/>',
+ fold:'<path d="m9 6 6 6-6 6"/>',
+ folder:'<path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 9h20"/>',
+ doc:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/>',
+ expand:'<path d="m7 8 5-5 5 5m-10 8 5 5 5-5"/>',
+ interactive:'<path d="M9 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5M14 3h7v7M10 14 21 3"/>'
 }
-const plural=n=>n%100>=11&&n%100<=14?'конспектов':n%10===1?'конспект':n%10>=2&&n%10<=4?'конспекта':'конспектов'
-function courseView(c){
- return `<main class="overview"><a class="crumb" href="index.html">${icon('back')} ${c.sem.toLowerCase()}</a>
- <div class="banner ${c.kind}"><h1>${esc(c.name)}</h1>${art(c.kind)}</div><a id="resume" hidden></a>
- ${['notes','exams'].map(k=>c[k].length?`<h2>${k==='notes'?'Лекции':'Экзамен'}</h2>${c[k].map(p=>`<a class="row" href="${p.url}">${p.num?'<small>'+p.num+'</small>':''}<span>${esc(p.title)}</span>${icon('arrow')}</a>`).join('')}`:'').join('')}</main>`
+Object.assign(shapes,pictograms)
+const plural=(n,a,b,c)=>n+' '+(n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c)
+const label=p=>p.section==='Лекции'?'Лекция'+(p.num?' '+p.num:''):p.section
+const chevron=`<span class="chevron">${icon('fold')}</span>`
+const branch=(cls,id,title,body,open)=>`<details class="${cls}" data-id="${id}" ${open?'open':''}><summary>${chevron}${title}</summary><div class="branch">${body}</div></details>`
+function tree(courses,selected,page){
+ const file=p=>`<a class="leaf${p===page?' current':''}" href="${p.url}" ${p===page?'aria-current="page"':''}>
+ <small>${p.num||icon(p.html?'interactive':'doc')}</small><span>${esc(p.title)}</span>${p.html?'<em>Интерактив</em>':''}</a>`
+ function course(c){
+  const sections=c.sections.filter(s=>s.items.length)
+  const rows=sections.map(s=>branch('part',c.key+'-'+s.id,
+   `${icon('folder')}<span>${s.name}</span><small>${s.items.length}</small>`,
+   s.items.map(file).join(''),page?page.section===s.name&&selected===c:selected===c)).join('')
+  const desc=sections.map(s=>s.name==='Лекции'?plural(s.items.length,'лекция','лекции','лекций'):s.name==='Рубежки'?plural(s.items.length,'рубежка','рубежки','рубежек'):'Экзамен').join(' · ')
+  return branch('subject '+c.kind,c.key,
+   `<span class="symbol">${icon(c.kind)}</span><span class="subject-name">${esc(c.name)}</span><small>${desc}</small>`,
+   rows,selected===c)
+ }
+ const sems=[...new Set(courses.map(c=>c.sem))].sort((a,b)=>parseInt(b)-parseInt(a))
+ return sems.map((sem,i)=>{
+  const group=courses.filter(c=>c.sem===sem)
+  return branch('semester','sem-'+parseInt(sem),`<span>${sem.toLowerCase()}</span><small>${plural(group.length,'предмет','предмета','предметов')}</small>`,group.map(course).join(''),selected?selected.sem===sem:i===0)
+ }).join('')
 }
+function home(courses,selected){
+ return `<main class="home">
+ <div class="mast"><div><p class="eyebrow">Конспекты по семестрам</p><h1>Программная инженерия</h1></div>${art('math')}</div>
+ <div class="toolbar"><a id="resume" hidden></a><button id="bulk">${icon('expand')}<span>Развернуть всё</span></button></div>
+ <div class="catalog">${tree(courses,selected)}</div></main>`
+}
+
 function reader(p,courses){
- const c=p.course,seq=p.exam?c.exams:c.notes,i=seq.indexOf(p)
+ const c=p.course,seq=c.sections.find(s=>s.name===p.section).items,i=seq.indexOf(p)
  const jump=(n,label)=>n?`<a href="${n.url}"><small>${label}</small>${esc(n.title)}</a>`:'<span></span>'
  return `<div class="shade"></div><div class="layout">
- <aside id="left"><a class="crumb" href="index.html">${icon('back')} ${c.sem.toLowerCase()}</a>${courses.filter(other=>other.sem===c.sem).map(other=>`<details ${c===other?'open':''}><summary>${esc(other.name)}</summary>
- ${[...other.notes,...other.exams].map(n=>`<a class="leaf ${n===p?'current':''}" href="${n.url}"><small>${n.num||'•'}</small><span>${esc(n.title)}</span></a>`).join('')}</details>`).join('')}</aside>
- <main class="paper"><div class="trail"><a href="${c.url}">${esc(c.name)}</a> / ${lessonLabel(p)}</div>
+ <aside id="left"><a class="crumb" href="index.html">${icon('back')} Все предметы</a>${tree(courses,c,p)}</aside>
+ <main class="paper"><div class="trail"><a href="${c.url}">${esc(c.name)}</a> / ${label(p)}</div>
  <article><h1>${esc(p.heading)}</h1>${p.body}</article><div class="next">${jump(seq[i-1],'← Назад')}${jump(seq[i+1],'Далее →')}</div></main>
  <aside id="right"><h3>На этой странице</h3>${p.toc.map(t=>`<a href="#${t.id}">${esc(t.title)}</a>`).join('')||'<a href="#top">К началу</a>'}
  <a class="source" href="${p.url.replace('.html','.md')}" download="${esc(p.name)}.md">${icon('download')}Скачать Markdown</a></aside></div>
@@ -47,11 +73,11 @@ export function render(courses,course=null,page=null){
  <link rel="icon" href="mark.svg"><script>try{document.documentElement.dataset.theme=localStorage.getItem('itmo:theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
  ${page?'<link rel="stylesheet" href="katex.min.css">':''}<link rel="stylesheet" href="style.css"></head>
  <body class="${page?'reading':''}" data-course="${course?.key||''}">
- <header><nav>${page?control('tree','Список лекций',icon('tree')):''}<a class="logo" href="index.html"><img src="mark.svg" alt="" width="34" height="34"><b>Конспекты <span>ИТМО</span></b></a>
- <button id="find">${icon('search')}<span>Поиск по конспектам</span><kbd>Ctrl K</kbd></button>
+ <header><nav>${page?control('tree','Дерево предметов',icon('tree')):''}<a class="logo" href="index.html"><img src="mark.svg" alt="" width="34" height="34"><b>Конспекты <span>ИТМО</span></b></a>
+ <button id="find" aria-label="Поиск по конспектам">${icon('search')}<span>Поиск по конспектам</span><kbd>Ctrl K</kbd></button>
  <div class="tools">${page?control('font','Размер текста','Аа'):'<a class="tool github" aria-label="GitHub" href="'+repo+'">'+icon('git')+' GitHub</a>'}
  ${control('theme','Сменить тему',icon('moon')+icon('sun'))}${page?control('toc','Оглавление',icon('toc')):''}</div></nav><div id="progress"></div></header>
- ${page?reader(page,courses):course?courseView(course):home(courses)}
+ ${page?reader(page,courses):home(courses,course)}
  ${page?'':`<footer><span>Записи студента ИТМО · Подготовлены с помощью ИИ</span><a href="${repo}">Исходники на GitHub ↗</a></footer>`}
  <dialog id="search"><form method="dialog">${icon('search')}<input type="search" aria-label="Поиск" placeholder="Тема, термин или фраза" autofocus><button aria-label="Закрыть">${icon('close')}</button></form><div id="results"></div></dialog>
  <script src="search.js" defer></script><script src="app.js" defer></script>${page?.body.includes('class="mermaid"')?'<script defer src="mermaid.min.js"></script>':''}</body></html>`
