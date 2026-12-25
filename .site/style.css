@@ -106,7 +106,13 @@ pre code{font:inherit;background:none;padding:0}
 .pager a{font:550 14px/1.5 var(--face);max-width:47%;text-decoration:none}
 .pager a:last-child{text-align:right}
 .pager small{display:block;color:var(--sub)}
-iframe{width:100%;height:calc(100% - var(--line));display:block;border:none;background:white}
+iframe{width:100%;height:calc(100% - var(--line));display:block;border:none;background:var(--bg)}
+#reader:has(.frameStatus){position:relative}
+.frameStatus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--bg);color:var(--sub);animation:showStatus 0s .35s backwards}
+.frameStatus .ico{width:30px;height:30px;color:var(--a)}
+.frameStatus.delayed{animation:none}
+.frameStatus button{height:44px;background:var(--tint);color:var(--a);padding:0 16px}
+@keyframes showStatus{from{opacity:0}to{opacity:1}}
 #rail,#dock,#veil,[data-act=hide]{display:none}
 h2[data-no]:before{content:attr(data-no);font:600 .58em var(--face);color:var(--a);margin-right:13px;vertical-align:middle;letter-spacing:.015em}
 .exercise{color:var(--a);font-size:1em;letter-spacing:-.01em}

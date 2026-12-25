@@ -586,15 +586,34 @@ function syncFrame(){
  if(doc)doc.documentElement.dataset.theme=root.dataset.dark==='true'?'dark':'light'
 }
 function wireFrame(frame,key,terms){
+ const status=frame.previousElementSibling
+ const db=P.k==='db'
+ function retry(message){
+  status.classList.add('delayed')
+  status.innerHTML='<span role="status">'+message+'</span>'+btn('retryFrame','Повторить загрузку','Повторить загрузку')
+ }
+ const slow=setTimeout(()=>{
+  if(status.isConnected)retry('Материал загружается дольше обычного…')
+ },12000)
  frame.onload=()=>{
   const doc=frame.contentDocument
-  if(!doc?.body||!frame.isConnected||!doc.querySelector('#rail'))return
+  if(!frame.isConnected||doc?.URL==='about:blank')return
+  clearTimeout(slow)
+  if(!doc?.body||(db&&!doc.querySelector('#rail'))){
+   retry('Не удалось открыть материал.')
+   return
+  }
+  // Apply the active theme before allowing the embedded page to paint.
+  syncFrame()
+  frame.style.visibility='visible'
+  status.remove()
+  if(!doc.querySelector('#rail'))return
   doc.addEventListener('keydown',e=>{
    if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();if(!D.open)search()}
   })
   const css=doc.createElement('style')
   css.textContent='::highlight(found){color:inherit;background:#9077fb66}.switch:has(#light),#theme{display:none!important}'
-  doc.head.append(css);syncFrame()
+  doc.head.append(css)
   if(P.k!=='db'||!doc.querySelector('#rail .brand'))return
   css.textContent+='@media(min-width:901px){.foldDB{display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--body);border-radius:7px;width:34px;height:34px;margin-left:auto;cursor:pointer;padding:4px;flex:none}.foldDB svg{width:21px;height:21px}.foldDB:hover{background:var(--soft)}.topbar .foldDB{display:none;margin:0}.folded #rail{display:none}.folded main{margin-left:0}.folded .topbar .foldDB{display:grid}.folded .tip{transform-origin:center;transform:rotate(180deg)}#rail .brand{padding:0;gap:8px}#rail .brand small{font-size:11px}}@media(max-width:900px){.foldDB{display:none!important}}'
   css.textContent+='@media(max-width:900px){.topbar :is(#menu,#analytics,#study,#test){min-height:42px}.topbar :is(#menu,#analytics){min-width:40px}#rail input,main input[type=search],main select{font-size:16px}}'
@@ -689,7 +708,7 @@ async function paint(preserve=false){
  let pager=issueButton()+bar()
  let date=P.date?new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric'}).format(new Date(P.date)):''
  let title='<div class="title"><div><div class="meta"><strong>'+(P.n?'Лекция '+P.n:P.section)+'</strong><span>'+P.c+'</span>'+(date?'<span>'+date+'</span>':'')+'</div><h1>'+esc(P.h)+'</h1></div>'+art(P.k)+'</div>'
- R.innerHTML='<div id="line"></div>'+((P.interactive)?'<iframe title="'+esc(P.title)+'"></iframe>':'<article>'+title+P.body+pager+'</article>')
+ R.innerHTML='<div id="line"></div>'+((P.interactive)?'<div class="frameStatus" role="status">'+I('book')+'Загружаем материал…</div><iframe style="visibility:hidden" title="'+esc(P.title)+'"></iframe>':'<article>'+title+P.body+pager+'</article>')
  if(P.interactive){
   const frame=$('iframe')
   wireFrame(frame,k,terms)
@@ -1020,6 +1039,7 @@ document.addEventListener('click',e=>{
   if(catsSeen<kittenLines.length)kitten=(kitten+1)%kittenLines.length
   renderKitten()
  }
+ if(act==='retryFrame'){paint();return}
  if(act==='closeAllTabs'){clearDesk();return}
  if(act==='undoClose'&&closedSet){
   tabs.push(...closedSet.ids)
