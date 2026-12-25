@@ -25,6 +25,7 @@ function load(src){
  return pending.get(src)
 }
 const svg={
+ cycle:'M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6',
  locate:'M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
  unfold:'M6 8l6-5 6 5M6 16l6 5 6-5',
  undo:'M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2',
@@ -301,7 +302,7 @@ function top(){
  const slot=line.firstElementChild
  slot.innerHTML=tabs.map(id=>{
   const p=by(id)
-  const close=tabs.length>1?btn('close:'+id,'Закрыть вкладку',I('x')):''
+  const close=btn('close:'+id,'Закрыть вкладку',I('x'))
   return '<div class="tab '+(id===P?.id?'on':'')+'"><a href="'+hash(id)+'" title="'+esc(p.title)+'">'+I(p.k)+short(p)+' · '+file(p)+'</a>'+close+'</div>'
  }).join('')+btn('plus','Открыть материал')
  slot.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'})
@@ -319,6 +320,50 @@ function clearDesk(){
  history.replaceState(null,'','#workspace')
  paint()
 }
+let kitten=0
+const kittenLines=[
+ 'У жизни больше одной вкладки',
+ 'Сон тоже входит в учебный план',
+ 'Пора выйти в открытый мир'
+]
+function catArt(n){
+ const sleepy=n===1,space=n===2
+ const stripes='<path d="M155 51l4 11m11-13v16m15-14-4 11M105 93l13 5m-12 10 12 1m117-16-13 5m12 10-12 1" stroke-width="4" opacity=".45"/>'
+ const eyes=sleepy?'<path d="M132 87q9 10 18 0m40 0q9 10 18 0"/>':
+  [141,199].map(x=>'<ellipse cx="'+x+'" cy="87" rx="7" ry="9" fill="currentColor"/><circle cx="'+(x+2)+'" cy="84" r="2" fill="var(--bg)" stroke="none"/>').join('')
+ const paw='<g fill="currentColor" stroke="none"><path d="M-8 5Q0-9 8 5Q12 12 0 10Q-12 12-8 5"/><ellipse cx="-10" cy="-3" rx="2.8" ry="3.6"/><ellipse cx="10" cy="-3" rx="2.8" ry="3.6"/><ellipse cx="-4" cy="-9" rx="3" ry="4"/><ellipse cx="4" cy="-9" rx="3" ry="4"/></g>'
+ const front=sleepy?
+ '<path d="M55 182Q65 138 112 148Q149 151 176 165Q218 138 262 155Q281 162 286 182Z" fill="var(--bg)"/><path d="M74 171q47-14 92 8m18 0q38-18 79-10" opacity=".55"/>':
+ '<path fill="var(--bg)" d="M79 121Q78 116 84 116H256Q262 116 261 121L247 179H93Z"/><path fill="currentColor" opacity=".1" stroke="none" d="M82 119H258L245 177H95Z"/><path d="M73 179H267L261 186H79Z" fill="var(--bg)"/><g transform="translate(170 148)">'+paw+'</g>'
+ const accent=sleepy?
+ '<g opacity=".9"><path d="M234 59h10l-10 11h10m8-31h14l-14 15h14m8-42h18l-18 19h18"/><path d="M62 65a20 20 0 0 1-14-33 19 19 0 0 0 24 29q-4 4-10 4Z" fill="currentColor"/></g>':
+ space?'<g transform="translate(275 46) rotate(-23)"><circle r="19" fill="var(--tint)"/><ellipse rx="37" ry="7"/></g><circle cx="170" cy="87" r="86" opacity=".7"/><path d="M103 52q12-23 38-36" stroke-width="4" opacity=".6"/>':
+ '<path d="M62 63H38V34H82V63H76L67 72V63Z" fill="var(--bg)"/><path d="M51 43l6 5-6 5m11 0h7"/><path d="M269 87l7-14m3 20 13-6" stroke-width="3"/>'
+ return `<svg viewBox="0 0 340 206" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <g opacity=".33" stroke-width="1.25" stroke-dasharray="3 6"><ellipse cx="170" cy="105" rx="147" ry="74" transform="rotate(-13 170 105)"/><path d="M16 137H324M101 21v170m138-170v170"/></g>
+ <path d="M26 186h288M54 194h18m201 0h16" opacity=".45"/>
+ <path d="M83 88q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8M298 106v10m-5-5h10M200 17v9m-4-4h8M42 123v7m-4-3h8"/>
+ ${accent}
+ <path d="M241 174C316 189 311 129 282 138C270 141 281 158 290 146" stroke-width="14"/>
+ <path d="M241 174C316 189 311 129 282 138C270 141 281 158 290 146" stroke="var(--bg)" stroke-width="9"/>
+ <path d="M109 177Q94 108 170 106Q246 108 231 177" fill="var(--tint)"/>
+ <g transform="${sleepy?'translate(0 26) rotate(7 170 93)':space?'rotate(-8 170 93)':'rotate(3 170 93)'}">
+ <path d="M110 73Q107 54 114 29Q117 21 127 29L149 48Q169 43 192 48L215 28Q224 20 227 34Q233 55 230 74C257 119 211 134 170 134C120 134 85 115 110 73Z" fill="var(--bg)"/>
+ <path d="M119 59L121 37L137 51M204 51L220 37L221 59" fill="var(--tint)"/>
+ ${stripes}${eyes}
+ <path d="M165 95h10l-5 5Z" fill="currentColor"/><path d="M170 100q-5 12-13 3m13-3q5 12 13 3M123 103l-38-5m36 12-35 8m131-15 38-5m-36 12 35 8"/>
+ <path d="M129 101h10m62 0h10" stroke="#f69aa7" opacity=".8" stroke-width="4"/>
+ </g>
+ ${front}
+ <g fill="var(--bg)" transform="translate(0 ${sleepy?38:0})">
+ <path d="M104 124c-11-2-7-19 8-19s23 17 10 20q-9 3-18-1Zm3 0v-6m8 7v-6M236 124c11-2 7-19-8-19s-23 17-10 20q9 3 18-1Zm-3 0v-6m-8 7v-6"/>
+ </g></svg>`
+}
+function catNote(){
+ return '<button type="button" class="kitten" data-act="kitten" title="Ещё котика" aria-label="Показать другого нейро-котика">'+catArt(kitten)+'</button>'+
+  '<h1 aria-live="polite">'+kittenLines[kitten]+'</h1><p>Держи, вот тебе хотя бы нейро-котик</p>'
+}
+
 function emptyDesk(){
  P=null;restoring=false;homeMode='';heads=[]
  delete root.dataset.home;delete root.dataset.prep
@@ -327,9 +372,9 @@ function emptyDesk(){
  H.innerHTML=O.innerHTML=$('#rail').innerHTML=''
  document.title='Рабочий стол · Конспекты ИТМО'
  theme();header();tree(false)
- R.innerHTML='<div id="line"></div><div class="emptyDesk">'+I('book')+
-  '<h1>Рабочий стол</h1>'+btn('plus','Открыть материал',I('plus')+'Открыть материал <kbd>Ctrl K</kbd>')+
-  (closedSet&&!tabs.length?btn('undoClose','Восстановить вкладки',I('undo')+'Вернуть вкладки · '+closedSet.ids.length):'')+'</div>'
+ R.innerHTML='<div id="line"></div><div class="emptyDesk">'+catNote()+btn('plus','Открыть материал',I('plus')+'Открыть материал <kbd>Ctrl K</kbd>')+
+  (closedSet&&!tabs.length?btn('undoClose','Восстановить вкладки',I('undo')+(closedSet.ids.length===1?'Вернуть вкладку':'Вернуть вкладки · '+closedSet.ids.length)):'')+
+  '<button type="button" class="another" data-act="kitten">'+I('cycle')+'Ещё котика</button></div>'
  top()
 }
 function toc(){
@@ -731,6 +776,11 @@ document.addEventListener('click',e=>{
  if(e.target===D||act==='dismiss')D.close()
  if(e.target===$('#veil')||act==='hide')delete root.dataset.panel
  if(['locate','fold','unfold'].includes(act))changeTree(act)
+ if(act==='kitten'){
+  kitten=(kitten+1)%kittenLines.length
+  $('.kitten').innerHTML=catArt(kitten)
+  $('.emptyDesk h1').textContent=kittenLines[kitten]
+ }
  if(act==='closeAllTabs'){clearDesk();return}
  if(act==='undoClose'&&closedSet){
   tabs.push(...closedSet.ids)
@@ -745,7 +795,7 @@ document.addEventListener('click',e=>{
  if(act==='search'||act==='plus')search()
  if(act==='reset'){mem.size=18;mem.leading=1.7;applyType();D.close()}
  if(act?.startsWith('close:')){
- let id=act.slice(6);if(tabs.length===1){search();return}let idx=tabs.indexOf(id);tabs.splice(idx,1);save()
+ let id=act.slice(6);if(tabs.length===1){clearDesk();return}let idx=tabs.indexOf(id);tabs.splice(idx,1);save()
  if(P?.id===id)location.hash=hash(tabs[Math.min(idx,tabs.length-1)]);else top()
  }
 })
