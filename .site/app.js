@@ -24,7 +24,11 @@ function load(src){
  }))
  return pending.get(src)
 }
-const svg={tree:'M3 4h18v16H3z M10 4v16',toc:'M8 6h13M8 12h13M8 18h13M3 6h.4M3 12h.4M3 18h.4',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',moon:'M21 13A9 9 0 0 1 11 3a9 9 0 0 0 10 10Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',x:'M6 6l12 12M6 18L18 6',folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z',arrow:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v6l3 2',book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14',plus:'M4 12h16M12 4v16',minus:'M4 12h16',up:'M5 15l7-7 7 7',prob:'M2 18h20M2 15c6 0 5-11 10-11s4 11 10 11M12 12v2',db:'M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',math:'M20 4H6l7 8-7 8h14',oop:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',ai:'M12 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10',file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',mark:'M4 7l8-4 8 4-8 4-8-4Zm0 5 8 4 8-4M4 17l8 4 8-4',closeall:'M6 3l6 5 6-5M6 21l6-5 6 5'}
+const svg={
+ locate:'M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+ unfold:'M6 8l6-5 6 5M6 16l6 5 6-5',
+ undo:'M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2',
+ tree:'M3 4h18v16H3z M10 4v16',toc:'M8 6h13M8 12h13M8 18h13M3 6h.4M3 12h.4M3 18h.4',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',moon:'M21 13A9 9 0 0 1 11 3a9 9 0 0 0 10 10Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',x:'M6 6l12 12M6 18L18 6',folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z',arrow:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v6l3 2',book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14',plus:'M4 12h16M12 4v16',minus:'M4 12h16',up:'M5 15l7-7 7 7',prob:'M2 18h20M2 15c6 0 5-11 10-11s4 11 10 11M12 12v2',db:'M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',math:'M20 4H6l7 8-7 8h14',oop:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',ai:'M12 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10',file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',mark:'M4 7l8-4 8 4-8 4-8-4Zm0 5 8 4 8-4M4 17l8 4 8-4',closeall:'M6 3l6 5 6-5M6 21l6-5 6 5'}
 const I=k=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+svg[k]+'"/></svg>'
 const btn=(act,title,face=I(act))=>'<button type="button" data-act="'+act+'" aria-label="'+title+'" title="'+title+'">'+face+'</button>',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'), num=n=>String(n).padStart(2,'0')
 /* Local reader state. Writes happen synchronously before the promise resolves,
@@ -240,7 +244,7 @@ function theme(){
  root.classList.toggle('noTree',!!prefs.noTree);root.classList.toggle('noToc',!!prefs.noToc)
 }
 function header(){
- $('header').innerHTML='<div class="brand">'+btn('tree','Дерево предметов',panelIcon)+'<a class="word" href="'+homeLink()+'" title="Вернуться на главную"><i>'+I('mark')+'</i>ИТМО</a><a class="returnCourse" href="#course-'+courseKey(P)+'">/ '+short(P)+'</a></div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по материалам</span><kbd>Ctrl K</kbd>')+'<div class="tools">'+btn('font','Настройки чтения','Аа')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+btn('toc','Содержание')+'</div>'
+ $('header').innerHTML='<div class="brand">'+btn('tree','Дерево предметов',panelIcon)+'<a class="word" href="'+homeLink()+'" title="Вернуться на главную"><i>'+I('mark')+'</i>ИТМО</a>'+(P?'<a class="returnCourse" href="#course-'+courseKey(P)+'">/ '+short(P)+'</a>':'')+'</div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по материалам</span><kbd>Ctrl K</kbd>')+'<div class="tools">'+btn('font','Настройки чтения','Аа')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+btn('toc','Содержание')+'</div>'
 }
 function applyType(){let at=anchorPos();theme();restore(at);save()}
 function settings(){
@@ -250,13 +254,13 @@ function settings(){
 }
 
 const item=p=>'<a class="leaf '+(p===P?'on':'')+'" href="'+hash(p.id)+'" title="'+esc(p.title)+'"><small>'+(p.n||I('file'))+'</small><span>'+esc(p.title)+'</span></a>'
-function tree(){
+function tree(revealActive=true){
  const y=T.scrollTop,open=mem.open??={}
  function branch(group,cls,name,key,body,defaultOpen){
- let active=group.includes(P),opened=active|| (open[key]??defaultOpen)
+ let active=group.includes(P),opened=(active&&revealActive)||(open[key]??defaultOpen)
  return '<details class="'+cls+'" data-key="'+key+'" '+(opened?'open':'')+'><summary>'+I('arrow')+name+'</summary>'+body+'</details>'
  }
- T.innerHTML='<div class="paneltitle">Материалы'+btn('hide','Закрыть',I('x'))+'</div>'+[...new Set(pages.map(p=>p.sem))].map(sem=>{
+ T.innerHTML=treeTools()+[...new Set(pages.map(p=>p.sem))].map(sem=>{
  const items=pages.filter(p=>p.sem===sem)
  let rows=[...new Set(items.map(p=>p.c))].map(c=>{
  let group=items.filter(p=>p.c===c),k=group[0].k
@@ -272,11 +276,61 @@ function tree(){
  let a=T.querySelector('.on');if(a&&a.offsetHeight&&(a.offsetTop<T.scrollTop||a.offsetTop>T.scrollTop+T.clientHeight-60))T.scrollTop=a.offsetTop-T.clientHeight*.4
  T.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{if(!d.isConnected)return;open[d.dataset.key]=d.open;save()})
 }
+let closedSet=null
+function treeTools(){
+ return '<div class="treeTools" role="group" aria-label="Дерево материалов"><strong>Материалы</strong>'+
+  (P?btn('locate','Показать текущий файл',I('locate')):'')+
+  btn('unfold','Развернуть всё',I('unfold'))+
+  btn('fold','Свернуть всё',I('closeall'))+
+  btn('hide','Закрыть панель',I('x'))+'</div>'
+}
+function changeTree(action){
+ const active=T.querySelector('.leaf.on')
+ for(const d of T.querySelectorAll('details')){
+  if(action==='locate'&&!d.contains(active))continue
+  d.open=action!=='fold'
+  mem.open[d.dataset.key]=d.open
+ }
+ if(action==='locate')active?.scrollIntoView({block:'center'})
+ else T.scrollTop=0
+ save()
+}
 function top(){
- let slot=$('#line')
- slot.innerHTML=tabs.map(id=>{let p=by(id);return '<div class="tab '+(id===P.id?'on':'')+'"><a href="'+hash(id)+'" title="'+esc(p.title)+'">'+I(p.k)+short(p)+' · '+file(p)+'</a>'+(tabs.length>1?btn('close:'+id,'Закрыть вкладку',I('x')):'')+'</div>'}).join('')+btn('plus','Открыть материал')
+ const line=$('#line')
+ line.innerHTML='<div class="tabStrip"></div>'+(tabs.length?btn('closeAllTabs','Закрыть все вкладки',I('x')):'')
+ const slot=line.firstElementChild
+ slot.innerHTML=tabs.map(id=>{
+  const p=by(id)
+  const close=tabs.length>1?btn('close:'+id,'Закрыть вкладку',I('x')):''
+  return '<div class="tab '+(id===P?.id?'on':'')+'"><a href="'+hash(id)+'" title="'+esc(p.title)+'">'+I(p.k)+short(p)+' · '+file(p)+'</a>'+close+'</div>'
+ }).join('')+btn('plus','Открыть материал')
  slot.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'})
- slot.onwheel=e=>{if(slot.scrollWidth>slot.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();slot.scrollLeft+=e.deltaY}}
+ slot.onwheel=e=>{
+  if(slot.scrollWidth>slot.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){
+   e.preventDefault();slot.scrollLeft+=e.deltaY
+  }
+ }
+}
+function clearDesk(){
+ if(!tabs.length)return
+ closedSet={ids:tabs.slice(),active:P?.id||tabs.at(-1)}
+ tabs.length=0
+ save()
+ history.replaceState(null,'','#workspace')
+ paint()
+}
+function emptyDesk(){
+ P=null;restoring=false;homeMode='';heads=[]
+ delete root.dataset.home;delete root.dataset.prep
+ root.dataset.empty='true'
+ root.style.setProperty('--progress','0%')
+ H.innerHTML=O.innerHTML=$('#rail').innerHTML=''
+ document.title='Рабочий стол · Конспекты ИТМО'
+ theme();header();tree(false)
+ R.innerHTML='<div id="line"></div><div class="emptyDesk">'+I('book')+
+  '<h1>Рабочий стол</h1>'+btn('plus','Открыть материал',I('plus')+'Открыть материал <kbd>Ctrl K</kbd>')+
+  (closedSet&&!tabs.length?btn('undoClose','Восстановить вкладки',I('undo')+'Вернуть вкладки · '+closedSet.ids.length):'')+'</div>'
+ top()
 }
 function toc(){
  let links=P.toc.map(o=>'<a href="'+hash(P.id,o.id)+'" class="chapter"><small>'+o.no+'</small><span>'+esc(o.title)+'</span></a>').join('')
@@ -427,6 +481,8 @@ async function paint(preserve=false){
  CSS.highlights?.delete('found')
  clearTimeout(timer);remember();delete root.dataset.panel;D.close()
  if(homeMode)cacheHome()
+ if(id==='workspace'){emptyDesk();return}
+ delete root.dataset.empty
  const target=by(id)
  if(!target){showHome(id);return}
  if(!target.interactive&&!target.body){
@@ -440,13 +496,14 @@ async function paint(preserve=false){
  restoring=true
  delete root.dataset.prep
  homeMode='';delete root.dataset.home;H.innerHTML=''
+ const reloaded=seq===1&&mem.lastLecture===id&&performance.getEntriesByType('navigation')[0]?.type==='reload'
  P=by(id);mem.sem=P.sem;mem.last=P.id;(mem.read??={})[courseKey(P)]=P.id
  if(!P.n)root.dataset.prep=P.k;else mem.lastLecture=P.id
  theme();if(P.n)header();else prepHeader()
- if(P.n&&!tabs.includes(P.id))tabs.push(P.id)
+ if(P.n){closedSet=null;if(!tabs.includes(P.id))tabs.push(P.id)}
  save()
  document.title=P.title+' · Конспекты ИТМО'
- if(P.n){tree();toc()}else{T.innerHTML=O.innerHTML=$('#rail').innerHTML=''}
+ if(P.n){tree(!preserve&&!reloaded);toc()}else{T.innerHTML=O.innerHTML=$('#rail').innerHTML=''}
  let pager=bar()
  let date=P.date?new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric'}).format(new Date(P.date)):''
  let title='<div class="title"><div><div class="meta"><strong>'+(P.n?'Лекция '+P.n:P.section)+'</strong><span>'+P.c+'</span>'+(date?'<span>'+date+'</span>':'')+'</div><h1>'+esc(P.h)+'</h1></div>'+art(P.k)+'</div>'
@@ -667,12 +724,21 @@ document.addEventListener('click',e=>{
  let a=e.target.closest('a'),act=e.target.closest('[data-act]')?.dataset.act
  if(a&&a.hash&&a.pathname===location.pathname&&!e.ctrlKey&&!e.metaKey){
  e.preventDefault();D.close();delete root.dataset.panel
- if(a.closest('.tab')&&a.hash===hash(P.id))return; if(location.hash!==a.hash)location.hash=a.hash
+ if(a.closest('.tab')&&a.hash===hash(P?.id))return; if(location.hash!==a.hash)location.hash=a.hash
  else if(a.hash.includes('/'))paint()
  else if(homeMode)H.scrollTop=0;else if(!a.closest('.tab'))R.scrollTop=0
  return}
  if(e.target===D||act==='dismiss')D.close()
  if(e.target===$('#veil')||act==='hide')delete root.dataset.panel
+ if(['locate','fold','unfold'].includes(act))changeTree(act)
+ if(act==='closeAllTabs'){clearDesk();return}
+ if(act==='undoClose'&&closedSet){
+  tabs.push(...closedSet.ids)
+  const id=closedSet.active
+  closedSet=null;save()
+  location.hash=hash(id)
+  return
+ }
  if(act==='tree'||act==='toc')panel(act)
  if(act==='theme'){prefs.dark=root.dataset.dark!=='true';save();if(homeMode){theme();homeHeader()}else if(root.dataset.prep){theme();prepHeader();syncFrame()}else paint(true)}
  if(act==='font')settings()
@@ -680,7 +746,7 @@ document.addEventListener('click',e=>{
  if(act==='reset'){mem.size=18;mem.leading=1.7;applyType();D.close()}
  if(act?.startsWith('close:')){
  let id=act.slice(6);if(tabs.length===1){search();return}let idx=tabs.indexOf(id);tabs.splice(idx,1);save()
- if(P.id===id)location.hash=hash(tabs[Math.min(idx,tabs.length-1)]);else top()
+ if(P?.id===id)location.hash=hash(tabs[Math.min(idx,tabs.length-1)]);else top()
  }
 })
 document.onkeydown=e=>{
@@ -703,7 +769,7 @@ window.onresize=()=>{delete root.dataset.panel;progress();$('.tab.on')?.scrollIn
 // Support shared lecture URLs and their original heading anchors.
 const route=document.body.dataset.route
 const fragment=location.hash.slice(1)
-if(route&&!by(fragment.split('/')[0])&&!/^(course|sem)-/.test(fragment)){
+if(route&&fragment!=='workspace'&&!by(fragment.split('/')[0])&&!/^(course|sem)-/.test(fragment)){
  history.replaceState(null,'','#'+route+(fragment?'/'+fragment:''))
 }else if(!fragment)history.replaceState(null,'',homeLink())
 await paint()
