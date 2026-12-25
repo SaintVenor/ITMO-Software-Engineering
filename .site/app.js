@@ -324,21 +324,84 @@ let kitten=0
 const kittenLines=[
  'У жизни больше одной вкладки',
  'Сон тоже входит в учебный план',
- 'Пора выйти в открытый мир'
+ 'Пора выйти в открытый мир',
+ 'Даже я моюсь. А я кот.',
+ 'Разрешаю одну катку. Ладно, две.',
+ 'Потрогал траву. Графика отличная.',
+ 'Обед по расписанию. Расписание я съел.',
+ 'В наушниках дедлайнов не слышно'
 ]
+// Each scene layers accessories around the same face and paws.
+function catScene(n){
+ const paper='var(--bg)',blue='var(--tint)'
+ switch(n){
+ case 3:return {
+  behind:`<path d="M44 170V39Q44 15 66 15Q85 15 85 34" stroke-width="5"/>
+   <path d="M67 43Q85 18 103 43Z" fill="${blue}"/>
+   <path d="M73 50l-8 38m19-38-4 46m15-46 1 32" stroke-dasharray="4 7"/>
+   <circle cx="265" cy="57" r="12"/><path d="M258 56q1-5 6-6"/>
+   <circle cx="285" cy="83" r="5"/><circle cx="248" cy="35" r="4"/>`,
+  hat:`<path d="M136 50q-9-13 6-16q2-14 16-8q11-18 24-2q16-3 15 13q17 7 5 15Z" fill="${blue}"/><circle cx="150" cy="12" r="5"/>`,
+  front:`<path d="M84 169l-5 16m172-16 5 16" stroke-width="6"/>
+   <path d="M57 120Q59 178 105 178H232Q272 178 279 120Z" fill="${blue}"/>
+   <path d="M56 115q-6-17 12-15q6-15 18 1q12-1 13 14M222 117q8-19 23-9q12-13 22 0q14-2 12 9" fill="${paper}"/>
+   <rect x="47" y="113" width="241" height="14" rx="7" fill="${paper}"/>
+   <path d="M144 146q11 2 21-3q-4-19 10-18q12 0 10 13l8 3-10 4q5 17-15 17q-18 0-24-16Z" fill="#ffd381" stroke="#ba883e"/>
+   <circle cx="178" cy="135" r="1.6" fill="#453927" stroke="none"/>`
+ }
+ case 4:return {
+  behind:`<path d="M139 157Q112 207 72 158Q36 111 72 91" stroke-dasharray="4 5"/>
+   <g fill="#ee97ac" stroke="none">${[40,64,88].map(x=>`<path transform="translate(${x} 47)" d="M0 5V0h6v4h4V0h6v9h-4v4h-3v3H7v-3H4V9H0Z"/>`).join('')}</g>
+   <path d="M262 49h21m-10-10v20m10 12h12m-6-6v12" stroke-width="4"/>`,
+  front:`<path d="M92 121Q95 103 119 105L145 113H195L221 105Q245 103 248 121L261 165Q264 184 248 182Q238 181 218 157H122Q102 181 92 182Q76 184 79 165Z" fill="${blue}"/>
+   <path d="M114 131v21m-10-10h20" stroke-width="6"/>
+   <circle cx="226" cy="134" r="4" fill="#f4a6bd"/><circle cx="237" cy="145" r="4" fill="#8cdccb"/>
+   <circle cx="215" cy="145" r="4"/><path d="M154 135h9m14 0h9" stroke-width="4"/>`
+ }
+ case 5:return {
+  behind:`<circle cx="63" cy="50" r="15" stroke="#e2ad55" fill="#fdd673" fill-opacity=".22"/>
+   <path d="M63 24v-7m0 59v7M37 50h-7m59 0h7M44 31l-5-5m43 43 5 5M44 69l-5 5m43-43 5-5" stroke="#e2ad55"/>
+   <path d="M250 58q8-11 16 0q9-11 17 0m-8-19q7-8 13 0q7-8 13 0"/>`,
+  hat:`<path d="M168 49q-1-18 8-25M171 37q-21 0-21-16q16 0 21 16M174 28q1-19 19-17q-1 17-19 17" fill="#86d9a7" stroke="#54af83"/>`,
+  front:`<path d="M36 186Q170 71 304 186Z" fill="${blue}"/>
+   <g stroke="#66bb91">${Array.from({length:17},(_,i)=>`<path transform="translate(${43+i*16} ${181-(i%3)*10})" d="M-6-10l6 10 2-15m-2 15 7-7"/>`).join('')}
+   <path d="M70 170q-1-23-14-40m202 40q2-20 16-33"/></g>
+   ${[[56,130],[274,137]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M0-6C-13-21-23 0-7 0C-24 12-1 23 0 7C9 23 24 4 7 0C22-8 6-22 0-6Z" fill="${paper}"/><circle r="4" fill="#ffce65" stroke="none"/></g>`).join('')}`
+ }
+ case 6:return {
+  behind:`<path d="M51 98q-11-11 1-23t0-22M71 89q-11-11 1-23t0-22M253 157l36-99m-23 98 39-91" stroke-width="3"/>`,
+  front:`<ellipse cx="170" cy="135" rx="83" ry="16" fill="${blue}"/>
+   <path d="M96 135q12-23 24-7q14-25 28-1q20-26 34 2q16-17 31-2q26-15 29 8M141 133q7-39 21-16q7 13 15 0q15-25 19 17"/>
+   <path d="M143 182h54v-13h-54Z" fill="${paper}"/>
+   <path d="M87 135Q170 151 253 135Q247 175 170 175Q93 175 87 135Z" fill="${blue}"/>
+   <path d="M97 147q74 14 146 0" opacity=".6"/>
+   <path d="M158 160q10-10 20 0l7-5v10l-7-5q-10 10-20 0" fill="currentColor"/>`
+ }
+ case 7:return {
+  behind:`<path d="M99 84C95-16 245-16 241 84" stroke-width="8"/>
+   <path d="M99 84C95-16 245-16 241 84" stroke="${paper}" stroke-width="3"/>
+   ${[48,271].map((x,i)=>`<g transform="translate(${x} ${i?63:38}) rotate(${i?15:-8})"><path d="M0 26V3l23-5v22M0 10l23-5"/><ellipse cx="-5" cy="26" rx="6" ry="4" fill="currentColor"/><ellipse cx="18" cy="20" rx="6" ry="4" fill="currentColor"/></g>`).join('')}`,
+  hat:`<rect x="90" y="68" width="24" height="42" rx="10" fill="${blue}"/><rect x="226" y="68" width="24" height="42" rx="10" fill="${blue}"/><path d="M99 81v16m142-16v16"/>`,
+  front:`<rect x="68" y="124" width="204" height="57" rx="12" fill="${blue}"/>
+   ${[109,231].map(x=>`<circle cx="${x}" cy="152" r="21" fill="${paper}"/><circle cx="${x}" cy="152" r="8"/>`).join('')}
+   ${[9,15,7,22,13,6,19,11,4].map((h,i)=>`<path d="M${142+i*7} ${152-h/2}v${h}" stroke-width="3"/>`).join('')}`
+ }
+ default:return null
+ }
+}
 function catArt(n){
- const sleepy=n===1,space=n===2
+ const sleepy=n===1,space=n===2,scene=catScene(n)
  const stripes='<path d="M155 51l4 11m11-13v16m15-14-4 11M105 93l13 5m-12 10 12 1m117-16-13 5m12 10-12 1" stroke-width="4" opacity=".45"/>'
- const eyes=sleepy?'<path d="M132 87q9 10 18 0m40 0q9 10 18 0"/>':
+ const eyes=(sleepy||n===3||n===7)?'<path d="M132 87q9 10 18 0m40 0q9 10 18 0"/>':
   [141,199].map(x=>'<ellipse cx="'+x+'" cy="87" rx="7" ry="9" fill="currentColor"/><circle cx="'+(x+2)+'" cy="84" r="2" fill="var(--bg)" stroke="none"/>').join('')
  const paw='<g fill="currentColor" stroke="none"><path d="M-8 5Q0-9 8 5Q12 12 0 10Q-12 12-8 5"/><ellipse cx="-10" cy="-3" rx="2.8" ry="3.6"/><ellipse cx="10" cy="-3" rx="2.8" ry="3.6"/><ellipse cx="-4" cy="-9" rx="3" ry="4"/><ellipse cx="4" cy="-9" rx="3" ry="4"/></g>'
- const front=sleepy?
+ const front=scene?.front??(sleepy?
  '<path d="M55 182Q65 138 112 148Q149 151 176 165Q218 138 262 155Q281 162 286 182Z" fill="var(--bg)"/><path d="M74 171q47-14 92 8m18 0q38-18 79-10" opacity=".55"/>':
- '<path fill="var(--bg)" d="M79 121Q78 116 84 116H256Q262 116 261 121L247 179H93Z"/><path fill="currentColor" opacity=".1" stroke="none" d="M82 119H258L245 177H95Z"/><path d="M73 179H267L261 186H79Z" fill="var(--bg)"/><g transform="translate(170 148)">'+paw+'</g>'
- const accent=sleepy?
+ '<path fill="var(--bg)" d="M79 121Q78 116 84 116H256Q262 116 261 121L247 179H93Z"/><path fill="currentColor" opacity=".1" stroke="none" d="M82 119H258L245 177H95Z"/><path d="M73 179H267L261 186H79Z" fill="var(--bg)"/><g transform="translate(170 148)">'+paw+'</g>')
+ const accent=scene?.behind??(sleepy?
  '<g opacity=".9"><path d="M234 59h10l-10 11h10m8-31h14l-14 15h14m8-42h18l-18 19h18"/><path d="M62 65a20 20 0 0 1-14-33 19 19 0 0 0 24 29q-4 4-10 4Z" fill="currentColor"/></g>':
  space?'<g transform="translate(275 46) rotate(-23)"><circle r="19" fill="var(--tint)"/><ellipse rx="37" ry="7"/></g><circle cx="170" cy="87" r="86" opacity=".7"/><path d="M103 52q12-23 38-36" stroke-width="4" opacity=".6"/>':
- '<path d="M62 63H38V34H82V63H76L67 72V63Z" fill="var(--bg)"/><path d="M51 43l6 5-6 5m11 0h7"/><path d="M269 87l7-14m3 20 13-6" stroke-width="3"/>'
+ '<path d="M62 63H38V34H82V63H76L67 72V63Z" fill="var(--bg)"/><path d="M51 43l6 5-6 5m11 0h7"/><path d="M269 87l7-14m3 20 13-6" stroke-width="3"/>')
  return `<svg viewBox="0 0 340 206" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
  <g opacity=".33" stroke-width="1.25" stroke-dasharray="3 6"><ellipse cx="170" cy="105" rx="147" ry="74" transform="rotate(-13 170 105)"/><path d="M16 137H324M101 21v170m138-170v170"/></g>
  <path d="M26 186h288M54 194h18m201 0h16" opacity=".45"/>
@@ -350,12 +413,12 @@ function catArt(n){
  <g transform="${sleepy?'translate(0 26) rotate(7 170 93)':space?'rotate(-8 170 93)':'rotate(3 170 93)'}">
  <path d="M110 73Q107 54 114 29Q117 21 127 29L149 48Q169 43 192 48L215 28Q224 20 227 34Q233 55 230 74C257 119 211 134 170 134C120 134 85 115 110 73Z" fill="var(--bg)"/>
  <path d="M119 59L121 37L137 51M204 51L220 37L221 59" fill="var(--tint)"/>
- ${stripes}${eyes}
+ ${stripes}${eyes}${scene?.hat||''}
  <path d="M165 95h10l-5 5Z" fill="currentColor"/><path d="M170 100q-5 12-13 3m13-3q5 12 13 3M123 103l-38-5m36 12-35 8m131-15 38-5m-36 12 35 8"/>
  <path d="M129 101h10m62 0h10" stroke="#f69aa7" opacity=".8" stroke-width="4"/>
  </g>
  ${front}
- <g fill="var(--bg)" transform="translate(0 ${sleepy?38:0})">
+ <g fill="var(--bg)" transform="translate(0 ${sleepy?38:n===5?25:n===6?12:0})">
  <path d="M104 124c-11-2-7-19 8-19s23 17 10 20q-9 3-18-1Zm3 0v-6m8 7v-6M236 124c11-2 7-19-8-19s-23 17-10 20q9 3 18-1Zm-3 0v-6m-8 7v-6"/>
  </g></svg>`
 }
