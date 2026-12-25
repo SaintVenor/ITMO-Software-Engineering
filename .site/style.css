@@ -520,7 +520,12 @@ article [id^="passage-"],article .question{scroll-margin-top:calc(var(--line) + 
 .kitten:hover svg{transform:translateY(-3px) rotate(-2deg)}
 .emptyDesk h1{margin:5px 0 0;line-height:1.2;font-size:clamp(21px,2vw,30px)}
 .emptyDesk p{margin:0 0 16px;font-size:15px}
-.emptyDesk .another{margin:0 auto auto;gap:7px;font-size:13px;height:32px;font-weight:500}
+.emptyDesk h1{max-width:32ch;text-wrap:balance}
+.emptyDesk .proposeCat{font-size:13px;height:32px;color:var(--sub);margin-top:-7px}
+.emptyDesk .proposeCat:hover,.emptyDesk .proposeCat[aria-expanded=true]{color:var(--a)}
+#catHint{max-width:38ch;text-wrap:balance}
+.emptyDesk:after{content:"";margin-bottom:auto}
+.emptyDesk .another{margin:0 auto;gap:7px;font-size:13px;height:32px;font-weight:500}
 .another .ico{width:15px}
 .emptyDesk [data-act=undoClose]{height:34px}
 @media(max-width:500px){.emptyDesk p{font-size:13px}.emptyDesk h1{max-width:290px;text-wrap:balance}}

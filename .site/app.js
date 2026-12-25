@@ -320,16 +320,18 @@ function clearDesk(){
  history.replaceState(null,'','#workspace')
  paint()
 }
-let kitten=0
+let kitten=-1
 const kittenLines=[
  'У жизни больше одной вкладки',
  'Сон тоже входит в учебный план',
  'Пора выйти в открытый мир',
  'Даже я моюсь. А я кот.',
  'Разрешаю одну катку. Ладно, две.',
- 'Потрогал траву. Графика отличная.',
+ 'Потрогай траву. Говорят, графика отличная.',
  'Обед по расписанию. Расписание я съел.',
- 'В наушниках дедлайнов не слышно'
+ 'В наушниках дедлайнов не слышно',
+ 'Делу — время, а потехе можно и денёчек.',
+ 'Вчера гулял с друзьями. Ты про своих тоже не забывай.'
 ]
 // Each scene layers accessories around the same face and paws.
 function catScene(n){
@@ -386,13 +388,38 @@ function catScene(n){
    ${[109,231].map(x=>`<circle cx="${x}" cy="152" r="21" fill="${paper}"/><circle cx="${x}" cy="152" r="8"/>`).join('')}
    ${[9,15,7,22,13,6,19,11,4].map((h,i)=>`<path d="M${142+i*7} ${152-h/2}v${h}" stroke-width="3"/>`).join('')}`
  }
+ case 8:return {
+  behind:`<path d="M52 73q-14 16 0 34t-5 54M281 65q17 20 0 38t8 30" opacity=".8"/>
+   <ellipse cx="52" cy="48" rx="21" ry="26" fill="#f69aa7" fill-opacity=".35"/>
+   <ellipse cx="281" cy="43" rx="18" ry="23" fill="#ffd381" fill-opacity=".4"/>
+   <path d="M40 45q0-9 8-13m223 8q1-8 7-10M78 21l5 6m9 45 6-6m149-45-5 6m19 57 6 6" stroke-width="4"/>`,
+  hat:`<path d="M146 51L172 9L193 51Q170 56 146 51Z" fill="${blue}"/>
+   <path d="M153 42l32-8m-24-5 18-5" stroke="#f69aa7" stroke-width="4"/>
+   <circle cx="172" cy="9" r="6" fill="#ffd381"/>`,
+  front:`<rect x="89" y="119" width="162" height="66" rx="9" fill="${blue}"/>
+   <path d="M90 138h160M90 147h160"/><path d="M121 114v12m98-12v12" stroke-width="6"/>
+   <path d="M170 175C134 155 164 146 170 158C176 146 206 155 170 175Z" stroke="none" fill="#f69aa7"/>
+   <path d="M109 161h9m10 0h9m65 0h9m10 0h9m-121 11h9m10 0h9m65 0h9m10 0h9" opacity=".6"/>`
+ }
+ case 9:return {
+  behind:`<path d="M54 53q-31-25-9-26q8 0 9 9q3-14 13-8q12 6-13 25M277 39q-23-20-7-21q6 0 7 7q3-11 10-6q9 5-10 20" fill="#f69aa7" stroke="none"/>`,
+  front:`<path d="M114 180q42-30 112 0Z" fill="${blue}"/>
+   ${[68,272].map((x,i)=>`<g transform="translate(${x} 125) rotate(${i?-10:10})">
+    <path d="M-33 51Q-31 8 0 8Q31 8 33 51Z" fill="${blue}"/>
+    <path d="M-39-10L-39-45Q-38-49-34-46L-13-31Q0-35 13-31L34-46Q39-49 39-45L39-10C64 40-64 40-39-10Z" fill="${paper}"/>
+    <path d="M-32-31l1 11 9-5m54-6-1 11-9-5M-25 7l-22-3m22 8-21 4m71-9 22-3m-22 8 21 4" />
+    <path d="M-23-2q6-9 12 0m22 0q6-9 12 0M-8 8q4 5 8-2q4 7 8 2"/>
+    <path d="M-4 2h8L0 6Z" fill="currentColor"/>
+    <path d="M-15 30l15 7 15-7v15l-15-7-15 7Z" fill="${i?'#f69aa7':'#ffd381'}"/>
+   </g>`).join('')}`
+ }
  default:return null
  }
 }
 function catArt(n){
  const sleepy=n===1,space=n===2,scene=catScene(n)
  const stripes='<path d="M155 51l4 11m11-13v16m15-14-4 11M105 93l13 5m-12 10 12 1m117-16-13 5m12 10-12 1" stroke-width="4" opacity=".45"/>'
- const eyes=(sleepy||n===3||n===7)?'<path d="M132 87q9 10 18 0m40 0q9 10 18 0"/>':
+ const eyes=(sleepy||n===3||n===7||n===9)?'<path d="M132 87q9 10 18 0m40 0q9 10 18 0"/>':
   [141,199].map(x=>'<ellipse cx="'+x+'" cy="87" rx="7" ry="9" fill="currentColor"/><circle cx="'+(x+2)+'" cy="84" r="2" fill="var(--bg)" stroke="none"/>').join('')
  const paw='<g fill="currentColor" stroke="none"><path d="M-8 5Q0-9 8 5Q12 12 0 10Q-12 12-8 5"/><ellipse cx="-10" cy="-3" rx="2.8" ry="3.6"/><ellipse cx="10" cy="-3" rx="2.8" ry="3.6"/><ellipse cx="-4" cy="-9" rx="3" ry="4"/><ellipse cx="4" cy="-9" rx="3" ry="4"/></g>'
  const front=scene?.front??(sleepy?
@@ -428,6 +455,10 @@ function catNote(){
 }
 
 function emptyDesk(){
+ if(!root.dataset.empty){
+  const count=kittenLines.length
+  kitten=(kitten+1+Math.floor(Math.random()*(kitten<0?count:count-1)))%count
+ }
  P=null;restoring=false;homeMode='';heads=[]
  delete root.dataset.home;delete root.dataset.prep
  root.dataset.empty='true'
@@ -437,7 +468,9 @@ function emptyDesk(){
  theme();header();tree(false)
  R.innerHTML='<div id="line"></div><div class="emptyDesk">'+catNote()+btn('plus','Открыть материал',I('plus')+'Открыть материал <kbd>Ctrl K</kbd>')+
   (closedSet&&!tabs.length?btn('undoClose','Восстановить вкладки',I('undo')+(closedSet.ids.length===1?'Вернуть вкладку':'Вернуть вкладки · '+closedSet.ids.length)):'')+
-  '<button type="button" class="another" data-act="kitten">'+I('cycle')+'Ещё котика</button></div>'
+  '<button type="button" class="another" data-act="kitten">'+I('cycle')+'Ещё котика</button>'+
+  '<button type="button" class="proposeCat" data-act="proposeCat" aria-expanded="false" aria-controls="catHint">Предложить котика</button>'+
+  '<small id="catHint" hidden>Когда подключим GitHub Issues, здесь можно будет предложить своего котика.</small></div>'
  top()
 }
 function toc(){
@@ -839,6 +872,11 @@ document.addEventListener('click',e=>{
  if(e.target===D||act==='dismiss')D.close()
  if(e.target===$('#veil')||act==='hide')delete root.dataset.panel
  if(['locate','fold','unfold'].includes(act))changeTree(act)
+ if(act==='proposeCat'){
+  const hint=$('#catHint')
+  hint.hidden=!hint.hidden
+  $('.proposeCat').setAttribute('aria-expanded',String(!hint.hidden))
+ }
  if(act==='kitten'){
   kitten=(kitten+1)%kittenLines.length
   $('.kitten').innerHTML=catArt(kitten)
