@@ -28,6 +28,7 @@ const svg={
  cycle:'M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6',
  locate:'M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
  unfold:'M6 8l6-5 6 5M6 16l6 5 6-5',
+ report:'M5 21V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0',external:'M14 4h6v6M20 4L9 15M11 5H4v15h15v-7',
  undo:'M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2',
  tree:'M3 4h18v16H3z M10 4v16',toc:'M8 6h13M8 12h13M8 18h13M3 6h.4M3 12h.4M3 18h.4',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',moon:'M21 13A9 9 0 0 1 11 3a9 9 0 0 0 10 10Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',x:'M6 6l12 12M6 18L18 6',folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z',arrow:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v6l3 2',book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14',plus:'M4 12h16M12 4v16',minus:'M4 12h16',up:'M5 15l7-7 7 7',prob:'M2 18h20M2 15c6 0 5-11 10-11s4 11 10 11M12 12v2',db:'M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',math:'M20 4H6l7 8-7 8h14',oop:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',ai:'M12 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10',file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',mark:'M4 7l8-4 8 4-8 4-8-4Zm0 5 8 4 8-4M4 17l8 4 8-4',closeall:'M6 3l6 5 6-5M6 21l6-5 6 5'}
 const I=k=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+svg[k]+'"/></svg>'
@@ -469,14 +470,13 @@ function emptyDesk(){
  R.innerHTML='<div id="line"></div><div class="emptyDesk">'+catNote()+btn('plus','Открыть материал',I('plus')+'Открыть материал <kbd>Ctrl K</kbd>')+
   (closedSet&&!tabs.length?btn('undoClose','Восстановить вкладки',I('undo')+(closedSet.ids.length===1?'Вернуть вкладку':'Вернуть вкладки · '+closedSet.ids.length)):'')+
   '<button type="button" class="another" data-act="kitten">'+I('cycle')+'Ещё котика</button>'+
-  '<button type="button" class="proposeCat" data-act="proposeCat" aria-expanded="false" aria-controls="catHint">Предложить котика</button>'+
-  '<small id="catHint" hidden>Когда подключим GitHub Issues, здесь можно будет предложить своего котика.</small></div>'
+  '<button type="button" class="proposeCat" data-act="proposeCat">Предложить котика</button></div>'
  top()
 }
 function toc(){
  let links=P.toc.map(o=>'<a href="'+hash(P.id,o.id)+'" class="chapter"><small>'+o.no+'</small><span>'+esc(o.title)+'</span></a>').join('')
  const extras=pages.filter(p=>p.c===P.c&&p.sem===P.sem&&!p.n&&p.id!==P.id).map(item).join('')
- O.innerHTML='<div class="paneltitle tocHead"><span>Содержание</span>'+btn('hide','Закрыть',I('x'))+'</div>'+
+ O.innerHTML='<div class="paneltitle tocHead"><span>Содержание</span>'+btn('report','Сообщить об ошибке')+btn('hide','Закрыть',I('x'))+'</div>'+
   '<a class="totop" href="'+hash(P.id,'top')+'">'+I('up')+' Начало</a>'+links+
   (extras?'<div class="divider"></div><div class="paneltitle">По предмету</div>'+extras:'')+
   '<div class="grip" data-side="r"></div>'
@@ -553,7 +553,7 @@ function drawScore(box){
 function prepHeader(){
  const others=pages.filter(p=>p.k===P.k&&p.sem===P.sem&&p.section===P.section)
  const last=tabs.at(-1)
- $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+(others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+file(p)+'</a>').join(''):'<strong>'+P.section+'</strong>')+'</div><div class="tools">'+btn('search','Поиск по материалам · Ctrl K')+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+'</div>'
+ $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+(others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+file(p)+'</a>').join(''):'<strong>'+P.section+'</strong>')+'</div><div class="tools">'+btn('report','Сообщить об ошибке')+btn('search','Поиск по материалам · Ctrl K')+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+'</div>'
 }
 function syncFrame(){
  const doc=$('iframe')?.contentDocument
@@ -660,7 +660,7 @@ async function paint(preserve=false){
  save()
  document.title=P.title+' · Конспекты ИТМО'
  if(P.n){tree(!preserve&&!reloaded);toc()}else{T.innerHTML=O.innerHTML=$('#rail').innerHTML=''}
- let pager=bar()
+ let pager=issueButton()+bar()
  let date=P.date?new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric'}).format(new Date(P.date)):''
  let title='<div class="title"><div><div class="meta"><strong>'+(P.n?'Лекция '+P.n:P.section)+'</strong><span>'+P.c+'</span>'+(date?'<span>'+date+'</span>':'')+'</div><h1>'+esc(P.h)+'</h1></div>'+art(P.k)+'</div>'
  R.innerHTML='<div id="line"></div>'+((P.interactive)?'<iframe title="'+esc(P.title)+'"></iframe>':'<article>'+title+P.body+pager+'</article>')
@@ -704,6 +704,69 @@ async function paint(preserve=false){
  }else restore(dest)
  progress()
 }
+const issueBase='https://github.com/SaintVenor/ITMO-Software-Engineering/issues/new'
+const publicBase='https://saintvenor.github.io/ITMO-Software-Engineering/'
+function issueButton(){
+ return btn('report','Сообщить об ошибке',I('report')+'Сообщить об ошибке')
+}
+// Match the reading position, even when the address still points to an earlier section.
+function reportTargets(p){
+ if(p.n){
+  const active=heads.findLast(h=>h.getBoundingClientRect().top<=R.getBoundingClientRect().top+100)
+  return {items:p.toc.map(h=>[h.id,h.title.replace(/\\#/g,'#')]),selected:active?.id}
+ }
+ const items=(p.parts||[]).filter(([id])=>id.startsWith(p.interactive?'card-':'question-'))
+ const doc=p.interactive?$('iframe')?.contentDocument:document
+ const top=p.interactive?(doc?.querySelector('.topbar')?.getBoundingClientRect().bottom||0):R.getBoundingClientRect().top
+ const bottom=p.interactive?$('iframe').clientHeight:R.getBoundingClientRect().bottom
+ const visible=[],specific=[]
+ for(const [id] of items){
+  const el=doc?.getElementById(p.interactive?'c'+id.slice(5):id)
+  if(!el)continue
+  const box=el.getBoundingClientRect()
+  if(!box.height||box.top>=bottom||box.bottom<=top+10)continue
+  visible.push(id)
+  if(p.interactive?el.open:box.top>=top-1&&box.top<=top+32)specific.push(id)
+ }
+ const selected=visible.length===1?visible[0]:specific.length===1?specific[0]:''
+ return {items,selected}
+}
+function feedback(cat){
+ const caption=cat?'Предложить котика':'Сообщить об ошибке'
+ const note='<p class="publicNote">Обращение будет публичным. На GitHub можно проверить текст перед отправкой. Понадобится вход в аккаунт.</p>'
+ const go='<a class="issueGo" target="_blank" rel="noopener noreferrer">Открыть форму на GitHub '+I('external')+'</a>'
+ if(cat){
+  dialog('<div class="feedback"><div class="catInvite">'+catArt(kitten)+'</div><strong>Чем займётся следующий котик?</strong><p>Придумай короткую реплику и опиши сцену. Рисовать самому не обязательно.</p>'+note+go+'</div>',caption)
+  $('.issueGo').href=issueBase+'?template=cat.yml'
+  return
+ }
+ const p=P,{items,selected}=reportTargets(p)
+ const course=p.sem+' семестр · '+p.c,material=(p.n?'Л'+p.n+' · ':'')+p.h
+ const field=items.length?'<label>'+(p.n?'Раздел':'Вопрос')+'<span class="partPick"><span></span>'+I('arrow')+'<select id="issuePart"><option value="">Весь материал</option>'+
+  items.map(([id,label])=>'<option value="'+esc(id)+'"'+(id===selected?' selected':'')+'>'+esc(label)+'</option>').join('')+'</select></span></label>':''
+ dialog('<div class="feedback"><div class="issueContext"><small>'+esc(course)+'</small><strong>'+esc(material)+'</strong>'+field+'<div class="issueDetail"></div></div>'+
+  note+go+'<button type="button" class="issueCopy" aria-live="polite">Скопировать данные материала</button></div>',caption)
+ const select=$('#issuePart'),copy=$('.issueCopy'),detail=$('.issueDetail')
+ function update(){
+  const [id,section]=items.find(([key])=>key===select?.value)||['','']
+  // Deliberately exclude the current URL, search terms, selected text and reader state.
+  const link=publicBase+hash(p.id,id)
+  const params=new URLSearchParams({template:'correction.yml',title:'[Исправление] '+short(p)+' · '+file(p),course,material,section,link})
+  $('.issueGo').href=issueBase+'?'+params
+  if(select)select.parentElement.firstElementChild.textContent=section||'Весь материал'
+  detail.textContent=''
+  const data=[course,material,section,link].filter(Boolean).join('\n')
+  copy.textContent='Скопировать данные материала'
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(data);copy.textContent='Данные скопированы'}
+   catch{detail.textContent=data;detail.style.userSelect='all';copy.textContent='Выделите и скопируйте текст выше'}
+  }
+ }
+ if(select)select.onchange=update
+ update()
+}
+
+
 function dialog(body,label){D.setAttribute('aria-label',label);D.innerHTML='<div class="modalhead">'+label+btn('dismiss','Закрыть',I('x'))+'</div>'+body;D.showModal()}
 const normalize=s=>s.toLowerCase().replaceAll('ё','е')
 const aliases={тв:'prob',теорвер:'prob',тервер:'prob',бд:'db',db:'db',матан:'math',матанализ:'math',ооп:'oop',oop:'oop',ии:'ai',ai:'ai',вайбкодинг:'ai'}
@@ -925,11 +988,7 @@ document.addEventListener('click',e=>{
  if(e.target===D||act==='dismiss')D.close()
  if(e.target===$('#veil')||act==='hide')delete root.dataset.panel
  if(['locate','fold','unfold'].includes(act))changeTree(act)
- if(act==='proposeCat'){
-  const hint=$('#catHint')
-  hint.hidden=!hint.hidden
-  $('.proposeCat').setAttribute('aria-expanded',String(!hint.hidden))
- }
+ if(act==='proposeCat'||act==='report'){feedback(act==='proposeCat');return}
  if(act==='kitten'){
   kitten=(kitten+1)%kittenLines.length
   $('.kitten').innerHTML=catArt(kitten)

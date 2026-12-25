@@ -1,0 +1,22 @@
+name: Предложить котика
+description: Придумать сцену и реплику для пустого рабочего стола
+title: "[Котик] "
+body:
+  - type: markdown
+    attributes:
+      value: "Идея появится в публичном обсуждении. Рисунок не требуется. Перед отправкой добавьте короткое название после [Котик]."
+  - type: input
+    id: caption
+    attributes:
+      label: Что скажет котик?
+      placeholder: "Потрогай траву. Говорят, графика отличная."
+    validations:
+      required: true
+  - type: textarea
+    id: scene
+    attributes:
+      label: Что происходит на рисунке?
+      description: Достаточно пары слов о позе, занятии или забавной детали.
+      placeholder: Котик сидит в траве, а на голове у него вырос маленький росток.
+    validations:
+      required: true

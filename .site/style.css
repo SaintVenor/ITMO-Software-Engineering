@@ -523,7 +523,6 @@ article [id^="passage-"],article .question{scroll-margin-top:calc(var(--line) + 
 .emptyDesk h1{max-width:32ch;text-wrap:balance}
 .emptyDesk .proposeCat{font-size:13px;height:32px;color:var(--sub);margin-top:-7px}
 .emptyDesk .proposeCat:hover,.emptyDesk .proposeCat[aria-expanded=true]{color:var(--a)}
-#catHint{max-width:38ch;text-wrap:balance}
 .emptyDesk:after{content:"";margin-bottom:auto}
 .emptyDesk .another{margin:0 auto;gap:7px;font-size:13px;height:32px;font-weight:500}
 .another .ico{width:15px}
@@ -602,3 +601,40 @@ article :not(pre)>code{overflow-wrap:anywhere}
  #home .banner h1{font-size:21px}
  .banner .drawing{left:76%}
 }
+
+/* Public feedback */
+.tocHead [data-act=report]{margin-left:auto}
+.tocHead [data-act=report],.tools [data-act=report]{color:var(--sub)}
+.tocHead [data-act=report]:hover,.tools [data-act=report]:hover{color:var(--a)}
+article [data-act=report]{margin:38px auto 0;font:500 14px var(--face);color:var(--sub);gap:8px;padding:10px 14px}
+article [data-act=report]+.pager{margin-top:18px}
+article [data-act=report] .ico{width:17px}
+#modal:has(.feedback){width:min(448px,94vw);max-height:90dvh;padding:20px;overflow:auto}
+.feedback{display:grid;gap:14px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+.feedback p{margin:0;color:var(--sub)}
+.feedback strong{font-size:16px;line-height:1.35}
+.feedback .publicNote{font-size:13px}
+.issueContext{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:15px;border-radius:12px;background:var(--soft)}
+.issueContext small{color:var(--a);font-size:13px;font-weight:600}
+.issueContext label{display:grid;gap:5px;margin-top:6px;color:var(--sub);font-size:13px}
+.issueContext select{width:100%;min-width:0;color:var(--fg);background:var(--bg);border:1px solid var(--edge);padding:10px;border-radius:8px;font:inherit;font-size:14px;text-overflow:ellipsis}
+.issueDetail{white-space:pre-wrap;font-size:13px;color:var(--sub)}
+.issueDetail:empty{display:none}
+.issueGo,.issueCopy{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;min-height:44px;font-weight:600;text-align:center}
+.issueGo{background:var(--a);color:var(--bg)}
+.issueGo:hover{filter:brightness(1.08);color:var(--bg)}
+.issueGo .ico{width:17px}
+.issueCopy{margin-top:-9px;color:var(--sub);font-size:13px}
+.catInvite{width:min(185px,32dvh);margin:0 auto;color:var(--a)}
+.catInvite svg{display:block;width:100%}
+@media(max-width:800px){
+ .issueContext select{font-size:16px}
+ #modal:has(.feedback){padding:14px}
+ #modal:has(.feedback) .modalhead button{width:40px;height:40px}
+ [data-prep] header .tools button[data-act=report]{min-width:40px}
+}
+
+.partPick{display:flex;align-items:center;gap:10px;position:relative;background:var(--bg);border:1px solid var(--edge);border-radius:8px;padding:10px;color:var(--fg);min-height:44px;font-size:14px}
+.partPick:focus-within{outline:2px solid var(--a)}
+.partPick>.ico{margin-left:auto;transform:rotate(90deg);width:16px;flex:none}
+.partPick select{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
