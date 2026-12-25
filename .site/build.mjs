@@ -53,7 +53,7 @@ for(const c of courses)for(const section of c.sections){
 if(!pages.length)throw Error('Нет публичных заметок')
 for(const p of pages)if(!p.html)convert(p,pages,assets)
 console.log(courses.length,pages.length,stats)
-import {render} from './views.mjs'
+import {render,library} from './views.mjs'
 for(const name of ['app.js','style.css','mark.svg'])cp(name,name)
 for(const family of ['onest','golos-text']){
  for(const subset of ['latin','cyrillic'])cp('node_modules/@fontsource-variable/'+family+'/files/'+family+'-'+subset+'-wght-normal.woff2',family+'-'+subset+'.woff2')
@@ -69,6 +69,12 @@ function asset(name){
  if(!assetsByName.has(name))assetsByName.set(name,name+'?v='+hash(fs.readFileSync(join(dist,name))))
  return assetsByName.get(name)
 }
+// Load rendered notes on demand. Keep the original HTML and Markdown URLs.
+for(const p of pages)if(!p.html){
+ const id=p.url.slice(0,-5)
+ emit(id+'.js','window.noteBodies['+JSON.stringify(id)+']='+JSON.stringify(p.body)+';')
+}
+emit('library.js','window.library='+JSON.stringify(library(pages,asset))+';')
 emit('index.html',render(asset,courses))
 for(const c of courses)emit(c.url,render(asset,courses,c))
 for(const p of pages)if(!p.html)emit(p.url,render(asset,courses,p.course,p))
