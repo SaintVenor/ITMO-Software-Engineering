@@ -51,7 +51,32 @@ for(const c of courses)for(const section of c.sections){
  section.items.sort((a,b)=>a.name.localeCompare(b.name,'ru',{numeric:true}))
 }
 if(!pages.length)throw Error('Нет публичных заметок')
-for(const p of pages)if(!p.html)convert(p,pages,assets)
+// Reserve space for lazy SVGs before scrolling to a saved section.
+const sizes=new Map()
+for(const url of assets.values()){
+ if(!url.endsWith('.svg'))continue
+ const svg=fs.readFileSync(join(dist,url),'utf8').match(/<svg\b[^>]*>/)?.[0]||''
+ const box=svg.match(/viewBox=["']([^"']+)["']/)?.[1].split(/[\s,]+/).map(Number)
+ const w=Number(svg.match(/\bwidth=["']([\d.]+)["']/)?.[1])||box?.[2]
+ const h=Number(svg.match(/\bheight=["']([\d.]+)["']/)?.[1])||box?.[3]
+ if(w>0&&h>0)sizes.set(url,' width="'+Math.round(w)+'" height="'+Math.round(h)+'"')
+}
+for(const p of pages)if(!p.html){
+ convert(p,pages,assets)
+ p.body=p.body.replace(/<img loading="lazy" src="([^"]+)"/g,(tag,url)=>tag+(sizes.get(url)||''))
+ // Question identity excludes the displayed ordinal and surrounding whitespace.
+ const seen=new Map()
+ p.questions=[]
+ p.body=p.body.replace(/<li class="question"><label><input ([^>]+)><span>(.*?)<\/span><\/label><\/li>/gs,
+  (row,attrs,label)=>{
+   const base=hash(label.replace(/^\s*\d+[.)]\s*/,'').replace(/\s+/g,' ').trim())
+   const occurrence=(seen.get(base)||0)+1
+   seen.set(base,occurrence)
+   const id=occurrence===1?base:base+'-'+occurrence
+   p.questions.push(id)
+   return row.replace('<input ','<input data-question="'+id+'" ')
+  })
+}
 console.log(courses.length,pages.length,stats)
 import {render,library} from './views.mjs'
 for(const name of ['app.js','style.css','mark.svg'])cp(name,name)

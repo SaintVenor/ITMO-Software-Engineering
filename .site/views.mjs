@@ -57,7 +57,7 @@ export function library(pages,asset){
   })
   const date=p.raw.match(/^дата:\s*(\d{4}-\d\d-\d\d)/m)?.[1]
   return {id,k,sem:p.course.sem.split(' ')[0],c:p.course.name,n:p.num,section:p.section,
-   title:p.title,h:p.heading||p.title,toc,date,interactive:p.html,
+   title:p.title,h:p.heading||p.title,toc,date,questions:p.questions,interactive:p.html,
    src:asset(p.html?p.url:id+'.js')}
  })
  return {entries,covers,profiles,notes,diagram:asset('mermaid.min.js')}
