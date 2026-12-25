@@ -58,12 +58,31 @@ export function convert(page,pages,assets){
    if(t.tag==='h2')titles.push({title,id})
   }
  }
+ // Index visible text by target. Skip list markup, SVGs and rendered math internals.
+ page.parts=[]
+ for(const [i,t] of tokens.entries()){
+  if(t.type==='fence'&&t.info.trim()!=='mermaid'){
+   const id='code-'+i
+   t.attrSet('id',id)
+   page.parts.push([id,t.content.trim(),'code'])
+  }
+  if(t.type!=='inline')continue
+  const parent=tokens[i-1]
+  let label=simple(t.content.replace(/ΣTEX(\d+)Σ/g,(_,n)=>math[n][0].replace(/\\[a-z]+/gi,' ').replace(/[{}^_]/g,' '))).replace(/\s+/g,' ').trim()
+  if(!label||/^\[[ xX]\]\s/.test(label))continue
+  const heading=parent.type==='heading_open'
+  const node=parent.hidden?tokens[i-2]:parent
+  if(!node||node.nesting!==1)continue
+  const id=node.attrGet('id')||'passage-'+i
+  node.attrSet('id',id)
+  page.parts.push([id,label,heading?'heading':'body'])
+ }
  md.renderer.rules.fence=(tokens,i)=>{
   const t=tokens[i],lang=t.info.split(/\s/)[0].toLowerCase()
   if(lang==='mermaid'){stats.diagrams++;return '<pre class="mermaid">'+esc(t.content)+'</pre>'}
   stats.code++
   const code=hljs.getLanguage(lang)?hljs.highlight(t.content,{language:lang}).value:esc(t.content)
-  return `<div class="snippet"><div>${esc(lang||'text')}<button class="copy">Копировать</button></div><pre><code>${code}</code></pre></div>`
+  return `<div class="snippet" id="${t.attrGet('id')}"><div>${esc(lang||'text')}<button class="copy">Копировать</button></div><pre><code>${code}</code></pre></div>`
  }
  let body=unpack(md.renderer.render(tokens,md.options,{}))
  body=body.replace(/<table>/g,'<div class="table"><table>').replace(/<\/table>/g,'</table></div>')

@@ -74,7 +74,8 @@ for(const p of pages)if(!p.html){
    seen.set(base,occurrence)
    const id=occurrence===1?base:base+'-'+occurrence
    p.questions.push(id)
-   return row.replace('<input ','<input data-question="'+id+'" ')
+   p.parts.push(['question-'+id,label.replace(/<[^>]*>/g,''),'question'])
+   return row.replace('<li ','<li id="question-'+id+'" ').replace('<input ','<input data-question="'+id+'" ')
   })
 }
 console.log(courses.length,pages.length,stats)
@@ -87,7 +88,12 @@ for(const family of ['onest','golos-text']){
 cp('node_modules/katex/dist/katex.min.css','katex.min.css')
 cp('node_modules/katex/dist/fonts','fonts')
 cp('node_modules/mermaid/dist/mermaid.min.js','mermaid.min.js')
-emit('search.js','window.catalog='+JSON.stringify(pages.map(p=>[p.title,p.course.name,p.url,p.search||'',p.num?'Лекция '+p.num:p.section]))+';')
+// Only public question titles from the standalone database reader belong in the index.
+for(const p of pages)if(p.html&&p.course.kind==='db'){
+ const data=p.raw.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)
+ if(data)p.parts=JSON.parse(data[1]).cards.map(c=>['card-'+c.id,c.q,c.v?'question':'extra',c.n])
+}
+emit('search.js','window.catalog='+JSON.stringify(pages.map(p=>[p.title,p.course.name,p.url,p.parts||[],p.num?'Лекция '+p.num:p.section]))+';')
 // Keep stable paths for cached documents and revalidate changed assets in new ones.
 const assetsByName=new Map()
 function asset(name){

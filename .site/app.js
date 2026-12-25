@@ -10,7 +10,7 @@ const {entries:pages,covers,notes,profiles,diagram}=window.library
 const by=id=>pages.find(p=>p.id===id)
 for(const [,,url,text] of window.catalog){
  const page=by(url.slice(0,-5))
- if(page)page.text=text
+ if(page)page.parts=text
 }
 window.noteBodies=Object.create(null)
 const pending=new Map()
@@ -354,18 +354,21 @@ function drawScore(box){
 function prepHeader(){
  const others=pages.filter(p=>p.k===P.k&&p.sem===P.sem&&p.section===P.section)
  const last=tabs.at(-1)
- $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+(others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+file(p)+'</a>').join(''):'<strong>'+P.section+'</strong>')+'</div><div class="tools">'+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+'</div>'
+ $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+(others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+file(p)+'</a>').join(''):'<strong>'+P.section+'</strong>')+'</div><div class="tools">'+btn('search','Поиск по материалам · Ctrl K')+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+'</div>'
 }
 function syncFrame(){
  const doc=$('iframe')?.contentDocument
  if(doc)doc.documentElement.dataset.theme=root.dataset.dark==='true'?'dark':'light'
 }
-function wireFrame(frame){
+function wireFrame(frame,key,terms){
  frame.onload=()=>{
   const doc=frame.contentDocument
   if(!doc?.body||!frame.isConnected||!doc.querySelector('#rail'))return
+  doc.addEventListener('keydown',e=>{
+   if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();if(!D.open)search()}
+  })
   const css=doc.createElement('style')
-  css.textContent='.switch:has(#light),#theme{display:none!important}'
+  css.textContent='::highlight(found){color:inherit;background:#9077fb66}.switch:has(#light),#theme{display:none!important}'
   doc.head.append(css);syncFrame()
   if(P.k!=='db'||!doc.querySelector('#rail .brand'))return
   css.textContent+='@media(min-width:901px){.foldDB{display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--body);border-radius:7px;width:34px;height:34px;margin-left:auto;cursor:pointer;padding:4px;flex:none}.foldDB svg{width:21px;height:21px}.foldDB:hover{background:var(--soft)}.topbar .foldDB{display:none;margin:0}.folded #rail{display:none}.folded main{margin-left:0}.folded .topbar .foldDB{display:grid}.folded .tip{transform-origin:center;transform:rotate(180deg)}#rail .brand{padding:0;gap:8px}#rail .brand small{font-size:11px}}@media(max-width:900px){.foldDB{display:none!important}}'
@@ -377,6 +380,12 @@ function wireFrame(frame){
    if(v)target.append(b);else target.prepend(b)
   }
   set(!!mem.dbFold)
+  if(key?.startsWith('card-')){
+   const id=key.slice(5)
+   if(typeof frame.contentWindow.jump==='function')frame.contentWindow.jump(id)
+   const q=doc.getElementById('c'+id)?.querySelector('.q')
+   if(q)reveal(q,terms)
+  }
  }
 }
 
@@ -413,6 +422,9 @@ function showHome(id){
 
 async function paint(preserve=false){
  const [id,k]=location.hash.slice(1).split('/'),seq=++epoch
+ const terms=chosen?.hash===location.hash?chosen.words:[]
+ chosen=null
+ CSS.highlights?.delete('found')
  clearTimeout(timer);remember();delete root.dataset.panel;D.close()
  if(homeMode)cacheHome()
  const target=by(id)
@@ -441,7 +453,7 @@ async function paint(preserve=false){
  R.innerHTML='<div id="line"></div>'+((P.interactive)?'<iframe title="'+esc(P.title)+'"></iframe>':'<article>'+title+P.body+pager+'</article>')
  if(P.interactive){
   const frame=$('iframe')
-  wireFrame(frame)
+  wireFrame(frame,k,terms)
   frame.src=P.src
  }
  if(P.n)top()
@@ -464,45 +476,188 @@ async function paint(preserve=false){
  await Promise.all([document.fonts.ready,diagrams(seq)])
  if(seq!==epoch)return
  restoring=false
- if(k&&!preserve){let h=document.getElementById(decodeURIComponent(k));if(h&&R.contains(h))h.scrollIntoView({block:'start'})}else restore(dest)
+ if(k&&!preserve){
+  const h=k==='top'?$('.title h1'):document.getElementById(decodeURIComponent(k))
+  if(h&&R.contains(h)){
+   if(terms.length&&k!=='top')reveal(h,terms)
+   else if(k==='top'&&terms.length){reveal(h,terms);R.scrollTop=0}
+   else if(k!=='top')h.scrollIntoView({block:'start'})
+  }
+ }else restore(dest)
  progress()
 }
-function dialog(body,label){D.innerHTML='<div class="modalhead">'+label+btn('dismiss','Закрыть',I('x'))+'</div>'+body;D.showModal()}
-function search(inline=false){
- if(!inline)dialog('<input type="search" aria-label="Поиск" placeholder="Предмет, номер, название или фраза" autofocus><div id="results"></div>','Поиск по материалам')
- const inp=inline?$('#lookup'):D.querySelector('input'),box=inline?$('#hits'):$('#results'),norm=t=>t.toLowerCase().replaceAll('ё','е')
- const aliases={'тв':'prob','бд':'db','матан':'math','ооп':'oop','ии':'ai','теорвер':'prob'}
- const examples=['тв л03','ооп solid','матан стокс','бд рк2']
- function update(){
- let str=norm(inp.value.trim())
- if(!str){
- if(inline){box.innerHTML='';return}
- box.innerHTML='<p>Например</p><div class="suggest">'+examples.map(x=>'<button>'+x+'</button>').join('')+'</div><p>Ctrl + F — найти на текущей странице</p>'
- box.querySelectorAll('button').forEach(b=>b.onclick=()=>{inp.value=b.textContent;update();inp.focus()})
- return
- }
- const words=str.split(/\s+/),results=[]
- for(let p of pages){
- const title=norm(p.title),course=norm(p.c),text=norm(p.text)
- let score=0,section=null
- for(let w of words){
- let chapter=p.toc.find(h=>norm(h.title).includes(w))
- let n=w.match(/^л0*(\d+(?:\.\d+)?)$/)
- let pts=Object.hasOwn(aliases,w)?(aliases[w]===p.k?12:0):n?(p.sem==='3'&&p.n?.split('–').some(x=>+x===+n[1])?14:0):title.includes(w)?9:course.includes(w)?6:chapter?5:text.includes(w)?1:0
- if(!pts){score=0;break}
- score+=pts;if(chapter&&!title.includes(w)&&!course.includes(w))section=chapter
- }
- if(score)results.push({p,score,section})
- }
- results.sort((a,b)=>b.score-a.score)
- box.innerHTML=results.slice(0,5).map(({p,section})=>'<a href="'+hash(p.id,section?.id)+'"><small>'+p.sem+' семестр · '+p.c+' / '+file(p)+'</small>'+esc(p.title)+(section?'<small>↳ '+esc(section.title)+'</small>':'')+'</a>').join('')||'<p>Ничего не найдено</p>'
- if(results.length>5)box.innerHTML+='<p>Первые 5 из '+results.length+'. Уточните запрос.</p>'
- }
- inp.oninput=()=>{if(inline)mem.query=inp.value;update()};if(!inline)inp.focus();update()
- inp.onkeydown=e=>{if(e.key==='Enter')box.querySelector('a')?.click();if(e.key==='ArrowDown'){e.preventDefault();box.querySelector('a')?.focus()}}
- box.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();let a=e.key==='ArrowUp'?e.target.previousElementSibling:e.target.nextElementSibling;if(a?.matches('a'))a.focus();else inp.focus()}}
+function dialog(body,label){D.setAttribute('aria-label',label);D.innerHTML='<div class="modalhead">'+label+btn('dismiss','Закрыть',I('x'))+'</div>'+body;D.showModal()}
+const normalize=s=>s.toLowerCase().replaceAll('ё','е')
+const aliases={тв:'prob',теорвер:'prob',тервер:'prob',бд:'db',db:'db',матан:'math',матанализ:'math',ооп:'oop',oop:'oop',ии:'ai',ai:'ai',вайбкодинг:'ai'}
+const examples=['тв л03','матан стокс','ооп solid','бд рк2']
+let index,chosen
+function prepareIndex(){
+ return pages.map(p=>({
+  p,title:normalize(p.title),course:normalize(p.c),
+  parts:p.parts.map(([id,label,kind,n])=>({id,label,kind,number:n??Number(label.match(/^([0-9]+)[.)]/)?.[1]),text:normalize(label)}))
+ }))
 }
-
+function parseQuery(value){
+ let subject,number,section,question
+ const words=[]
+ const query=normalize(value.trim()).replace(/базы данных/g,'бд').replace(/теория вероятности/g,'тв').replace(/математический анализ/g,'матан').replace(/(?:вопрос|билет)\s*№?\s*(\d+)/g,(_,n)=>{question=+n;return ' '}).replace(/(?:^|\s)(?:лекция|лекции|л)\s*№?\s*(\d+(?:\.\d+)?)/gu,' л$1').replace(/рк\s*2/g,'рк2')
+ for(const w of query.split(/\s+/).filter(Boolean)){
+  if(Object.hasOwn(aliases,w))subject=aliases[w]
+  else if(/^л?\d+(?:\.\d+)?$/.test(w))number=Number(w.replace('л',''))
+  else if(['экзамен','экз'].includes(w))section='Экзамен'
+  else if(['рубежка','рк2','рк'].includes(w))section='Рубежки'
+  else words.push(w)
+ }
+ if(section&&number!=null){question=number;number=undefined}
+ return {subject,number,section,question,words:[...new Set(words)]}
+}
+function matches(value,filter){
+ index??=prepareIndex()
+ const {subject,number,section,question,words}=parseQuery(value)
+ const qnum=question??(filter&&filter!=='Лекции'?number:undefined)
+ const hits=[]
+ for(const {p,title,course,parts} of index){
+  if((subject&&subject!==p.k)||(section&&section!==p.section)||(filter&&filter!==p.section))continue
+  if(number!=null&&qnum==null){
+   const [a,b=a]=p.n?.split('–').map(Number)||[]
+   if(a==null||number<a||number>b)continue
+  }
+  const inTitle=words.every(w=>course.includes(w)||title.includes(w))
+  const phrase=words.join(' ')
+  const relevant=words.filter(w=>!course.includes(w))
+  if(qnum!=null&&p.n)continue
+  if(inTitle&&qnum==null){
+   const score=title===phrase?170:words.some(w=>title.includes(w))?105:70
+   hits.push({p,score})
+   if(!(filter&&!p.n&&!words.length)&&(!p.n||!relevant.length||score===170))continue
+  }
+  let best
+  for(const part of parts){
+   if(qnum!=null&&part.number!==qnum)continue
+   if(!relevant.every(w=>part.text.includes(w)))continue
+   const exact=part.text===phrase
+   const full=part.text.includes(phrase)
+   const score=(part.kind==='heading'?104:['body','code'].includes(part.kind)?32:part.kind==='extra'?53:64)+(exact?32:full?12:0)+(part.text.startsWith(words[0])?5:0)
+   if(p.n){
+    if(inTitle&&part.kind!=='heading')continue
+    if(!best||score>best.score)best={p,part,score}
+   }else hits.push({p,part,score})
+  }
+  if(best){
+   // Prefer a precise section over a second link to the same lecture.
+   if(inTitle){
+    if(best.score<=105||best.part.text===title)continue
+    hits.pop()
+   }
+   hits.push(best)
+  }
+ }
+ hits.sort((a,b)=>b.score-a.score)
+ return {hits,words}
+}
+function spans(text,words){
+ const s=normalize(text),ranges=[]
+ for(const word of words){
+  let i=s.indexOf(word)
+  while(i>=0){
+   ranges.push([i,i+word.length])
+   i=s.indexOf(word,i+word.length)
+  }
+ }
+ return ranges.sort((a,b)=>a[0]-b[0]||b[1]-a[1])
+}
+function marked(text,words,excerpt=false){
+ const ranges=spans(text,words)
+ let start=excerpt?Math.max(0,(ranges[0]?.[0]||0)-42):0
+ const end=excerpt?start+150:text.length
+ let html=start?'…':''
+ for(const [a,b] of ranges){
+  if(a<start||a>=end)continue
+  html+=esc(text.slice(start,a))+'<mark>'+esc(text.slice(a,b))+'</mark>'
+  start=b
+ }
+ return html+esc(text.slice(start,end))+(end<text.length?'…':'')
+}
+function hitRow({p,part},words){
+ const context=p.c+' · '+file(p)+(part?.kind==='code'?' · Код':'')+(part?.kind==='heading'?' · '+p.title:'')+(part?.kind==='extra'?' · Дополнительный вопрос':'')
+ const heading=part&&!['body','code'].includes(part.kind)?part.label:p.title
+ const snippet=['body','code'].includes(part?.kind)?'<span class="excerpt">'+marked(part.label,words,true)+'</span>':''
+ return '<a href="'+hash(p.id,part?.id||'top')+'" class="'+p.k+'"><i>'+I(p.k)+'</i><span><small>'+marked(context,words)+'</small><b>'+marked(heading,words)+'</b>'+snippet+'</span>'+I('arrow')+'</a>'
+}
+function search(){
+ const filters=['','Лекции','Экзамен','Рубежки']
+ D.innerHTML='<div class="finder"><div class="query">'+I('search')+'<input type="search" maxlength="160" autocomplete="off" spellcheck="false" autofocus aria-label="Поиск по материалам" placeholder="Тема, предмет или номер лекции">'+btn('dismiss','Закрыть','<kbd>Esc</kbd>'+I('x'))+'</div><div class="filters">'+filters.map(f=>'<button data-filter="'+f+'">'+(f||'Все')+'</button>').join('')+'</div><div id="results"></div><div class="hints"><kbd>↑</kbd><kbd>↓</kbd> Выбрать <kbd>Enter</kbd> Открыть <span>Ctrl F · На странице</span></div></div>'
+ D.setAttribute('aria-label','Поиск по материалам')
+ D.showModal()
+ const input=D.querySelector('input'),box=$('#results')
+ let filter='',cursor=0,links=[],terms=[]
+ const controls=(list,cls)=>'<div class="'+cls+'">'+list.map(([query,label])=>'<button data-query="'+esc(query)+'">'+label+'</button>').join('')+'</div>'
+ const suggestions=controls(examples.map(s=>[s,s]),'examples')
+ function select(i,scroll){
+  if(!links.length)return
+  links[cursor]?.classList.remove('selected')
+  cursor=(i+links.length)%links.length
+  links[cursor].classList.add('selected')
+  if(scroll)links[cursor].scrollIntoView({block:'nearest'})
+ }
+ function update(){
+  const q=input.value.trim().slice(0,160)
+  D.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.filter)))
+  if(!q&&!filter){
+   const groups=[...new Map(pages.map(p=>[p.k,p])).values()]
+   const subjects=controls(groups.map(p=>[short(p),I(p.k)+esc(short(p))]),'subjects')
+   const open=[...new Set([P,...tabs.map(by).reverse()])].filter(p=>p?.n).slice(0,3)
+   const quick=pages.filter(p=>!p.n)
+   const group=(label,arr)=>arr.length?'<h3>'+label+'</h3>'+arr.map(p=>hitRow({p},[]).replace('/top"','"')).join(''):''
+   terms=[]
+   box.innerHTML='<h3>Предметы</h3>'+subjects+group('Открытые вкладки',open)+group('Подготовка',quick)+'<h3>Примеры запросов</h3>'+suggestions
+  }else{
+   const {hits,words}=matches(q,filter)
+   terms=words
+   box.innerHTML=hits.length?'<h3 aria-live="polite">Найдено · '+hits.length+'</h3>'+hits.map(hit=>hitRow(hit,words)).join(''):'<div class="empty"><strong>Ничего не нашлось</strong><p>Попробуй другое слово или убери фильтр.</p>'+suggestions+'</div>'
+  }
+  links=[...box.querySelectorAll('a')]
+  box.scrollTop=0;cursor=0;select(0,false)
+ }
+ input.oninput=update
+ input.onkeydown=e=>{
+  if(e.isComposing)return
+  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();select(cursor+(e.key==='ArrowDown'?1:-1),true)}
+  if(e.key==='Enter'){e.preventDefault();links[cursor]?.click()}
+ }
+ D.querySelector('.finder').onclick=e=>{
+  const b=e.target.closest('button')
+  if(b?.hasAttribute('data-query')){input.value=b.dataset.query+' ';filter=''}
+  else if(b?.hasAttribute('data-filter'))filter=b.dataset.filter
+  else{
+   const a=e.target.closest('a')
+   if(a&&!e.ctrlKey&&!e.metaKey&&a.hash.includes('/'))chosen={hash:a.hash,words:terms}
+   return
+  }
+  input.focus();update()
+ }
+ box.onpointermove=e=>{
+  const a=e.target.closest('a')
+  if(a&&e.pointerType==='mouse'&&(e.movementX||e.movementY))select(links.indexOf(a),false)
+ }
+ input.focus();update()
+}
+function reveal(el,words){
+ const doc=el.ownerDocument,view=doc.defaultView
+ if(el.matches('h1,h2,h3,h4')||el.offsetHeight>view.innerHeight*.65)el.scrollIntoView({block:'start'})
+ else el.scrollIntoView({block:'center'})
+ if(!view.CSS.highlights)return
+ const walker=doc.createTreeWalker(el,NodeFilter.SHOW_TEXT)
+ const highlight=new view.Highlight()
+ for(let n=walker.nextNode();n;n=walker.nextNode()){
+  if(n.parentElement.closest('.katex,svg,button'))continue
+  for(const [a,b] of spans(n.data,words)){
+   const r=doc.createRange()
+   r.setStart(n,a);r.setEnd(n,b);highlight.add(r)
+  }
+ }
+ view.CSS.highlights.set('found',highlight)
+}
 function panel(side){
  if(mobile()||(innerWidth<=1060&&side==='toc')){root.dataset.panel=root.dataset.panel===side?'':side}
  else{let key=side==='toc'?'noToc':'noTree',p=anchorPos();prefs[key]=!prefs[key];theme();save();restore(p)}
@@ -530,7 +685,7 @@ document.addEventListener('click',e=>{
 })
 document.onkeydown=e=>{
  if(e.key==='Escape'){delete root.dataset.panel;if(D.open){e.preventDefault();D.close()}}
- if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();if($('#lookup'))$('#lookup').focus();else if(!D.open)search(false)}
+ if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();if(!D.open)search()}
 }
 document.onpointerdown=e=>{
  let side=e.target.dataset.side;if(!side)return
