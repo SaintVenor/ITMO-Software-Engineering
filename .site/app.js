@@ -475,7 +475,11 @@ function emptyDesk(){
 }
 function toc(){
  let links=P.toc.map(o=>'<a href="'+hash(P.id,o.id)+'" class="chapter"><small>'+o.no+'</small><span>'+esc(o.title)+'</span></a>').join('')
- O.innerHTML='<div class="paneltitle">Содержание'+btn('hide','Закрыть',I('x'))+'</div><a class="totop" href="'+hash(P.id,'top')+'">'+I('up')+' Начало</a>'+links+'<div class="divider"></div><div class="paneltitle">По предмету</div>'+pages.filter(p=>p.c===P.c&&p.sem===P.sem&&!p.n).map(item).join('')+'<div class="grip" data-side="r"></div>'
+ const extras=pages.filter(p=>p.c===P.c&&p.sem===P.sem&&!p.n&&p.id!==P.id).map(item).join('')
+ O.innerHTML='<div class="paneltitle tocHead"><span>Содержание</span>'+btn('hide','Закрыть',I('x'))+'</div>'+
+  '<a class="totop" href="'+hash(P.id,'top')+'">'+I('up')+' Начало</a>'+links+
+  (extras?'<div class="divider"></div><div class="paneltitle">По предмету</div>'+extras:'')+
+  '<div class="grip" data-side="r"></div>'
  $('#rail').innerHTML=links.replaceAll('class="chapter"','class="tick"')
 }
 
@@ -567,6 +571,7 @@ function wireFrame(frame,key,terms){
   doc.head.append(css);syncFrame()
   if(P.k!=='db'||!doc.querySelector('#rail .brand'))return
   css.textContent+='@media(min-width:901px){.foldDB{display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--body);border-radius:7px;width:34px;height:34px;margin-left:auto;cursor:pointer;padding:4px;flex:none}.foldDB svg{width:21px;height:21px}.foldDB:hover{background:var(--soft)}.topbar .foldDB{display:none;margin:0}.folded #rail{display:none}.folded main{margin-left:0}.folded .topbar .foldDB{display:grid}.folded .tip{transform-origin:center;transform:rotate(180deg)}#rail .brand{padding:0;gap:8px}#rail .brand small{font-size:11px}}@media(max-width:900px){.foldDB{display:none!important}}'
+  css.textContent+='@media(max-width:900px){.topbar :is(#menu,#analytics,#study,#test){min-height:42px}.topbar :is(#menu,#analytics){min-width:40px}#rail input,main input[type=search],main select{font-size:16px}}'
   const rail=doc.querySelector('#rail .brand'),bar=doc.querySelector('.topbar')
   const set=v=>{doc.documentElement.classList.toggle('folded',v);mem.dbFold=v;save()}
   for(const [target,v] of [[rail,true],[bar,false]]){
@@ -615,7 +620,17 @@ function showHome(id){
  if(H.querySelector(".score"))drawScore(H.querySelector(".score"));H.scrollTop=offsets[id]||0;save()
 }
 
+// Mark only the edges that still hide part of a wide equation.
+function mathEdges(e){
+ const end=e.scrollWidth-e.clientWidth-e.scrollLeft
+ e.classList.toggle('moreLeft',e.scrollLeft>1)
+ e.classList.toggle('moreRight',end>1)
+}
+const mathSizes=new ResizeObserver(entries=>{
+ for(const {target} of entries)mathEdges(target)
+})
 async function paint(preserve=false){
+ mathSizes.disconnect()
  const [id,k]=location.hash.slice(1).split('/'),seq=++epoch
  const terms=chosen?.hash===location.hash?chosen.words:[]
  chosen=null
@@ -661,6 +676,10 @@ async function paint(preserve=false){
  if(no){h.dataset.no=no;if(h.firstChild?.nodeType===3)h.firstChild.textContent=h.firstChild.textContent.replace(/^\d+\.\s+/,'')}
 })
  heads=$$('article h2')
+ $$('.katex-display').forEach(e=>{
+  mathSizes.observe(e)
+  e.onscroll=()=>mathEdges(e)
+ })
  $$('article h3').forEach(h=>{if(h.innerText==='Задача')h.className='exercise'})
  $$('.question input[data-question]').forEach(e=>{
   const key=P.id+':'+e.dataset.question
@@ -673,6 +692,7 @@ async function paint(preserve=false){
  let dest=pos[P.id]
  await Promise.all([document.fonts.ready,diagrams(seq)])
  if(seq!==epoch)return
+ $$('.katex-display').forEach(mathEdges)
  restoring=false
  if(k&&!preserve){
   const h=k==='top'?$('.title h1'):document.getElementById(decodeURIComponent(k))
@@ -782,11 +802,21 @@ function hitRow({p,part},words){
  const snippet=['body','code'].includes(part?.kind)?'<span class="excerpt">'+marked(part.label,words,true)+'</span>':''
  return '<a href="'+hash(p.id,part?.id||'top')+'" class="'+p.k+'"><i>'+I(p.k)+'</i><span><small>'+marked(context,words)+'</small><b>'+marked(heading,words)+'</b>'+snippet+'</span>'+I('arrow')+'</a>'
 }
+// The on-screen keyboard can shrink the visual viewport without changing dvh.
+function fitSearch(){
+ const viewport=window.visualViewport
+ if(!D.open||!D.querySelector('.finder'))return
+ D.style.setProperty('--visible-height',(viewport?.height||innerHeight)+'px')
+ D.style.setProperty('--visible-top',(viewport?.offsetTop||0)+'px')
+}
+window.visualViewport?.addEventListener('resize',fitSearch)
+window.visualViewport?.addEventListener('scroll',fitSearch)
 function search(){
  const filters=['','Лекции','Экзамен','Рубежки']
- D.innerHTML='<div class="finder"><div class="query">'+I('search')+'<input type="search" maxlength="160" autocomplete="off" spellcheck="false" autofocus aria-label="Поиск по материалам" placeholder="Тема, предмет или номер лекции">'+btn('dismiss','Закрыть','<kbd>Esc</kbd>'+I('x'))+'</div><div class="filters">'+filters.map(f=>'<button data-filter="'+f+'">'+(f||'Все')+'</button>').join('')+'</div><div id="results"></div><div class="hints"><kbd>↑</kbd><kbd>↓</kbd> Выбрать <kbd>Enter</kbd> Открыть <span>Ctrl F · На странице</span></div></div>'
+ D.innerHTML='<div class="finder"><div class="query">'+I('search')+'<input type="search" maxlength="160" autocomplete="off" spellcheck="false" autofocus aria-label="Поиск по материалам" enterkeyhint="search" placeholder="'+(innerWidth<450?'Тема или предмет':'Тема, предмет или номер лекции')+'">'+btn('dismiss','Закрыть','<kbd>Esc</kbd>'+I('x'))+'</div><div class="filters">'+filters.map(f=>'<button data-filter="'+f+'">'+(f||'Все')+'</button>').join('')+'</div><div id="results"></div><div class="hints"><kbd>↑</kbd><kbd>↓</kbd> Выбрать <kbd>Enter</kbd> Открыть <span>Ctrl F · На странице</span></div></div>'
  D.setAttribute('aria-label','Поиск по материалам')
  D.showModal()
+ fitSearch()
  const input=D.querySelector('input'),box=$('#results')
  let filter='',cursor=0,links=[],terms=[]
  const controls=(list,cls)=>'<div class="'+cls+'">'+list.map(([query,label])=>'<button data-query="'+esc(query)+'">'+label+'</button>').join('')+'</div>'
@@ -856,10 +886,33 @@ function reveal(el,words){
  }
  view.CSS.highlights.set('found',highlight)
 }
+// Only drag the heading. The list itself keeps native vertical scrolling.
+let tocDrag
+O.addEventListener('pointerdown',e=>{
+ if(!mobile()||!e.isPrimary||!e.target.closest('.tocHead')||e.target.closest('button'))return
+ tocDrag={id:e.pointerId,y:e.clientY}
+ O.setPointerCapture(e.pointerId)
+})
+O.addEventListener('pointermove',e=>{
+ if(tocDrag?.id===e.pointerId)O.style.translate='0 '+Math.max(0,e.clientY-tocDrag.y)+'px'
+})
+O.addEventListener('lostpointercapture',e=>{
+ if(tocDrag?.id!==e.pointerId)return
+ O.style.translate=''
+ tocDrag=null
+})
+O.addEventListener('pointerup',e=>{
+ if(tocDrag?.id===e.pointerId&&e.clientY-tocDrag.y>56)delete root.dataset.panel
+})
 function panel(side){
  if(mobile()||(innerWidth<=1060&&side==='toc')){root.dataset.panel=root.dataset.panel===side?'':side}
  else{let key=side==='toc'?'noToc':'noTree',p=anchorPos();prefs[key]=!prefs[key];theme();save();restore(p)}
  if(side==='tree')T.querySelector('.on')?.scrollIntoView({block:'nearest'})
+ if(root.dataset.panel==='toc'){
+  const active=O.querySelector('.chapter.on')
+  O.scrollTop=active?Math.max(0,active.offsetTop-(O.clientHeight-active.offsetHeight)/2):0
+  O.querySelector('[data-act=hide]').focus({preventScroll:true})
+ }
 }
 document.addEventListener('click',e=>{
  let a=e.target.closest('a'),act=e.target.closest('[data-act]')?.dataset.act
