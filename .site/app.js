@@ -321,7 +321,7 @@ function clearDesk(){
  history.replaceState(null,'','#workspace')
  paint()
 }
-let kitten=-1
+let kitten=-1,catsSeen=0
 const kittenLines=[
  'У жизни больше одной вкладки',
  'Сон тоже входит в учебный план',
@@ -451,14 +451,39 @@ function catArt(n){
  </g></svg>`
 }
 function catNote(){
- return '<button type="button" class="kitten" data-act="kitten" title="Ещё котика" aria-label="Показать другого нейро-котика">'+catArt(kitten)+'</button>'+
-  '<h1 aria-live="polite">'+kittenLines[kitten]+'</h1><p>Держи, вот тебе хотя бы нейро-котик</p>'
+ return '<button type="button" class="kitten" data-act="kitten"></button>'+
+  '<h1 aria-live="polite"></h1><p></p>'
+}
+
+function renderKitten(){
+ const finished=catsSeen===kittenLines.length
+ const picture=$('.kitten'),desk=$('.emptyDesk')
+ desk.classList.toggle('outOfCats',finished)
+ picture.innerHTML=finished?`<svg viewBox="0 0 340 206" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+  <path d="M35 182h270m-250 9h20m192 0h10" opacity=".4"/>
+  <path d="M90 92l26-39h108l26 39" fill="var(--bg)"/>
+  <path d="M90 92l-39-25 35-38 30 24m134 39 39-25-35-38-30 24" fill="var(--tint)"/>
+  <path d="M90 92h160v90H90z" fill="var(--tint)"/>
+  <path d="M90 92h160l22 31H68Z" fill="var(--bg)"/>
+  <text x="170" y="165" font-size="34" font-weight="700" font-family="monospace" text-anchor="middle" stroke="none" fill="currentColor">404</text>
+  <path d="M152 40l-8-15m26 12V14m18 26 9-15" stroke-width="4"/>
+  <path d="M91 167Q31 179 48 133Q57 115 64 130" stroke-width="15"/>
+  <path d="M91 167Q31 179 48 133Q57 115 64 130" stroke="var(--bg)" stroke-width="10"/>
+ </svg>`:catArt(kitten)
+ const action=finished?'Посмотреть ещё раз':'Ещё котика'
+ picture.title=action
+ picture.setAttribute('aria-label',action)
+ desk.querySelector('h1').textContent=finished?'Ой, котики закончились.':kittenLines[kitten]
+ desk.querySelector('p').textContent=finished?'Поможешь придумать следующего? Хватит одной фразы и идеи для рисунка.':'Держи, вот тебе хотя бы нейро-котик'
+ desk.querySelector('.another').innerHTML=I('cycle')+action
+ desk.querySelector('.proposeCat').textContent=finished?'Предложить котика на GitHub':'Предложить котика'
 }
 
 function emptyDesk(){
  if(!root.dataset.empty){
   const count=kittenLines.length
   kitten=(kitten+1+Math.floor(Math.random()*(kitten<0?count:count-1)))%count
+  catsSeen=0
  }
  P=null;restoring=false;homeMode='';heads=[]
  delete root.dataset.home;delete root.dataset.prep
@@ -471,6 +496,7 @@ function emptyDesk(){
   (closedSet&&!tabs.length?btn('undoClose','Восстановить вкладки',I('undo')+(closedSet.ids.length===1?'Вернуть вкладку':'Вернуть вкладки · '+closedSet.ids.length)):'')+
   '<button type="button" class="another" data-act="kitten">'+I('cycle')+'Ещё котика</button>'+
   '<button type="button" class="proposeCat" data-act="proposeCat">Предложить котика</button></div>'
+ renderKitten()
  top()
 }
 function toc(){
@@ -990,9 +1016,9 @@ document.addEventListener('click',e=>{
  if(['locate','fold','unfold'].includes(act))changeTree(act)
  if(act==='proposeCat'||act==='report'){feedback(act==='proposeCat');return}
  if(act==='kitten'){
-  kitten=(kitten+1)%kittenLines.length
-  $('.kitten').innerHTML=catArt(kitten)
-  $('.emptyDesk h1').textContent=kittenLines[kitten]
+  catsSeen=(catsSeen+1)%(kittenLines.length+1)
+  if(catsSeen<kittenLines.length)kitten=(kitten+1)%kittenLines.length
+  renderKitten()
  }
  if(act==='closeAllTabs'){clearDesk();return}
  if(act==='undoClose'&&closedSet){

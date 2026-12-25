@@ -638,3 +638,7 @@ article [data-act=report] .ico{width:17px}
 .partPick:focus-within{outline:2px solid var(--a)}
 .partPick>.ico{margin-left:auto;transform:rotate(90deg);width:16px;flex:none}
 .partPick select{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+
+.emptyDesk.outOfCats p{max-width:42ch;text-wrap:balance}
+.emptyDesk.outOfCats .proposeCat{height:42px;margin-top:0;background:var(--tint);color:var(--a);font-size:14px}
+.emptyDesk.outOfCats .proposeCat:hover{background:var(--a);color:var(--bg)}
