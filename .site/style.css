@@ -118,7 +118,7 @@ pre code{font:inherit;background:none;padding:0}
 .pager a{font:550 14px/1.5 var(--face);max-width:47%;text-decoration:none}
 .pager a:last-child{text-align:right}
 .pager small{display:block;color:var(--sub)}
-iframe{width:100%;height:calc(100% - var(--line));display:block;border:none;background:var(--bg)}
+#reader > iframe{width:100%;height:calc(100% - var(--line));display:block;border:none;background:var(--bg)}
 #reader:has(.frameStatus){position:relative}
 .frameStatus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--bg);color:var(--sub);animation:showStatus 0s .35s backwards}
 .frameStatus .ico{width:30px;height:30px;color:var(--a)}
@@ -139,7 +139,7 @@ h2[data-no]:before{content:attr(data-no);font:600 .58em var(--face);color:var(--
 #dock a{padding:8px;display:block}
 #dock a:hover{color:var(--a)}
 #dock [data-act=toc]{font-size:13px;min-width:95px}
-body:has(iframe) :is(#dock,#rail){display:none}
+body:has(#reader > iframe) :is(#dock,#rail){display:none}
 dialog{color:var(--fg);background:var(--bg);border:1px solid var(--edge);padding:18px;border-radius:17px;width:min(570px,94vw);box-shadow:0 25px 100px #0002}
 dialog:has(img){width:fit-content;max-width:96vw}
 dialog::backdrop,#veil{background:#10142660;backdrop-filter:blur(3px)}
@@ -288,7 +288,7 @@ h1{font-size:clamp(26px,6.7vw,34px)}
 #tree .grip,#toc .grip{display:none}
 #modal:has(.slider){right:4vw}
 }
-body:has(iframe) [data-act=font]{display:none}
+body:has(#reader > iframe) [data-act=font]{display:none}
 @media(min-width:801px){
 #rail:is(:hover,:focus-within) a.on{background:var(--tint)}
 #rail:is(:hover,:focus-within) a:hover:not(.on){background:var(--bg)}
