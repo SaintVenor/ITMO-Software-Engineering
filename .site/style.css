@@ -673,3 +673,5 @@ header .tools button[data-act=account]{display:flex;align-items:center;justify-c
 .accountPanel small:empty{display:none}
 @media(max-width:1050px){header [data-act=account] span{display:none}}
 @media(max-width:480px){html:has([data-act=account]) header .brand{min-width:0}html:has([data-act=account]) header .returnCourse{display:none}}
+
+.saveWarning:not(:empty){position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:1000;width:max-content;max-width:92vw;padding:10px 16px;border:1px solid var(--edge);border-radius:12px;background:var(--soft);color:var(--fg);font-size:14px;pointer-events:none}

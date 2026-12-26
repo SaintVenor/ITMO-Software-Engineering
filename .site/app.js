@@ -43,7 +43,37 @@ function localReaderState(pages){
   device:['prefs','size','leading','dbFold']
  }
  const maps=new Set(['pos','boxes','read','open','offsets','prefs'])
+ // null means Auth has not yet selected a profile. Never seed this
+ // temporary view with guest marks or write its edits to the guest key.
  let owner=''
+ const unsaved=new Map()
+ let retryTimer
+ function combine(entries,patch){
+  for(const [key,r] of Object.entries(patch)){
+   const old=entries[key]
+   if(!old||r.updatedAt>old.updatedAt||r.updatedAt===old.updatedAt&&JSON.stringify(r.value)>JSON.stringify(old.value))entries[key]=r
+  }
+  return entries
+ }
+ function persist(patch){
+  const key=progressKey()
+  const pending=combine({...unsaved.get(key)},patch)
+  clearTimeout(retryTimer)
+  try{
+   const data=JSON.parse(localStorage.getItem(key))
+   if(data&&data.version!==3)throw Error('format')
+   const records=combine(data?.records||{},pending)
+   localStorage.setItem(key,JSON.stringify({version:3,records}))
+   unsaved.delete(key)
+  }catch{
+   unsaved.set(key,pending)
+   retryTimer=setTimeout(retryLocal,15000)
+  }
+  if(storageError!==unsaved.has(key)||warning.textContent)showStorageError(unsaved.has(key))
+ }
+ function retryLocal(){
+  if(owner!==null&&unsaved.has(progressKey()))persist({})
+ }
  const progressKey=()=>prefix+'progress'+(owner?':'+owner:'')
  const bucket=group=>group==='progress'?progressKey():prefix+group
  const previous=new Map()
@@ -162,17 +192,30 @@ function localReaderState(pages){
    updates.get(group).set(key,{value,json})
   })
   for(const [group,changes] of updates){
+   if(group==='progress'){
+    const entries=owner===null?unsaved.get(null):read()
+    const patch={}
+    for(const [key,{value,json}] of changes){
+     const stamp=entries?.[key]?.updatedAt
+     patch[key]={value:structuredClone(value),updatedAt:Math.max(Date.now(),Number.isSafeInteger(stamp)?stamp+1:0)}
+     previous.set(key,json)
+    }
+    if(owner===null)unsaved.set(null,{...entries,...patch})
+    else{
+     if(owner)cloud?.changed([...changes.keys()].some(k=>!k.startsWith('pos:')))
+     persist(patch)
+    }
+    continue
+   }
    const current=parse(bucket(group))
    if(current?.version>3)continue
    const entries=current?.records||{}
    for(const [key,{value}] of changes){
-    const stamp=group==='progress'?entries[key]?.updatedAt:undefined
-    entries[key]={value,updatedAt:Math.max(Date.now(),Number.isSafeInteger(stamp)?stamp+1:0)}
+    entries[key]={value,updatedAt:Date.now()}
    }
    try{
     localStorage.setItem(bucket(group),JSON.stringify({version:3,records:entries}))
     for(const [key,{json}] of changes)previous.set(key,json)
-    if(owner&&group==='progress')cloud?.changed([...changes.keys()].some(k=>!k.startsWith('pos:')))
    }catch{/* Browsing remains available with storage disabled. */}
   }
  }
@@ -191,18 +234,22 @@ function localReaderState(pages){
   }
   state.prefs.noToc??=true
   if(!Array.isArray(state.tabs))state.tabs=[]
+  // Legacy guest migration is independent of the route being opened.
   await save(state)
+  if(resuming){
+   owner=null
+   resetProgress(state)
+  }
   return state
  }
  // Two tabs may both read the same snapshot before either writes. Replay only
  // records changed by the other writer, never its entire stale snapshot.
  function refresh(state,event){
+  if(owner===null)return
   const key=progressKey()
   if(event&&(event.key!==key||event.storageArea!==window.localStorage))return
-  const current=parse(key)
-  if(current?.version!==3||!current.records)return
-  const entries=current.records
-  let repair=false
+  const entries=read()
+  const repair={}
   if(event?.newValue){
    let before,after
    try{before=JSON.parse(event.oldValue);after=JSON.parse(event.newValue)}catch{return}
@@ -213,13 +260,11 @@ function localReaderState(pages){
     if(!layout.progress.includes(name.split(':')[0]))continue
     if(!Object.hasOwn(entries,name)||record.updatedAt>entries[name]?.updatedAt){
      entries[name]=record
-     repair=true
+     repair[name]=record
     }
    }
   }
-  if(repair){
-   try{localStorage.setItem(key,JSON.stringify(current))}catch{/* Keep the in-memory copy. */}
-  }
+  if(Object.keys(repair).length)persist(repair)
   const changed=new Set()
   for(const [name,record] of Object.entries(entries)){
    const [field,...parts]=name.split(':'),id=parts.join(':')
@@ -227,7 +272,7 @@ function localReaderState(pages){
    if(maps.has(field)!==!!id||id==='__proto__')continue
    const json=JSON.stringify(record.value)
    if(previous.get(name)===json)continue
-   // Preserve a local edit that couldn't be persisted (e.g. quota exceeded).
+   // Preserve an edit made since the last save.
    const local=maps.has(field)?state[field][id]:state[field]
    if(previous.get(name)!==JSON.stringify(local))continue
    if(maps.has(field))state[field][id]=record.value
@@ -238,28 +283,33 @@ function localReaderState(pages){
   return changed
  }
  function read(guest=false){
-  const data=parse(guest?prefix+'progress':progressKey())
-  if(data&&data.version!==3)throw Error('Unsupported progress format')
-  return data?.records||{}
+  const key=guest?prefix+'progress':progressKey()
+  const data=parse(key)
+  return combine(data?.version===3?data.records||{}:{},unsaved.get(key)||{})
+ }
+ function resetProgress(state){
+  for(const name of previous.keys())if(layout.progress.includes(name.split(':')[0]))previous.delete(name)
+  for(const field of layout.progress)state[field]=maps.has(field)?{}:undefined
  }
  function select(state,uid){
   const next=uid?remote.config.projectId+':'+uid:''
   if(next===owner)return new Set()
+  clearTimeout(retryTimer)
   owner=next
-  for(const name of previous.keys())if(layout.progress.includes(name.split(':')[0]))previous.delete(name)
-  for(const field of layout.progress)state[field]=maps.has(field)?{}:undefined
+  resetProgress(state)
+  const initial=unsaved.get(null)
+  unsaved.delete(null)
+  if(initial)persist(initial)
+  else if(unsaved.has(progressKey()))retryLocal()
+  else showStorageError(false)
   refresh(state)
   return new Set(layout.progress)
  }
  function accept(patch){
   if(!owner||!Object.keys(patch).length)return
-  const records=read()
-  for(const [key,record] of Object.entries(patch)){
-   if(!records[key]||record.updatedAt>=records[key].updatedAt)records[key]=record
-  }
-  localStorage.setItem(progressKey(),JSON.stringify({version:3,records}))
+  persist(patch)
  }
- return {load,save,refresh,read,accept,select}
+ return {load,save,refresh,read,accept,select,retryLocal}
 }
 
 const actionButton=(id,label)=>btn(id,label,esc(label))
@@ -269,12 +319,30 @@ const enabled=remote&&(/^https?:$/.test(location.protocol))&&
  (remote.emulator?['127.0.0.1','localhost'].includes(location.hostname):location.protocol==='https:')
 const marker='itmo:v3:auth:'+remote?.config.projectId
 let account=null,cloud=null,starting,message='',failure='',pendingAuth=false
+let resuming=false,storageError=false,authTimeout,loadAttempt=0
+try{resuming=!!(enabled&&localStorage.getItem(marker))}catch{}
+const warning=document.createElement('div')
+warning.className='saveWarning'
+warning.setAttribute('role','alert')
+document.body.append(warning)
+function showStorageError(value){
+ storageError=value
+ warning.textContent=value?(account&&message==='Синхронизировано'?'Прогресс сохранён в облаке. Локальная копия недоступна.':
+  'Прогресс не записан на устройство. При закрытии вкладки несохранённые изменения могут пропасть.'):
+  resuming?'Ожидаем входа. Прогресс пока только в этой вкладке. Откройте меню входа для повтора.':''
+ drawAccount()
+}
+function syncMessage(){
+ if(!storageError)return message
+ const detail=message==='Синхронизировано'?'Облако подтвердило запись.':message.replace(' · изменения на устройстве','').replace('Есть изменения на устройстве','Ожидаем отправки.')
+ return 'Не удалось сохранить на устройстве. '+detail
+}
 function buttonAccount(){
  if(!enabled)return ''
  const name=account?.displayName||account?.email||'Аккаунт'
  const icon=account?'<b>'+esc(Array.from(name)[0].toUpperCase())+'</b>':
   '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 016-6h4a6 6 0 016 6v2"/></svg><span>Войти</span>'
- return btn('account',account?name+' · '+message:'Войти',icon)
+ return btn('account',account?name+' · '+syncMessage():'Войти',icon)
 }
 function accountView(){
  const providers=account?.providerData.map(p=>p.providerId)||[]
@@ -283,12 +351,12 @@ function accountView(){
   return actionButton('login-'+id,(account?'Привязать ':'Войти через ')+name)
  }).join('')
  const body=account?
-  '<strong>'+esc(account.displayName||account.email||'Мой аккаунт')+'</strong><p role="status">'+esc(message)+'</p>'+methods+
+  '<strong>'+esc(account.displayName||account.email||'Мой аккаунт')+'</strong><p role="status">'+esc(syncMessage())+'</p>'+methods+
   actionButton('sync-now','Синхронизировать сейчас')+
   (Object.keys(storage.read(true)).length?actionButton('import-guest','Перенести гостевой прогресс'):'')+
   actionButton('logout','Выйти'):
   '<p>Продолжайте чтение на другом устройстве. После входа позиции и отметки сохраняются в Firebase. Вкладки и оформление остаются здесь.</p>'+methods+actionButton('dismiss','Продолжить без входа')
- return '<div class="accountPanel">'+body+'<small role="alert">'+esc(failure)+'</small></div>'
+ return '<div class="accountPanel">'+body+'<small role="alert">'+esc(failure||warning.textContent)+'</small></div>'
 }
 function drawAccount(){
  const button=$('header [data-act=account]')
@@ -299,6 +367,10 @@ function drawAccount(){
  for(const b of D.querySelectorAll('.accountPanel button'))b.disabled=(pendingAuth||!cloud)&&b.dataset.act!=='dismiss'
 }
 function selectUser(uid){
+ clearTimeout(authTimeout)
+ resuming=false
+ failure=''
+ remember()
  clearTimeout(timer)
  const fields=storage.select(mem,uid)
  if(!fields.size)return
@@ -313,9 +385,11 @@ function selectUser(uid){
 async function startCloud(){
  if(!enabled||cloud)return
  if(starting)return starting
- try{localStorage.setItem(marker+':check','1');localStorage.removeItem(marker+':check')}
- catch{failure='Для синхронизации нужен доступ к хранилищу браузера.';drawAccount();return}
- starting=import('./'+remote.src).then(({connect})=>{
+ clearTimeout(authTimeout)
+ if(resuming)authTimeout=setTimeout(()=>{if(resuming)showStorageError(storageError)},6000)
+ const src=new URL(remote.src,location.href)
+ if(loadAttempt++)src.searchParams.set('retry',loadAttempt)
+ starting=import(src.href).then(({connect})=>{
   cloud=connect({...remote,pages,select:selectUser,read:storage.read,
    accept:patch=>{
     const apply=P&&Object.hasOwn(patch,'pos:'+P.id)&&!restoring&&savedScroll===R.scrollTop&&waitingForPosition
@@ -328,10 +402,14 @@ async function startCloud(){
     account=user
     message=text
     try{if(user)localStorage.setItem(marker,'1');else localStorage.removeItem(marker)}catch{}
-    drawAccount()
+    if(storageError)showStorageError(true)
+    else drawAccount()
    }
   })
- }).catch(()=>{failure='Не удалось подключиться. Чтение доступно без входа.'})
+ }).catch(()=>{
+  failure='Не удалось подключиться. Чтение доступно. Для повтора откройте меню ещё раз.'
+  if(resuming)showStorageError(storageError)
+ })
  .finally(()=>{starting=null;drawAccount()})
  return starting
 }
@@ -348,8 +426,14 @@ async function accountAction(act){
  pendingAuth=true
  drawAccount()
  try{
-  if(act==='logout'){remember();await cloud.logout();D.close()}
-  if(act==='sync-now')cloud.retry()
+  if(act==='logout'){
+   remember()
+   storage.retryLocal()
+   if(storageError&&message!=='Синхронизировано'&&!confirm('Прогресс не сохранён на устройстве. Если отправка не удастся, вернитесь в этот аккаунт до закрытия вкладки. Выйти?'))return
+   await cloud.logout()
+   D.close()
+  }
+  if(act==='sync-now'){storage.retryLocal();cloud.retry()}
   if(act==='import-guest'&&confirm('Объединить гостевые отметки и позиции с аккаунтом? Для каждого пункта останется более свежее изменение.'))cloud.importGuest()
   if(act.startsWith('login-'))await cloud.login(act.slice(6))
  }catch(err){
@@ -1265,7 +1349,7 @@ R.onscroll=()=>{progress();clearTimeout(timer);timer=setTimeout(remember,180)}
 history.scrollRestoration='manual';window.onpagehide=()=>homeMode?cacheHome():remember()
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)homeMode?cacheHome():remember()
- else refreshProgress()
+ else {storage.retryLocal();refreshProgress()}
 })
 function refreshProgress(event){
  updateProgress(storage.refresh(mem,event))
@@ -1301,6 +1385,6 @@ if(route&&fragment!=='workspace'&&!by(fragment.split('/')[0])&&!/^(course|sem)-/
 await paint()
 if(enabled){
  window.addEventListener('storage',e=>{if(e.key===marker&&e.newValue)startCloud()})
- try{if(localStorage.getItem(marker))startCloud()}catch{}
+ try{if(resuming||localStorage.getItem(marker))startCloud()}catch{}
 }
 })().catch(e=>{console.error(e);document.querySelector('main').innerText='Ошибка открытия: '+e.message})
