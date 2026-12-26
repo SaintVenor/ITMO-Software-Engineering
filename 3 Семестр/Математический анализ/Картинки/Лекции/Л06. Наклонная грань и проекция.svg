@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="255" viewBox="0 0 600 255" font-family="Georgia,serif" font-size="21" font-style="italic">
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+path[stroke]{stroke-width:2.2}</style>
+<defs><marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--axis)" d="M0 0L10 5 0 10Z"/></marker><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--blue)" d="M0 0L10 5 0 10Z"/></marker><marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--gold)" d="M0 0L10 5 0 10Z"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--red)" d="M0 0L10 5 0 10Z"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--green)" d="M0 0L10 5 0 10Z"/></marker></defs>
+<g fill="none">
+<path d="M112 162V15" stroke="var(--axis)" marker-end="url(#axis)" />
+<path d="M112 162H287" stroke="var(--axis)" marker-end="url(#axis)" />
+<path d="M112 162L15 236" stroke="var(--axis)" marker-end="url(#axis)" />
+<path d="M112 162L42 215 250 162Z" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.25" />
+<path d="M112 40L42 215 250 162Z" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M135 139L169 43" stroke="var(--red)" marker-end="url(#red)" />
+<text x="178" y="47" fill="var(--red)">n</text>
+<text x="90" y="17" fill="var(--text)">z</text>
+<text x="290" y="169" fill="var(--text)">y</text>
+<text x="24" y="249" fill="var(--text)">x</text>
+<text x="77" y="47" fill="var(--text)">½</text>
+<text x="39" y="201" fill="var(--text)">1</text>
+<text x="243" y="185" fill="var(--text)">1</text>
+<text x="89" y="157" fill="var(--text)">O</text>
+<path d="M345 213H581" stroke="var(--axis)" marker-end="url(#axis)" />
+<path d="M366 232V13" stroke="var(--axis)" marker-end="url(#axis)" />
+<path d="M366 213V43L536 213Z" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.25" />
+<path d="M434 213V111" stroke="var(--red)" marker-end="url(#red)" />
+<text x="442" y="105" fill="var(--gold)">y = 1 − x</text>
+<text x="385" y="184" fill="var(--gold)">D</text>
+<text x="341" y="233" fill="var(--text)">O</text>
+<text x="342" y="49" fill="var(--text)">1</text>
+<text x="531" y="235" fill="var(--text)">1</text>
+<text x="579" y="235" fill="var(--text)">x</text>
+<text x="344" y="20" fill="var(--text)">y</text>
+<text x="429" y="234" fill="var(--red)">x</text>
+</g></svg>

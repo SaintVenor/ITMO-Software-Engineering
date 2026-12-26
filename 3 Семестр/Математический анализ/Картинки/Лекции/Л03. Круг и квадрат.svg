@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" font-family="Georgia,serif" font-size="18"><style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a}}</style><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs><path d="M52 150H433 M225 289V8" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" marker-end="url(#tip)"/>
+<path d="M97.72 150a127.28 127.28 0 1 0 254.56 0a127.28 127.28 0 1 0 -254.56 0Z" stroke="var(--blue)" stroke-width="1.6" fill="none" fill-opacity="0.25" stroke-dasharray="5 4" />
+<path d="M135 60H315V240H135Z" stroke="var(--gold)" stroke-width="1.6" fill="var(--gold)" fill-opacity="0.25" />
+<path d="M135 150a90 90 0 1 0 180 0a90 90 0 1 0 -180 0Z" stroke="var(--blue)" stroke-width="1.6" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M225 150L315 60" stroke="var(--red)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M225 150H315" stroke="var(--blue)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<text x="212" y="171" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
+<text x="270" y="174" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">R</text>
+<text x="249" y="97" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">√2 R</text>
+<text x="342" y="44" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">(R, R)</text>
+<text x="435" y="171" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">x</text>
+<text x="195" y="15" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">y</text>
+<text x="73" y="41" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">B(√2 R)</text>
+<path d="M93 45L123.18 73.63" stroke="var(--blue)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<text x="395" y="230" font-size="18" text-anchor="middle" font-style="italic" fill="var(--gold)">Q(R)</text>
+<path d="M365 224H315" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<text x="182" y="115" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">B(R)</text>
+</svg>

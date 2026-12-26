@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="238" viewBox="0 0 600 238" font-family="Georgia,serif" font-size="21" font-style="italic">
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+path[stroke]{stroke-width:2.2}</style>
+<defs><marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--axis)" d="M0 0L10 5 0 10Z"/></marker><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--blue)" d="M0 0L10 5 0 10Z"/></marker><marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--gold)" d="M0 0L10 5 0 10Z"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--red)" d="M0 0L10 5 0 10Z"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--green)" d="M0 0L10 5 0 10Z"/></marker></defs>
+<g fill="none">
+<path d="M28 148a117 46 0 1 0 234 0a117 46 0 1 0 -234 0" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M145 148V22" stroke="var(--red)" marker-end="url(#red)" />
+<text x="158" y="36" fill="var(--red)">n</text>
+<path d="M90 189Q142 200 195 190" stroke="var(--blue)" marker-end="url(#blue)" />
+<text x="137" y="221" fill="var(--blue)">L</text>
+<path d="M349 119a100 100 0 1 0 200 0a100 100 0 1 0 -200 0M407 119a42 42 0 1 1 84 0a42 42 0 1 1 -84 0" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M389 199A100 100 0 0 0 509 199" stroke="var(--blue)" marker-end="url(#blue)" />
+<path d="M509 39A100 100 0 0 0 389 39" stroke="var(--blue)" marker-end="url(#blue)" />
+<path d="M415.4 93.8A42 42 0 0 1 482.6 93.8" stroke="var(--red)" marker-end="url(#red)" />
+<path d="M482.6 144.2A42 42 0 0 1 415.4 144.2" stroke="var(--red)" marker-end="url(#red)" />
+<text x="463" y="68" fill="var(--blue)">L₁</text>
+<text x="503" y="124" fill="var(--red)">L₂</text>
+<text x="270" y="78" fill="var(--red)">n ↑</text>
+</g></svg>

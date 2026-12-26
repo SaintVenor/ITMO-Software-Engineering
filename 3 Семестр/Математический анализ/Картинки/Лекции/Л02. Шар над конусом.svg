@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 274" width="480" height="274" font-family="Georgia,serif" font-size="18"><style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a}}</style><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs><path d="M20 212H458 M240 254V12" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" marker-end="url(#tip)"/>
+<path d="M76 48L240 212L404 48" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M126.86 98.86A160 160 0 0 1 353.14 98.86L240 212Z" stroke="var(--blue)" stroke-width="1.6" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M126.86 98.86L240 212L353.14 98.86" stroke="var(--gold)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M240 212L301.23 64.18" stroke="var(--red)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M240 142A70 70 0 0 1 289.5 162.5" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<text x="294" y="141" font-size="16" text-anchor="middle" font-style="italic" fill="var(--gold)">π/4</text>
+<text x="304" y="112" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">R</text>
+<text x="223" y="26" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">z</text>
+<text x="459" y="234" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">x</text>
+<text x="223" y="232" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
+<text x="88" y="139" font-size="18" text-anchor="middle" font-style="italic" fill="var(--gold)">z = |x|</text>
+<text x="341" y="34" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">r = R</text>
+<text x="240" y="269" font-size="18" text-anchor="middle" font-style="italic" fill="var(--axis)">y = 0</text>
+<text x="177" y="96" font-size="22" text-anchor="middle" font-style="italic" fill="var(--blue)">V</text>
+</svg>

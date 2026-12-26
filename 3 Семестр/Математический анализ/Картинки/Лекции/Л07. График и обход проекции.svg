@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="265" viewBox="0 0 600 265" font-family="Georgia,serif" font-size="21" font-style="italic">
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+path[stroke]{stroke-width:2.2}</style>
+<defs><marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--axis)" d="M0 0L10 5 0 10Z"/></marker><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--blue)" d="M0 0L10 5 0 10Z"/></marker><marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--gold)" d="M0 0L10 5 0 10Z"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--red)" d="M0 0L10 5 0 10Z"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--green)" d="M0 0L10 5 0 10Z"/></marker></defs>
+<g fill="none">
+<path d="M116 85V213M484 85V213M300 123V251" stroke="var(--axis)" stroke-dasharray="6 5" />
+<path d="M116 213a184 38 0 1 0 368 0a184 38 0 1 0 -368 0" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.25" />
+<path d="M116 85A184 55 0 0 1 484 85A184 38 0 0 1 116 85Z" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M116 85A184 38 0 0 1 484 85" stroke="var(--blue)" stroke-dasharray="6 5" />
+<path d="M300 45V6" stroke="var(--red)" marker-end="url(#red)" />
+<text x="311" y="21" fill="var(--red)">n</text>
+<path d="M300 123A184 38 0 0 0 410.4 115.4" stroke="var(--blue)" marker-end="url(#blue)" />
+<path d="M300 251A184 38 0 0 0 410.4 243.4" stroke="var(--gold)" marker-end="url(#gold)" />
+<text x="496" y="93" fill="var(--blue)">L</text>
+<text x="494" y="221" fill="var(--gold)">∂D</text>
+<text x="251" y="219" fill="var(--gold)">D</text>
+<text x="30" y="54" fill="var(--blue)">z = f(x,y)</text>
+<text x="321" y="152" fill="var(--text)">L → ∂D</text>
+<path d="M50 225V116" stroke="var(--axis)" marker-end="url(#axis)" />
+<text x="25" y="118" fill="var(--text)">z</text>
+</g></svg>

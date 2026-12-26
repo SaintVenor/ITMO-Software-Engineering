@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" font-family="Georgia,serif" font-size="18"><style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a}}</style><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs><path d="M7 115h215" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" marker-end="url(#tip)"/>
+<path d="M115 218V9" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" marker-end="url(#tip)"/>
+<text x="216" y="135" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">x</text>
+<text x="100" y="17" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">y</text>
+<text x="103" y="134" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
+<path d="M87 115a28 28 0 1 0 56 0a28 28 0 1 0 -56 0Z" stroke="var(--blue)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M59 115a56 56 0 1 0 112 0a56 56 0 1 0 -112 0Z" stroke="var(--blue)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M31 115a84 84 0 1 0 168 0a84 84 0 1 0 -168 0Z" stroke="var(--blue)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M247 115h215" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" marker-end="url(#tip)"/>
+<path d="M355 218V9" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" marker-end="url(#tip)"/>
+<text x="456" y="135" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">x</text>
+<text x="340" y="17" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">y</text>
+<text x="343" y="134" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
+<path d="M327 87h56v56h-56Z" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M299 59h112v112h-112Z" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M271 31h168v168h-168Z" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<text x="115" y="236" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">B₁ ⊂ B₂ ⊂ B₃</text>
+<text x="355" y="236" font-size="18" text-anchor="middle" font-style="italic" fill="var(--gold)">Q₁ ⊂ Q₂ ⊂ Q₃</text>
+</svg>

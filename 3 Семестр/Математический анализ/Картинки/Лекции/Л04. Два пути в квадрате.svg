@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Georgia, serif" font-size="24" font-style="italic" fill="var(--text)"><title>Два пути в квадрате</title>
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}</style>
+<defs><marker id="axis" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--axis)" d="M0 0L7 3L0 6Z"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--blue)" d="M0 0L7 3L0 6Z"/></marker><marker id="red" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--red)" d="M0 0L7 3L0 6Z"/></marker><marker id="gold" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--gold)" d="M0 0L7 3L0 6Z"/></marker><marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--green)" d="M0 0L7 3L0 6Z"/></marker></defs>
+<path d="M126 258V16" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" marker-end="url(#axis)"/>
+<path d="M104 247H470" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" marker-end="url(#axis)"/>
+<path d="M126 37H336V247" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" stroke-dasharray="6 5"/>
+<path d="M126 247L336 37Q231 247 126 247Z" stroke="var(--blue)" stroke-width="3.5" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M126 247L245 128" stroke="var(--blue)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#blue)"/>
+<path d="M126 247Q231 247 336 37" stroke="var(--red)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<path d="M210 213.4L231 194.5" stroke="var(--red)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#red)"/>
+<circle cx="126" cy="247" r="5" fill="var(--text)"/>
+<circle cx="336" cy="37" r="5" fill="var(--text)"/>
+<text x="97" y="275" fill="var(--text)">O</text>
+<text x="350" y="40" fill="var(--text)">B (1, 1)</text>
+<text x="98" y="21" fill="var(--axis)">y</text>
+<text x="470" y="272" fill="var(--axis)">x</text>
+<text x="330" y="275" fill="var(--axis)">1</text>
+<text x="99" y="45" fill="var(--axis)">1</text>
+<text x="139" y="115" fill="var(--blue)">L₁   y = x</text>
+<text x="352" y="178" fill="var(--red)">L₂   y = x²</text>
+<text x="235" y="159" fill="var(--text)">D</text>
+</svg>

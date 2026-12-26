@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" font-family="Georgia,serif" font-size="18"><style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a}}</style><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs><path d="M45 255V14 M45 255H448 M45 255L10 290" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<text x="31" y="20" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">z</text>
+<text x="456" y="260" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">y</text>
+<text x="22" y="291" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">x</text>
+<text x="33" y="251" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
+<path d="M83 112Q215 -52 347 112Q215 276 83 112Z" stroke="var(--blue)" stroke-width="1.6" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M83 112C83 152 347 152 347 112" stroke="var(--gold)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M83 112C83 72 347 72 347 112" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" stroke-dasharray="5 4" />
+<path d="M83 112V245 M347 112V245 M215 194V245" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" stroke-dasharray="5 4" />
+<path d="M83 245a132 30 0 1 0 264 0a132 30 0 1 0 -264 0" stroke="var(--blue)" stroke-width="1.6" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M215 30V194" stroke="var(--red)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<text x="266" y="108" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">f(x, y, z)</text>
+<text x="157" y="251" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">D</text>
+<text x="250" y="263" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">(x, y)</text>
+<path d="M212 245a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z" stroke="var(--red)" stroke-width="1.6" fill="var(--red)" fill-opacity="0.25" />
+<text x="380" y="37" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">z₂(x, y)</text>
+<text x="376" y="188" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">z₁(x, y)</text>
+<path d="M343 33L281 50.5 M340 182L281 173.5" stroke="var(--blue)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<text x="411" y="119" font-size="18" text-anchor="middle" font-style="italic" fill="var(--gold)">z₁ = z₂</text>
+<path d="M347 112H375" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+</svg>

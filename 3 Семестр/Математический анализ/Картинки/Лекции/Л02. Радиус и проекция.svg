@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 305" width="480" height="305" font-family="Georgia,serif" font-size="18"><style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a}}</style><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs><path d="M174 180V10" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" marker-end="url(#tip)"/>
+<path d="M174 180H462" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" marker-end="url(#tip)"/>
+<path d="M174 180L58 286" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" marker-end="url(#tip)"/>
+<text x="157" y="19" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">z</text>
+<text x="461" y="203" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">y</text>
+<text x="45" y="291" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">x</text>
+<text x="152" y="176" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
+<path d="M174 60H324V260" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" stroke-dasharray="5 4" />
+<path d="M174 180L324 260" stroke="var(--blue)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M174 180L324 60" stroke="var(--red)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M324 60V260" stroke="var(--gold)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M310 253V239L324 246" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M174 125A55 55 0 0 1 216.95 145.64" stroke="var(--red)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M141 210Q177 235 230.25 210" stroke="var(--blue)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<text x="207" y="121" font-size="21" text-anchor="middle" font-style="italic" fill="var(--red)">θ</text>
+<text x="183" y="246" font-size="22" text-anchor="middle" font-style="italic" fill="var(--blue)">φ</text>
+<text x="251" y="101" font-size="21" text-anchor="middle" font-style="italic" fill="var(--red)">r</text>
+<text x="245" y="203" font-size="21" text-anchor="middle" font-style="italic" fill="var(--blue)">ρ</text>
+<text x="340" y="148" font-size="18" text-anchor="middle" font-style="italic" fill="var(--gold)">z</text>
+<text x="340" y="46" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">M(x, y, z)</text>
+<text x="338" y="285" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">P(x, y, 0)</text>
+<text x="402" y="243" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">ρ = r sin θ</text>
+<text x="401" y="97" font-size="18" text-anchor="middle" font-style="italic" fill="var(--gold)">z = r cos θ</text>
+<path d="M321 60a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z" stroke="var(--red)" stroke-width="1.6" fill="var(--red)" fill-opacity="0.25" />
+<path d="M321 260a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z" stroke="var(--blue)" stroke-width="1.6" fill="var(--blue)" fill-opacity="0.25" />
+</svg>

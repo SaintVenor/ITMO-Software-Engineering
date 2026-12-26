@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="234" viewBox="0 0 600 234" font-family="Georgia,serif" font-size="21" font-style="italic">
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+path[stroke]{stroke-width:2.2}</style>
+<defs><marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--axis)" d="M0 0L10 5 0 10Z"/></marker><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--blue)" d="M0 0L10 5 0 10Z"/></marker><marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--gold)" d="M0 0L10 5 0 10Z"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--red)" d="M0 0L10 5 0 10Z"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--green)" d="M0 0L10 5 0 10Z"/></marker></defs>
+<g fill="none">
+<path d="M26 211H173L223 172H76Z" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.25" />
+<path d="M26 211L120 107M173 211L267 107M223 172L317 68M76 172L170 68" stroke="var(--axis)" stroke-dasharray="6 5" />
+<path d="M120 107H267L317 68H170Z" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M125 191L219 87" stroke="var(--red)" marker-end="url(#red)" />
+<path d="M219 87V21" stroke="var(--blue)" marker-end="url(#blue)" />
+<text x="227" y="35" fill="var(--blue)">n</text>
+<text x="265" y="57" fill="var(--blue)">Δσ</text>
+<text x="170" y="162" fill="var(--red)">v Δt</text>
+<path d="M373 199H562" stroke="var(--axis)" />
+<path d="M406 199L530 70" stroke="var(--red)" marker-end="url(#red)" />
+<path d="M406 199V70" stroke="var(--blue)" marker-end="url(#blue)" />
+<path d="M406 70H530" stroke="var(--axis)" stroke-dasharray="6 5" />
+<path d="M406 85H421V70" stroke="var(--axis)" />
+<text x="541" y="74" fill="var(--red)">v</text>
+<text x="377" y="128" fill="var(--blue)">vₙ</text>
+<text x="396" y="52" fill="var(--blue)">n</text>
+</g></svg>

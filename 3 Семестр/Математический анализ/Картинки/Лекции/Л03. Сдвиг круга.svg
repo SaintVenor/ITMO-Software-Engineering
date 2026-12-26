@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 276" width="480" height="276" font-family="Georgia,serif" font-size="18"><style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a}}</style><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs><path d="M22 131H461 M146 254V8" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" marker-end="url(#tip)"/>
+<path d="M91 131a110 110 0 1 0 220 0a110 110 0 1 0 -220 0Z" stroke="var(--gold)" stroke-width="1.6" fill="var(--gold)" fill-opacity="0.25" />
+<path d="M91 131a55 55 0 1 0 110 0a55 55 0 1 0 -110 0Z" stroke="var(--blue)" stroke-width="1.6" fill="none" fill-opacity="0.25" stroke-dasharray="5 4" />
+<path d="M201 131L267 43" stroke="var(--gold)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M146 131H201" stroke="var(--red)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M198 131a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z" stroke="var(--red)" stroke-width="1.6" fill="var(--red)" fill-opacity="0.25" />
+<text x="134" y="151" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
+<text x="176" y="154" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">k</text>
+<text x="256" y="91" font-size="18" text-anchor="middle" font-style="italic" fill="var(--gold)">2k</text>
+<text x="458" y="152" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">x</text>
+<text x="130" y="20" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">y</text>
+<text x="383" y="58" font-size="23" text-anchor="middle" font-style="italic" fill="var(--gold)">Cₖ</text>
+<path d="M366 54L289 65" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<text x="48" y="187" font-size="22" text-anchor="middle" font-style="italic" fill="var(--blue)">Bₖ</text>
+<path d="M64 182L102 164" stroke="var(--blue)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<text x="262" y="269" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">Bₖ ⊂ Cₖ</text>
+</svg>

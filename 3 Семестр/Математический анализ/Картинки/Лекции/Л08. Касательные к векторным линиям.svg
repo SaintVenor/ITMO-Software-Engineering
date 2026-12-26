@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="312" viewBox="0 0 520 312" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">
+<title>Касательные к векторным линиям</title>
+<style>
+:root {--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark) {:root {--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style><defs><marker id="blue" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--blue)"/></marker><marker id="gold" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--gold)"/></marker><marker id="red" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--red)"/></marker><marker id="green" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--green)"/></marker><marker id="axis" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<path d="M73 151H439" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#axis)"/>
+<path d="M250 282V19" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#axis)"/>
+<text x="458" y="156" fill="var(--axis)" text-anchor="middle">x</text>
+<text x="268" y="24" fill="var(--axis)" text-anchor="middle">y</text>
+<text x="235" y="174" fill="var(--text)" text-anchor="middle">O</text>
+<circle cx="250" cy="151" r="55" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="M305 151l0 -43" stroke="var(--red)" fill="none" stroke-width="2.6" marker-end="url(#red)"/>
+<circle cx="305" cy="151" r="4" fill="var(--text)"/><path d="M250 96l-43 0" stroke="var(--red)" fill="none" stroke-width="2.6" marker-end="url(#red)"/>
+<circle cx="250" cy="96" r="4" fill="var(--text)"/><path d="M195 151l0 43" stroke="var(--red)" fill="none" stroke-width="2.6" marker-end="url(#red)"/>
+<circle cx="195" cy="151" r="4" fill="var(--text)"/><path d="M250 206l43 0" stroke="var(--red)" fill="none" stroke-width="2.6" marker-end="url(#red)"/>
+<circle cx="250" cy="206" r="4" fill="var(--text)"/><circle cx="250" cy="151" r="105" fill="none" stroke="var(--blue)" stroke-width="2"/><path d="M355 151l0 -82" stroke="var(--red)" fill="none" stroke-width="2.6" marker-end="url(#red)"/>
+<circle cx="355" cy="151" r="4" fill="var(--text)"/><path d="M250 46l-82 0" stroke="var(--red)" fill="none" stroke-width="2.6" marker-end="url(#red)"/>
+<circle cx="250" cy="46" r="4" fill="var(--text)"/><path d="M145 151l0 82" stroke="var(--red)" fill="none" stroke-width="2.6" marker-end="url(#red)"/>
+<circle cx="145" cy="151" r="4" fill="var(--text)"/><path d="M250 256l82 0" stroke="var(--red)" fill="none" stroke-width="2.6" marker-end="url(#red)"/>
+<circle cx="250" cy="256" r="4" fill="var(--text)"/><text x="415" y="63" fill="var(--red)" text-anchor="middle">A = (−y, x, 0)</text>
+<text x="250" y="304" fill="var(--blue)" text-anchor="middle">z = z₀</text>
+</svg>

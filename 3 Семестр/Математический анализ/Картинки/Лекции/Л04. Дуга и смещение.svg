@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Georgia, serif" font-size="24" font-style="italic" fill="var(--text)"><title>Дуга и смещение</title>
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}</style>
+<defs><marker id="axis" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--axis)" d="M0 0L7 3L0 6Z"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--blue)" d="M0 0L7 3L0 6Z"/></marker><marker id="red" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--red)" d="M0 0L7 3L0 6Z"/></marker><marker id="gold" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--gold)" d="M0 0L7 3L0 6Z"/></marker><marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--green)" d="M0 0L7 3L0 6Z"/></marker></defs>
+<path d="M55 253V20" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" marker-end="url(#axis)"/>
+<path d="M40 239H570" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" marker-end="url(#axis)"/>
+<path d="M200 205V239M55 205H200M380 97V239M55 97H380" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" stroke-dasharray="6 5"/>
+<path d="M84 214Q142 214 200 205Q290 191 380 97Q429 46 524 45" stroke="var(--blue)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<path d="M200 205H380V97" stroke="var(--gold)" stroke-width="3.5" fill="none" fill-opacity="0.25" stroke-dasharray="6 5"/>
+<path d="M200 205L380 97" stroke="var(--red)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#red)"/>
+<circle cx="200" cy="205" r="5" fill="var(--blue)"/>
+<circle cx="380" cy="97" r="5" fill="var(--blue)"/>
+<circle cx="84" cy="214" r="5" fill="var(--blue)"/>
+<circle cx="524" cy="45" r="5" fill="var(--blue)"/>
+<text x="77" y="196" fill="var(--blue)">A</text>
+<text x="535" y="48" fill="var(--blue)">B</text>
+<text x="564" y="266" fill="var(--axis)">x</text>
+<text x="27" y="24" fill="var(--axis)">y</text>
+<text x="31" y="266" fill="var(--axis)">O</text>
+<text x="204" y="128" font-weight="bold" fill="var(--red)">Δrᵢ</text>
+<text x="274" y="198" fill="var(--blue)">Δℓᵢ</text>
+<text x="279" y="230" fill="var(--gold)">Δxᵢ</text>
+<text x="392" y="161" fill="var(--gold)">Δyᵢ</text>
+<text x="170" y="188" fill="var(--blue)">Tᵢ₋₁</text>
+<text x="389" y="116" fill="var(--blue)">Tᵢ</text>
+<circle cx="290" cy="171" r="5" fill="var(--blue)"/>
+<text x="303" y="177" fill="var(--blue)">Mᵢ</text>
+</svg>

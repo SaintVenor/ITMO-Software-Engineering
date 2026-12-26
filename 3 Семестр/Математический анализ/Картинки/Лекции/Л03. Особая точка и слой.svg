@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 251" width="480" height="251" font-family="Georgia,serif" font-size="18"><style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a}}</style><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs><path d="M18 106Q17 12 111 33C179 -2 238 75 213 132Q216 222 129 209Q32 226 18 106ZM77 119a37 37 0 1 0 74 0a37 37 0 1 0 -74 0Z" stroke="var(--blue)" stroke-width="1.6" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M77 119a37 37 0 1 0 74 0a37 37 0 1 0 -74 0Z" stroke="var(--red)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M114 119H151" stroke="var(--red)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M112 119a2 2 0 1 0 4 0a2 2 0 1 0 -4 0Z" stroke="var(--red)" stroke-width="1.6" fill="var(--red)" fill-opacity="0.25" />
+<text x="130" y="110" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">ε</text>
+<text x="107" y="140" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">x⁰</text>
+<text x="67" y="77" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">Gε</text>
+<text x="114" y="243" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">G ∖ U(x⁰, ε)</text>
+<path d="M260 119a97 97 0 1 0 194 0a97 97 0 1 0 -194 0ZM321 119a36 36 0 1 1 72 0a36 36 0 1 1 -72 0Z" stroke="var(--blue)" stroke-width="1.6" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M321 119a36 36 0 1 0 72 0a36 36 0 1 0 -72 0Z" stroke="var(--red)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M357 119H393" stroke="var(--red)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M393 119H454" stroke="var(--gold)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<text x="350" y="141" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
+<text x="375" y="111" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">ε</text>
+<text x="423" y="110" font-size="16" text-anchor="middle" font-style="italic" fill="var(--gold)">1 − ε</text>
+<text x="357" y="243" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">ε ≤ r ≤ 1</text>
+</svg>

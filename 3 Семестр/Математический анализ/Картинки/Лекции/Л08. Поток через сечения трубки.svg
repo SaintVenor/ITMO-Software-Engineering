@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="268" viewBox="0 0 520 268" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">
+<title>Поток через сечения трубки</title>
+<style>
+:root {--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark) {:root {--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style><defs><marker id="blue" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--blue)"/></marker><marker id="gold" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--gold)"/></marker><marker id="red" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--red)"/></marker><marker id="green" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--green)"/></marker><marker id="axis" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<ellipse cx="106" cy="140" rx="24.64" ry="77" fill="var(--gold)" fill-opacity="0.25" stroke="var(--gold)" stroke-width="2"/><text x="106" y="50" fill="var(--gold)" text-anchor="middle">σ₁</text>
+<ellipse cx="406" cy="140" rx="15.68" ry="49" fill="var(--gold)" fill-opacity="0.25" stroke="var(--gold)" stroke-width="2"/><text x="406" y="78" fill="var(--gold)" text-anchor="middle">σ₂</text>
+<path d="M106 63L406 91" stroke="var(--blue)" fill="none" stroke-width="2"/>
+<path d="M211.0 72.8L277.0 78.96000000000001" stroke="var(--blue)" fill="none" stroke-width="2.5" marker-end="url(#blue)"/>
+<path d="M106 102.27000000000001L406 115.99000000000001" stroke="var(--blue)" fill="none" stroke-width="2"/>
+<path d="M211.0 107.072L277.0 110.0904" stroke="var(--blue)" fill="none" stroke-width="2.5" marker-end="url(#blue)"/>
+<path d="M106 177.73L406 164.01" stroke="var(--blue)" fill="none" stroke-width="2"/>
+<path d="M211.0 172.928L277.0 169.9096" stroke="var(--blue)" fill="none" stroke-width="2.5" marker-end="url(#blue)"/>
+<path d="M106 217L406 189" stroke="var(--blue)" fill="none" stroke-width="2"/>
+<path d="M211.0 207.2L277.0 201.04" stroke="var(--blue)" fill="none" stroke-width="2.5" marker-end="url(#blue)"/>
+<path d="M106 140H26" stroke="var(--red)" fill="none" stroke-width="2.6" marker-end="url(#red)"/>
+<path d="M106 140H184" stroke="var(--green)" fill="none" stroke-width="2.6" marker-end="url(#green)"/>
+<path d="M406 140H483" stroke="var(--green)" fill="none" stroke-width="2.6" marker-end="url(#green)"/>
+<text x="51" y="126" fill="var(--red)" text-anchor="middle">−n₁</text>
+<text x="161" y="126" fill="var(--green)" text-anchor="middle">n₁</text>
+<text x="461" y="126" fill="var(--green)" text-anchor="middle">n₂</text>
+<text x="257" y="61" fill="var(--blue)" text-anchor="middle">A</text>
+<text x="251" y="249" fill="var(--green)" text-anchor="middle">Φ₁ = Φ₂</text>
+</svg>

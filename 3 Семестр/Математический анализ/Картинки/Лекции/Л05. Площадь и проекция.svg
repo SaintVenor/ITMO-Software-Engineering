@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Georgia, serif" font-size="24" font-style="italic" fill="var(--text)"><title>Площадь и проекция</title>
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}</style>
+<defs><marker id="axis" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--axis)" d="M0 0L7 3L0 6Z"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--blue)" d="M0 0L7 3L0 6Z"/></marker><marker id="red" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--red)" d="M0 0L7 3L0 6Z"/></marker><marker id="gold" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--gold)" d="M0 0L7 3L0 6Z"/></marker><marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--green)" d="M0 0L7 3L0 6Z"/></marker></defs>
+<path d="M60 144L290 76L366 104L136 172Z" stroke="var(--blue)" stroke-width="3.5" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M60 144V229M290 76V229M366 104V257M136 172V257" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" stroke-dasharray="6 5"/>
+<path d="M60 229H290L366 257H136Z" stroke="var(--gold)" stroke-width="3.5" fill="var(--gold)" fill-opacity="0.25" />
+<text x="174" y="139" fill="var(--blue)">dσ</text>
+<text x="160" y="250" font-size="21" fill="var(--gold)">dx dy</text>
+<path d="M456 178V24" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" marker-end="url(#axis)"/>
+<path d="M456 178L388 60" stroke="var(--red)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#red)"/>
+<path d="M360 233.4L572 111" stroke="var(--blue)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<path d="M360 233.4H572" stroke="var(--gold)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<path d="M572 111V233.4" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" stroke-dasharray="6 5"/>
+<path d="M456 105A73 73 0 0 0 419.5 114.8" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" />
+<path d="M405 233.4A45 45 0 0 0 399 210.9" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" />
+<text x="428" y="94" fill="var(--axis)">γ</text>
+<text x="413" y="225" fill="var(--axis)">γ</text>
+<text x="363" y="59" fill="var(--red)">n</text>
+<text x="468" y="34" fill="var(--axis)">z</text>
+<text x="515" y="120" fill="var(--blue)">ds</text>
+<text x="431" y="266" fill="var(--gold)">ds cos γ</text>
+</svg>

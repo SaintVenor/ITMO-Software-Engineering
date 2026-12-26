@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Georgia, serif" font-size="24" font-style="italic" fill="var(--text)"><title>Контур и координатная ломаная</title>
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}</style>
+<defs><marker id="axis" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--axis)" d="M0 0L7 3L0 6Z"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--blue)" d="M0 0L7 3L0 6Z"/></marker><marker id="red" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--red)" d="M0 0L7 3L0 6Z"/></marker><marker id="gold" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--gold)" d="M0 0L7 3L0 6Z"/></marker><marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--green)" d="M0 0L7 3L0 6Z"/></marker></defs>
+<path d="M32 150Q142 334 254 150" stroke="var(--blue)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<path d="M87.125 219Q98.175 228.2 109.245 233.72" stroke="var(--blue)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#blue)"/>
+<path d="M254 150Q142 -34 32 150" stroke="var(--gold)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<path d="M187 72.72Q175.85 65.36 164.72 61.68" stroke="var(--gold)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#gold)"/>
+<circle cx="32" cy="150" r="5" fill="var(--text)"/>
+<circle cx="254" cy="150" r="5" fill="var(--text)"/>
+<circle cx="142" cy="58" r="5" fill="var(--text)"/>
+<circle cx="142" cy="242" r="5" fill="var(--text)"/>
+<text x="9" y="157" fill="var(--text)">A</text>
+<text x="263" y="158" fill="var(--text)">K</text>
+<text x="135" y="45" fill="var(--text)">E</text>
+<text x="133" y="272" fill="var(--text)">B</text>
+<text x="133" y="157" fill="var(--text)">D</text>
+<path d="M332 254V23" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" marker-end="url(#axis)"/>
+<path d="M310 232H577" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" marker-end="url(#axis)"/>
+<path d="M332 185H387V232M332 64H517V232" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" stroke-dasharray="6 5"/>
+<path d="M387 185H517V64" stroke="var(--blue)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<path d="M400 185H466" stroke="var(--blue)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#blue)"/>
+<path d="M517 170V104" stroke="var(--blue)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#blue)"/>
+<path d="M387 185C360 86 427 101 517 64" stroke="var(--gold)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<circle cx="387" cy="185" r="5" fill="var(--text)"/>
+<circle cx="517" cy="185" r="5" fill="var(--text)"/>
+<circle cx="517" cy="64" r="5" fill="var(--text)"/>
+<text x="359" y="179" fill="var(--text)">A</text>
+<text x="529" y="192" fill="var(--text)">K</text>
+<text x="529" y="62" fill="var(--text)">B</text>
+<text x="376" y="262" fill="var(--axis)">x₁</text>
+<text x="503" y="262" fill="var(--axis)">x₂</text>
+<text x="299" y="192" fill="var(--axis)">y₁</text>
+<text x="299" y="70" fill="var(--axis)">y₂</text>
+<text x="576" y="259" fill="var(--axis)">x</text>
+<text x="306" y="23" fill="var(--axis)">y</text>
+</svg>

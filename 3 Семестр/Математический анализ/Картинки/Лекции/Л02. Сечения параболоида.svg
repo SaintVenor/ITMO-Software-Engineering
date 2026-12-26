@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 266" width="480" height="266" font-family="Georgia,serif" font-size="18"><style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a}}</style><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs><path d="M18 219H226 M123 244V12" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M28 105Q123 333 218 105Z" stroke="var(--blue)" stroke-width="1.6" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M28 105H218" stroke="var(--gold)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M170.5 105V190.5" stroke="var(--red)" stroke-width="3" fill="none" fill-opacity="0.25" />
+<path d="M170.5 191V219" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" stroke-dasharray="5 4" />
+<path d="M55.825 162H190.175" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" stroke-dasharray="5 4" />
+<text x="66" y="44" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">y = 0</text>
+<text x="112" y="20" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">z</text>
+<text x="229" y="236" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">x</text>
+<text x="79" y="92" font-size="18" text-anchor="middle" font-style="italic" fill="var(--gold)">z = 1</text>
+<text x="43" y="200" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">z = x²</text>
+<text x="172" y="240" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">½</text>
+<text x="210" y="155" font-size="18" text-anchor="middle" font-style="italic" fill="var(--gold)">½</text>
+<text x="112" y="238" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
+<path d="M252 138H468 M360 242V30" stroke="var(--axis)" stroke-width="1.6" fill="none" fill-opacity="0.25" />
+<path d="M272 138a88 88 0 1 0 176 0a88 88 0 1 0 -176 0Z" stroke="var(--blue)" stroke-width="1.6" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M297.7746 138a62.2254 62.2254 0 1 0 124.4508 0a62.2254 62.2254 0 1 0 -124.4508 0Z" stroke="var(--gold)" stroke-width="1.6" fill="none" fill-opacity="0.25" stroke-dasharray="5 4" />
+<path d="M404 61.79V118 M404 162V214.21" stroke="var(--blue)" stroke-width="1.6" fill="none" fill-opacity="0.25" stroke-dasharray="5 4" />
+<path d="M401 138a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z" stroke="var(--red)" stroke-width="1.6" fill="var(--red)" fill-opacity="0.25" />
+<text x="360" y="21" font-size="18" text-anchor="middle" font-style="italic" fill="var(--blue)">D ⊂ Oxy</text>
+<text x="470" y="155" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">x</text>
+<text x="345" y="41" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">y</text>
+<text x="347" y="157" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
+<text x="399" y="129" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">½</text>
+<text x="462" y="161" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">1</text>
+<text x="360" y="261" font-size="17" text-anchor="middle" font-style="italic" fill="var(--gold)">z = ½  ⇒  ρ = 1/√2</text>
+</svg>

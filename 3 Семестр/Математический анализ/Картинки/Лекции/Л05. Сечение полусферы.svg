@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Georgia, serif" font-size="24" font-style="italic" fill="var(--text)"><title>Сечение полусферы</title>
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}</style>
+<defs><marker id="axis" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--axis)" d="M0 0L7 3L0 6Z"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--blue)" d="M0 0L7 3L0 6Z"/></marker><marker id="red" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--red)" d="M0 0L7 3L0 6Z"/></marker><marker id="gold" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--gold)" d="M0 0L7 3L0 6Z"/></marker><marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--green)" d="M0 0L7 3L0 6Z"/></marker></defs>
+<path d="M300 260V14" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" marker-end="url(#axis)"/>
+<path d="M49 226H557" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" marker-end="url(#axis)"/>
+<path d="M110 226A190 190 0 0 1 490 226" stroke="var(--blue)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<path d="M300 226H452" stroke="var(--gold)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#gold)"/>
+<path d="M452 226V112" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" stroke-dasharray="6 5"/>
+<path d="M300 226L452 112" stroke="var(--red)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#red)"/>
+<path d="M452 112L516 64" stroke="var(--red)" stroke-width="3.5" fill="none" fill-opacity="0.25" marker-end="url(#red)"/>
+<path d="M490 148V265" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" stroke-dasharray="6 5"/>
+<circle cx="452" cy="112" r="5" fill="var(--text)"/>
+<text x="269" y="255" fill="var(--axis)">O</text>
+<text x="556" y="253" fill="var(--axis)">x</text>
+<text x="270" y="24" fill="var(--axis)">z</text>
+<text x="346" y="164" fill="var(--red)">R</text>
+<text x="525" y="64" fill="var(--red)">n</text>
+<text x="364" y="252" fill="var(--gold)">r</text>
+<text x="150" y="88" fill="var(--blue)">σ</text>
+<text x="462" y="282" fill="var(--axis)">R</text>
+<text x="417" y="183" fill="var(--axis)">z</text>
+<text x="448" y="87" fill="var(--text)">M</text>
+</svg>

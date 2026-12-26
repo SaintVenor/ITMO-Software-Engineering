@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Georgia, serif" font-size="24" font-style="italic" fill="var(--text)"><title>Вертикальная ограда</title>
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}@media(prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}</style>
+<defs><marker id="axis" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--axis)" d="M0 0L7 3L0 6Z"/></marker><marker id="blue" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--blue)" d="M0 0L7 3L0 6Z"/></marker><marker id="red" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--red)" d="M0 0L7 3L0 6Z"/></marker><marker id="gold" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--gold)" d="M0 0L7 3L0 6Z"/></marker><marker id="green" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path fill="var(--green)" d="M0 0L7 3L0 6Z"/></marker></defs>
+<path d="M77 164Q271 321 512 174L512 89Q271 165 77 40Z" stroke="var(--blue)" stroke-width="3.5" fill="var(--blue)" fill-opacity="0.25" />
+<path d="M77 164V40M512 174V89M282.75 245V114.75" stroke="var(--axis)" stroke-width="1.8" fill="none" fill-opacity="0.25" stroke-dasharray="6 5"/>
+<path d="M77 40Q271 165 512 89" stroke="var(--gold)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<path d="M77 164Q271 321 512 174" stroke="var(--gold)" stroke-width="3.5" fill="none" fill-opacity="0.25" />
+<path d="M239.72 240.96L239.72 107.84Q282.28 116.76 326.72 117.64L326.72 242.96Q282.28 248.04 239.72 240.96Z" stroke="var(--red)" stroke-width="3.5" fill="var(--red)" fill-opacity="0.25" />
+<circle cx="282.75" cy="245" r="5" fill="var(--text)"/>
+<text x="204" y="181" fill="var(--red)">h</text>
+<text x="262" y="282" fill="var(--red)">Δℓᵢ</text>
+<text x="93" y="131" fill="var(--blue)">σ</text>
+<text x="526" y="94" fill="var(--gold)">L₁</text>
+<text x="526" y="181" fill="var(--gold)">L</text>
+<text x="288" y="227" fill="var(--text)">Mᵢ</text>
+<text x="198" y="65" fill="var(--gold)">z = h(x, y)</text>
+</svg>
