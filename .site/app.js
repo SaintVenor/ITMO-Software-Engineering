@@ -355,7 +355,9 @@ function accountView(){
   actionButton('sync-now','Синхронизировать сейчас')+
   (Object.keys(storage.read(true)).length?actionButton('import-guest','Перенести гостевой прогресс'):'')+
   actionButton('logout','Выйти'):
-  '<p>Продолжайте чтение на другом устройстве. После входа позиции и отметки сохраняются в Firebase. Вкладки и оформление остаются здесь.</p>'+methods+actionButton('dismiss','Продолжить без входа')
+  '<p>Продолжайте чтение на другом устройстве. После входа позиции и отметки сохраняются в Firebase. Вкладки и оформление остаются здесь.</p>'+methods+
+  '<p>В Яндексе регистрация и вход могут быть недоступны. Попробуйте открыть сайт в Firefox или Chrome.</p>'+
+  actionButton('dismiss','Продолжить без входа')
  return '<div class="accountPanel">'+body+'<small role="alert">'+esc(failure||warning.textContent)+'</small></div>'
 }
 function drawAccount(){
