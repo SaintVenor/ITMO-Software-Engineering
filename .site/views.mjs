@@ -59,7 +59,8 @@ export function library(pages,asset){
   const aliases=Object.fromEntries([...p.sections].filter(([key,id])=>key!==id))
   return {id,k,revision:p.revision,aliases:Object.keys(aliases).length?aliases:undefined,sem:p.course.sem.split(' ')[0],c:p.course.name,n:p.num,section:p.section,
    title:p.title,h:p.heading||p.title,toc,date,questions:p.questions,interactive:p.html,
-   src:asset(p.html?p.url:id+'.js')}
+   textbook:p.textbook||undefined,anchors:p.anchors,offline:p.textbook?id+'-offline.html':undefined,
+   src:asset(p.frame||(p.html?p.url:id+'.js'))}
  })
  return {entries,covers,profiles,notes,diagram:asset('mermaid.min.js')}
 }
@@ -68,7 +69,7 @@ export function render(asset,courses,course,page){
  const title=page?.title||course?.name||'Разработка ПО / Software Engineering'
  const route=page?page.url.slice(0,-5):course?'course-'+course.key:''
  const links=course?course.sections.flatMap(s=>s.items):courses
- const fallback=page?page.body:links.map(item=>`<p><a href="${item.url}">${esc(item.title||item.name)}</a></p>`).join('')
+ const fallback=page?.textbook?'<a href="'+page.frame+'">Открыть автономный учебник</a>':page?page.body:links.map(item=>`<p><a href="${item.url}">${esc(item.title||item.name)}</a></p>`).join('')
  return `<!doctype html><html lang="ru" id="top" data-dark="true"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · Конспекты ИТМО</title>

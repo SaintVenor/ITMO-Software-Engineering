@@ -25,6 +25,7 @@ function load(src){
  return pending.get(src)
 }
 const svg={
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
  cycle:'M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6',
  locate:'M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
  unfold:'M6 8l6-5 6 5M6 16l6 5 6-5',
@@ -38,11 +39,11 @@ const btn=(act,title,face=I(act))=>'<button type="button" data-act="'+act+'" ari
 function localReaderState(pages){
  const prefix='itmo:v3:'
  const layout={
-  progress:['pos','boxes','read','last','lastLecture'],
+  progress:['pos','boxes','ratings','read','last','lastLecture'],
   workspace:['tabs','open','sem','offsets'],
   device:['prefs','size','leading','dbFold']
  }
- const maps=new Set(['pos','boxes','read','open','offsets','prefs'])
+ const maps=new Set(['pos','boxes','ratings','read','open','offsets','prefs'])
  // null means Auth has not yet selected a profile. Never seed this
  // temporary view with guest marks or write its edits to the guest key.
  let owner=''
@@ -145,7 +146,7 @@ function localReaderState(pages){
   const {tabs,sem,size,leading,dbFold,lastLecture}=legacy
   const state={tabs,sem,size,leading,dbFold,lastLecture,last:legacy.last??oldId('last'),
    pos:{...legacy.pos},read:{...legacy.read},open:{...legacy.open},offsets:{...legacy.offsets},
-   boxes:{},prefs:{...legacy.prefs}}
+   boxes:{},ratings:{},prefs:{...legacy.prefs}}
   if(old('theme'))state.prefs.dark??=old('theme')==='dark'
   if(old('left'))state.prefs.noTree??=old('left')==='hide'
   if(old('right'))state.prefs.noToc??=old('right')==='hide'
@@ -164,7 +165,7 @@ function localReaderState(pages){
    if(part)folder(course+'-'+part,p.sem+p.k+p.section)
    const pixels=Number(old(p.id+'.html:scroll'))
    if(!(p.id in state.pos)&&pixels>0)state.pos[p.id]={pixels}
-   const ids=legacyQuestions[p.id]||p.questions||[]
+   const ids=p.textbook?[]:legacyQuestions[p.id]||p.questions||[]
    ids.forEach((id,i)=>{
     const value=old(p.id+'.html:check:'+i)
     const checked=legacy.boxes?.[p.id+i]??(value===null?undefined:value==='yes')
@@ -379,8 +380,9 @@ function selectUser(uid){
  waitingForPosition=!!uid&&!location.hash.includes("/")
  pos=mem.pos
  updateProgress(fields)
- if(P&&!P.interactive&&!restoring&&(!uid||waitingForPosition)){
-  restore(pos[P.id])
+ if(P&&(!P.interactive||P.textbook)&&!restoring&&(!uid||waitingForPosition)){
+  if(P.textbook)textbookFrame()?.applyPagesPosition(pos[P.id])
+  else restore(pos[P.id])
   savedScroll=R.scrollTop
  }
 }
@@ -394,10 +396,14 @@ async function startCloud(){
  starting=import(src.href).then(({connect})=>{
   cloud=connect({...remote,pages,select:selectUser,read:storage.read,
    accept:patch=>{
-    const apply=P&&Object.hasOwn(patch,'pos:'+P.id)&&!restoring&&savedScroll===R.scrollTop&&waitingForPosition
+    const apply=P&&Object.hasOwn(patch,'pos:'+P.id)&&!restoring&&
+     (P.textbook||savedScroll===R.scrollTop)&&waitingForPosition
     storage.accept(patch)
     refreshProgress()
-    if(apply){restore(pos[P.id]);savedScroll=R.scrollTop}
+    if(apply){
+     if(P.textbook)textbookFrame()?.applyPagesPosition(pos[P.id])
+     else {restore(pos[P.id]);savedScroll=R.scrollTop}
+    }
     waitingForPosition=false
    },
    status:(user,text)=>{
@@ -481,6 +487,7 @@ function anchorPos(){
 }
 let restoring=false,savedScroll=null
 function remember(){
+ if(P?.textbook){textbookFrame()?.flushPagesPosition();return}
  if(restoring||homeMode||!P||!$('article')||!R.clientWidth)return
  // Closing an idle tab must not roll back reading in a different tab.
  if(savedScroll===R.scrollTop)return
@@ -854,15 +861,77 @@ function drawScore(box){
 }
 function prepHeader(){
  const others=pages.filter(p=>p.k===P.k&&p.sem===P.sem&&p.section===P.section)
+ const prepTitle=p=>p.textbook?'Учебник':others.some(item=>item.textbook)?'Список':file(p)
  const last=tabs.at(-1)
- $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+(others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+file(p)+'</a>').join(''):'<strong>'+P.section+'</strong>')+'</div><div class="tools">'+btn('report','Сообщить об ошибке')+btn('search','Поиск по материалам · Ctrl K')+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
+ const download=P.textbook?'<a class="downloadBook" download="Теория вероятностей. Подготовка к экзамену.html" title="Скачать автономный учебник" aria-label="Скачать автономный учебник" href="'+P.offline+'">'+I('download')+'</a>':''
+ $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+(others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+prepTitle(p)+'</a>').join(''):'<strong>'+P.section+'</strong>')+'</div><div class="tools">'+btn('report','Сообщить об ошибке')+btn('search','Поиск по материалам · Ctrl K')+download+(last&&!P.textbook?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
 }
 function syncFrame(){
  const doc=$('iframe')?.contentDocument
  if(doc)doc.documentElement.dataset.theme=root.dataset.dark==='true'?'dark':'light'
 }
+function textbookFrame(){
+ const frame=$('iframe')
+ return frame?.contentDocument&&frame.contentWindow.pagesTextbook?frame.contentWindow:null
+}
+function textbookMarks(view,page){
+ if(!view)return
+ const ratings={}
+ for(const id of page.questions){
+  const key=page.id+':'+id,value=mem.ratings[key]
+  if(['know','retry','new'].includes(value))ratings[id]=value
+  else if(mem.boxes[key]===true)ratings[id]='know'
+ }
+ view.applyPagesMarks(ratings)
+}
+async function wireTextbook(frame,page,key,terms){
+ const view=frame.contentWindow
+ await view.pagesReady
+ if(!frame.isConnected||P!==page)return
+ const active=()=>frame.isConnected&&P===page
+ view.pagesTextbook={
+  changeMark(id,value){
+   if(!active()||!page.questions.includes(id)||!['know','retry','new'].includes(value))return
+   storage.refresh(mem)
+   mem.ratings[page.id+':'+id]=value
+   save()
+   textbookMarks(view,page)
+  },
+  type(size,leading){
+   if(!active())return
+   mem.size=size
+   mem.leading=leading
+   theme()
+   save()
+  },
+  navigate(id){
+   if(!active()||id&&!page.anchors.includes(id))return
+   const url=hash(page.id,id)
+   if(url!==location.hash)history.pushState(null,'',url)
+   waitingForPosition=false
+  },
+  changePosition(value){
+   if(!active()||value&&!page.anchors.includes(value.section))return
+   waitingForPosition=false
+   const previous=pos[page.id]
+   pos[page.id]=value
+   save()
+   if(previous?.section!==value?.section||previous?.open!==value?.open)cloud?.changed(true)
+  }
+ }
+ view.applyPagesType(mem.size||18,mem.leading||1.7)
+ textbookMarks(view,page)
+ if(key){
+  view.openPagesAnchor(key)
+  if(terms.length){
+   const section=frame.contentDocument.getElementById(key)
+   if(section)reveal(section.querySelector('h2')||section,terms)
+  }
+ }else view.applyPagesPosition(pos[page.id])
+}
 function wireFrame(frame,key,terms){
  const status=frame.previousElementSibling
+ const page=P
  const db=P.k==='db'
  function retry(message){
   status.classList.add('delayed')
@@ -871,18 +940,33 @@ function wireFrame(frame,key,terms){
  const slow=setTimeout(()=>{
   if(status.isConnected)retry('Материал загружается дольше обычного…<br>Если включён VPN, попробуйте отключить его — так материал может загрузиться быстрее.')
  },12000)
- frame.onload=()=>{
+ frame.onload=async()=>{
   const doc=frame.contentDocument
   if(!frame.isConnected||doc?.URL==='about:blank')return
   clearTimeout(slow)
-  if(!doc?.body||(db&&!doc.querySelector('#rail'))){
+  // Browsers may give each file:// document an opaque origin.
+  if(page.textbook&&!doc&&location.protocol==='file:'){
+   location.replace(page.offline+(key?'#'+key:''))
+   return
+  }
+  if(!doc?.body||(db&&!doc.querySelector('#rail'))||(page.textbook&&!frame.contentWindow.pagesReady)){
    retry('Не удалось открыть материал.')
    return
   }
   // Apply the active theme before allowing the embedded page to paint.
   syncFrame()
+  if(page.textbook){
+   try{await wireTextbook(frame,page,key,terms)}
+   catch(error){
+    console.error(error)
+    retry('Не удалось подключить учебник. <a href="'+page.offline+'">Открыть автономную версию</a>')
+    return
+   }
+  }
+  if(!frame.isConnected)return
   frame.style.visibility='visible'
   status.remove()
+  if(page.textbook)return
   if(!doc.querySelector('#rail'))return
   doc.addEventListener('keydown',e=>{
    if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();if(!D.open)search()}
@@ -987,8 +1071,9 @@ async function paint(preserve=false){
  R.innerHTML='<div id="line"></div>'+((P.interactive)?'<div class="frameStatus" role="status">'+I('book')+'Загружаем материал…</div><iframe style="visibility:hidden" title="'+esc(P.title)+'"></iframe>':'<article>'+title+P.body+pager+'</article>')
  if(P.interactive){
   const frame=$('iframe')
-  wireFrame(frame,k,terms)
-  frame.src=P.src
+  const key=P.textbook?(k==='top'?'ch1':P.anchors.find(anchor=>anchor===k)):k
+  wireFrame(frame,key,terms)
+  frame.src=P.src+(P.textbook?'&pages=1':'')
  }
  if(P.n)top()
  $$('article a').forEach(a=>{let url=a.getAttribute('href');if(a.closest('.pager')||!url||url.includes('://'))return;let [dest,key]=url.split('#');a.href=hash(dest.replace('.html','')||P.id,key||'top')})
@@ -1034,6 +1119,10 @@ function issueButton(){
 }
 // Match the reading position, even when the address still points to an earlier section.
 function reportTargets(p){
+ if(p.textbook)return {
+  items:p.parts.map(([id,title])=>[id,title]),
+  selected:pos[p.id]?.section?.replace(/^extra-(\d+)-\d+$/,'q$1')
+ }
  if(p.n){
   const active=heads.findLast(h=>h.getBoundingClientRect().top<=R.getBoundingClientRect().top+100)
   return {items:p.toc.map(h=>[h.id,h.title.replace(/\\#/g,'#')]),selected:active?.id}
@@ -1338,6 +1427,11 @@ document.addEventListener('click',e=>{
  }
 })
 document.onkeydown=e=>{
+ if(P?.textbook&&!D.open&&(e.ctrlKey||e.metaKey)&&e.code==='KeyK'){
+  e.preventDefault()
+  textbookFrame()?.openTextbookSearch()
+  return
+ }
  if(e.key==='Escape'){delete root.dataset.panel;if(D.open){e.preventDefault();D.close()}}
  if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();if(!D.open)search()}
 }
@@ -1358,6 +1452,7 @@ function refreshProgress(event){
 }
 function updateProgress(changed){
  if(!changed?.size)return
+ if(P?.textbook&&(changed.has('boxes')||changed.has('ratings')))textbookMarks(textbookFrame(),P)
  if(P&&changed.has('boxes')){
   for(const e of $$('.question input[data-question]')){
    e.checked=mem.boxes[P.id+':'+e.dataset.question]??e.defaultChecked

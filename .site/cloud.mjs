@@ -10,14 +10,21 @@ function portable(records,pages){
   if(extra.length||!record||!Number.isSafeInteger(record.updatedAt)||record.updatedAt<1)continue
   let value=record.value
   const p=pages.find(p=>p.id===id)
-  if(field==='boxes'){
+  if(field==='ratings'){
+   if(!p?.textbook||!p.questions.includes(q)||!['know','retry','new'].includes(value))continue
+  }else if(field==='boxes'){
    if(!q||!p?.questions?.includes(q)||typeof value!=='boolean')continue
   }else if(field==='pos'){
-   if(!p||p.interactive||q!==undefined)continue
+   if(!p||(p.interactive&&!p.textbook)||q!==undefined)continue
    if(value!==null){
     if(typeof value?.section!=='string'||!Number.isFinite(value.fraction))continue
     const {section,fraction,question,within}=value
+    if(p.textbook&&!p.anchors.includes(section))continue
     value={section,fraction:Math.max(0,Math.min(1,fraction))}
+    if(p.textbook){
+     value.open=record.value.open===true
+     value.top=record.value.top===true
+    }
     if(typeof question==='string'&&question.startsWith('question-')&&p.questions?.includes(question.slice(9))&&Number.isFinite(within)){
      value.question=question
      value.within=Math.max(0,Math.min(1,within))

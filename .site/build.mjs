@@ -45,6 +45,12 @@ function cp(s,k){
 }
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12)
 const list=planned?[...Object.keys(plan.notes),...plan.images]:execFileSync('git',['-C','..','ls-files','-z'],{encoding:'utf8'}).split('\0')
+const probabilityExam='3 Семестр/Теория вероятности/Экзамен/Теория вероятностей. Подготовка к экзамену.html'
+const previewExam=process.argv.includes('--preview-probability-exam')
+if(previewExam){
+ if(inspect||preview)throw Error('Для реестра используйте список публичных материалов')
+ if(!list.includes(probabilityExam))list.push(probabilityExam)
+}
 const names={'Базы данных':'db','Математический анализ':'math','ООП':'oop','Теория вероятности':'prob','Технологии ИИ':'ai'}
 // The section order is shared by the directory and the reader.
 const sections=[['Лекции','lectures',''],['Экзамен','exam','exam-'],['Рубежки','rk','rk-']]
@@ -72,14 +78,20 @@ for(const path of list.sort()){
  const item=locked.get(path)
  locked.delete(path)
  if(!preview&&!inspect&&!html&&!item)throw Error('Материал не зарегистрирован в ids.json: '+path)
- const id=item?.id??natural
+ const textbook=path===probabilityExam
+ const id=item?.id??(textbook?'3-prob-exam-textbook':natural)
  if(!item&&reserved.has(id))throw Error('ID уже закреплён в ids.json: '+id+' → '+path)
  const url=id+'.html'
  if(pages.some(p=>p.url===url))throw Error('Нужен уникальный адрес: '+path)
- const p={id,path,natural,sections:bindings(item?.sections),checks:bindings(item?.questions),name:title,course,url,html,section,num:num?.replace('-Л','–'),title:title.replace(/^Л[\d.]+(?:-Л\d+)?\.\s/,''),raw:(planned?plan.notes[path]:fs.readFileSync(source,'utf8')).replace(/^\uFEFF/,''),source}
+ // In the vault a Git filter converts private practice links for publication.
+ // Preview the exam against the indexed public Markdown, including downloads.
+ const publicText=previewExam&&!html?execFileSync('git',['-C','..','show',':'+path],{maxBuffer:16777216}):null
+ const p={id,path,natural,sections:bindings(item?.sections),checks:bindings(item?.questions),name:title,course,url,html,textbook,section,num:num?.replace('-Л','–'),title:title.replace(/^Л[\d.]+(?:-Л\d+)?\.\s/,''),raw:(planned?plan.notes[path]:publicText?.toString('utf8')??fs.readFileSync(source,'utf8')).replace(/^\uFEFF/,''),source}
  pages.push(p)
  course.sections.find(s=>s.name===section).items.push(p)
- if(html)cp(source,url)
+ if(textbook)cp(source,id+'-offline.html')
+ else if(html)cp(source,url)
+ else if(publicText)emit(url.replace('.html','.md'),publicText)
  else cp(source,url.replace('.html','.md'))
 }
 if(locked.size)throw Error('Обновите пути в ids.json: '+[...locked.keys()].join(', '))
@@ -157,6 +169,24 @@ function emitSite(){
   const data=p.raw.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)
   if(data)p.parts=JSON.parse(data[1]).cards.map(c=>['card-'+c.id,c.q,c.v?'question':'extra',c.n])
  }
+ for(const p of pages)if(p.textbook){
+  p.parts=[...p.raw.matchAll(/<section id="((?:ch|q)\d+)" data-n="(\d+)">[\s\S]*?<h2>(.*?)<\/h2>/gs)]
+   .map(([,id,n,title])=>[id,title.replace(/<[^>]*>/g,''),id.startsWith('q')?'question':'heading',id.startsWith('q')?Number(n):null])
+  p.questions=p.parts.filter(([, ,kind])=>kind==='question').map(([id])=>id)
+  p.anchors=p.parts.map(([id])=>id)
+  const expected=[...Array.from({length:12},(_,i)=>'ch'+(i+1)),...Array.from({length:50},(_,i)=>'q'+(i+1))]
+  if(expected.join()!==p.anchors.join())throw Error('Сверьте ID глав и билетов учебника')
+  // The downloaded file and the embedded reader share the same bytes.
+  const bank=JSON.parse(p.raw.match(/^const bankData=(.+)$/m)?.[1]||'{}')
+  const ids=Object.values(bank).flat().map(row=>row.id)
+  if(!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!/^extra-\d+-\d+$/.test(id)))
+   throw Error('Проверьте постоянные ID дополнительных вопросов')
+  p.questions.push(...ids)
+  p.anchors.push(...ids,...p.questions.filter(id=>id.startsWith('q')).map(id=>'bank-'+id.slice(1)),
+   ...[...p.raw.matchAll(/<h3 id="(ch\d+s\d+)"/g)].map(m=>m[1]),
+   ...Array.from({length:12},(_,i)=>'topic-'+(i+1)))
+  p.frame=p.id+'-offline.html'
+ }
  emit('search.js','window.catalog='+JSON.stringify(pages.map(p=>[p.title,p.course.name,p.url,p.parts||[],p.num?'Лекция '+p.num:p.section]))+';')
  // Keep stable paths for cached documents and revalidate changed assets in new ones.
  const assetsByName=new Map()
@@ -183,7 +213,7 @@ function emitSite(){
  emit('library.js','window.library='+JSON.stringify(data)+';')
  emit('index.html',render(asset,courses))
  for(const c of courses)emit(c.url,render(asset,courses,c))
- for(const p of pages)if(!p.html){
+ for(const p of pages)if(!p.html||p.textbook){
   const shell=render(asset,courses,p.course,p)
   emit(p.url,shell)
   // README links are derived from the current filename.
