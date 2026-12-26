@@ -43,7 +43,10 @@
 !/.site/app.js
 !/.site/art.mjs
 !/.site/build.mjs
+!/.site/cloud.mjs
 !/.site/convert.mjs
+!/.site/firebase-web.json
+!/.site/ids.json
 !/.site/mark.svg
 !/.site/package-lock.json
 !/.site/package.json

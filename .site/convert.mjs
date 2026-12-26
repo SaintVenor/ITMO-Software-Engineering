@@ -6,6 +6,55 @@ import {basename} from 'node:path'
 export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export const anchor=s=>s.toLowerCase().replace(/[^\p{L}\d]+/gu,'-').replace(/^-|-$/g,'')
 export const stats={math:0,images:0,code:0,diagrams:0}
+// Annotate Markdown tokens only after building the search index and assigning ids.
+const groups={__proto__:null,определение:'def',свойство:'def',свойства:'def',теорема:'thm',лемма:'thm',утверждение:'thm',следствие:'thm',доказательство:'proof',пример:'ex',замечание:'note'}
+const keyword=Object.keys(groups).join('|')
+const stem='(?:'+keyword+')(?:[ \\u00a0]+\\d+(?:\\.\\d+)*)?'
+const suffix='(?:[ \\u00a0]+\\([^()\\nΣ]{1,72}\\))?[.:]'
+const literal=new RegExp('^'+stem+suffix+'(?=\\s|$)','iu')
+const standalone=new RegExp('^'+stem+'$','iu')
+const named=/^(?:теорема|лемма|следствие|утверждение|пример|замечание|определение|свойство) [\p{L}\d ,–—-]{1,64}[.:]$/iu
+const extra=new RegExp('^'+suffix+'(?=\\s|$)','u')
+function tagLabels(tokens){
+ for(const [i,t] of tokens.entries()){
+  if(t.type!=='inline'||tokens[i-1]?.type!=='paragraph_open')continue
+  const kids=t.children
+  const a=kids.findIndex(x=>x.type!=='text'||x.content)
+  if(a<0)continue
+  const first=kids[a], strong=first.type==='strong_open'
+  if(strong&&kids[a+2]?.type!=='strong_close')continue
+  const text=kids[a+Number(strong)]
+  if(text?.type!=='text')continue
+  const word=text.content.match(/^\p{L}+/u)?.[0]
+  const key=groups[word?.toLowerCase()]
+  if(!key||strong&&(/Σ(?:TEX|REF)\d+Σ/.test(text.content)||(key==='ex'&&text.content.split(/\s+/).length>3)))continue
+  let end=a,tail=0
+  if(strong){
+   end=a+2
+   if(standalone.test(text.content)){
+    const after=kids[end+1]
+    if(after?.type!=='text')continue
+    tail=after.content.match(extra)?.[0].length
+    if(!tail)continue
+    end++
+   }else if(!named.test(text.content)&&text.content.match(literal)?.[0]!==text.content)continue
+  }else{
+   tail=text.content.match(literal)?.[0].length
+   if(!tail)continue
+  }
+  if(tail&&tail<kids[end].content.length){
+   const rest=new t.constructor('text','',0)
+   rest.content=kids[end].content.slice(tail)
+   kids[end].content=kids[end].content.slice(0,tail)
+   kids.splice(end+1,0,rest)
+  }
+  const open=new t.constructor('label_open','span',1)
+  open.attrSet('class','sem '+key)
+  kids.splice(end+1,0,new t.constructor('label_close','span',-1))
+  kids.splice(a,0,open)
+ }
+}
+
 export function convert(page,pages,assets){
  const md=new MarkdownIt({html:false,linkify:false})
  const titles=[], math=[], special=[]
@@ -40,7 +89,7 @@ export function convert(page,pages,assets){
     }else{
      const to=name?pages.find(p=>p.name===basename(name,'.md')&&p.course===page.course)||pages.find(p=>p.name===basename(name,'.md')):page
      if(!to)throw Error('Missing link '+name)
-     html=`<a href="${to===page?'':to.url}${section?'#'+anchor(section):''}">${esc(alias||name||section)}</a>`
+     html=`<a href="${to===page?'':to.url}${section?'#'+(to.sections?.get(anchor(section))??anchor(section)):''}">${esc(alias||name||section)}</a>`
     }
    }
    return 'ΣREF'+(special.push(html)-1)+'Σ'
@@ -49,12 +98,20 @@ export function convert(page,pages,assets){
  const simple=s=>s.replace(/ΣTEX(\d+)Σ/g,(_,i)=>math[i][0]).replace(/ΣREF(\d+)Σ/g,(_,i)=>special[i].replace(/<[^>]*>/g,'')).replace(/[*`]/g,'')
  const tokens=md.parse(text,{})
  const ids=new Set()
+ page.sectionKeys=new Set()
+ page.headingIds=[]
  for(const [i,t] of tokens.entries()){
   if(t.type==='heading_open'){
    const title=simple(tokens[i+1].content)
    const base=anchor(title)||'part';let id=base,n=1
    while(ids.has(id))id=base+'-'+(++n)
-   ids.add(id);t.attrSet('id',id)
+   ids.add(id)
+   if(t.tag==='h2'){
+    page.sectionKeys.add(id)
+    id=page.sections?.get(id)??id
+   }
+   page.headingIds.push(id)
+   t.attrSet('id',id)
    if(t.tag==='h2')titles.push({title,id})
   }
  }
@@ -77,6 +134,7 @@ export function convert(page,pages,assets){
   node.attrSet('id',id)
   page.parts.push([id,label,heading?'heading':'body'])
  }
+ if(page.section==='Лекции')tagLabels(tokens)
  md.renderer.rules.fence=(tokens,i)=>{
   const t=tokens[i],lang=t.info.split(/\s/)[0].toLowerCase()
   if(lang==='mermaid'){stats.diagrams++;return '<pre class="mermaid">'+esc(t.content)+'</pre>'}

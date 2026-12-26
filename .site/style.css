@@ -76,6 +76,18 @@ h1{font-size:clamp(30px,3vw,43px);line-height:1.12;margin:0;font-weight:735}
 h2{font-size:1.55em;margin:1.6em 0 .6em;font-weight:680}
 h3{font-size:1.2em;margin:1.6em 0 .6em}
 article p{margin:.85em 0}
+/* Lecture labels only. Keep the term and all following content in the reader palette. */
+article .sem,article .sem strong{font-weight:680}
+article .sem.def{color:#165fc2}
+article .sem.thm{color:#803cc5}
+article .sem.proof{color:#536880}
+article .sem.ex{color:#00786a}
+article .sem.note{color:#a05a00}
+[data-dark=true] article .sem.def{color:#80b8ff}
+[data-dark=true] article .sem.thm{color:#c4a0ff}
+[data-dark=true] article .sem.proof{color:#a4b9d1}
+[data-dark=true] article .sem.ex{color:#5edbc9}
+[data-dark=true] article .sem.note{color:#f3be6c}
 article a{color:var(--a);text-decoration:underline;text-underline-offset:.17em}
 article li{margin:.45em 0}
 article ol,article ul{padding-left:1.3em}
@@ -648,3 +660,16 @@ article [data-act=report] .ico{width:17px}
 .emptyDesk.outOfCats p{max-width:42ch;text-wrap:balance}
 .emptyDesk.outOfCats .proposeCat{height:42px;margin-top:0;background:var(--tint);color:var(--a);font-size:14px}
 .emptyDesk.outOfCats .proposeCat:hover{background:var(--a);color:var(--bg)}
+/* Optional reader account */
+header .tools button[data-act=account]{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--a);font-weight:600}
+[data-act=account] b{display:grid;place-items:center;border-radius:50%;background:var(--tint);color:var(--a);width:29px;height:29px;font-size:14px}
+#modal:has(.accountPanel){width:min(380px,94vw);padding:21px}
+.accountPanel{display:grid;gap:10px;padding-top:12px;overflow-wrap:anywhere}
+.accountPanel p,.accountPanel .connected{margin:0 0 5px;color:var(--sub);font-size:14px;line-height:1.55}
+.accountPanel button{display:block;width:100%;padding:12px;border:1px solid var(--edge);background:var(--soft);border-radius:11px;min-height:44px;font-weight:550}
+.accountPanel button:hover{background:var(--tint);color:var(--a)}
+.accountPanel button:is([data-act=logout],[data-act=dismiss]){background:transparent;color:var(--sub);border-color:transparent}
+.accountPanel small{color:var(--fg)}
+.accountPanel small:empty{display:none}
+@media(max-width:1050px){header [data-act=account] span{display:none}}
+@media(max-width:480px){html:has([data-act=account]) header .brand{min-width:0}html:has([data-act=account]) header .returnCourse{display:none}}

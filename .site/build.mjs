@@ -1,3 +1,5 @@
+import {render,library} from './views.mjs'
+import {createRequire} from 'node:module'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {basename,dirname,join,extname,resolve} from 'node:path'
@@ -5,17 +7,44 @@ import {fileURLToPath} from 'node:url'
 import {convert,stats,esc,anchor} from './convert.mjs'
 import {execFileSync} from 'node:child_process'
 process.chdir(dirname(fileURLToPath(import.meta.url)))
+// Published IDs are permanent. --ids prints current source keys for reviewing edits.
+const inspect=process.argv.includes('--ids')
+const preview=process.argv.includes('--next-ids')
+// During publication only the proposed public files may supply IDs.
+const planned=process.argv.includes('--plan')
+if(planned&&(!preview||inspect))throw Error('--plan требует --next-ids')
+const plan=planned?JSON.parse(fs.readFileSync(0,'utf8')):null
+const registry=inspect?[]:planned?plan.registry:JSON.parse(fs.readFileSync('ids.json','utf8'))
+const locked=new Map(), reserved=new Set()
+for(const item of registry){
+ if(!/^\d+-[a-z0-9]+-[a-z0-9.-]+$/.test(item.id)||reserved.has(item.id)||locked.has(item.path))
+  throw Error('Некорректный или повторный ID: '+item.id)
+ reserved.add(item.id)
+ locked.set(item.path,item)
+}
+function bindings(rows=[]){
+ const map=new Map(), ids=new Set()
+ for(const row of rows){
+  const [id,key]=typeof row==='string'?[row,row]:row
+  if(![id,key].every(x=>typeof x==='string'&&/^[\p{L}\d-]+$/u.test(x))||map.has(key)||ids.has(id))
+   throw Error('Некорректное или неоднозначное соответствие: '+row)
+  map.set(key,id)
+  ids.add(id)
+ }
+ return map
+}
 const dist='dist'
-fs.mkdirSync(dist,{recursive:true})
+if(!inspect&&!preview)fs.mkdirSync(dist,{recursive:true})
 const emit=(k,s)=>fs.writeFileSync(join(dist,k),s)
 function cp(s,k){
+ if(inspect||preview)return
  if(fs.statSync(s).isDirectory()){
   fs.mkdirSync(join(dist,k),{recursive:true})
   for(const name of fs.readdirSync(s))cp(join(s,name),join(k,name))
  }else fs.copyFileSync(s,join(dist,k))
 }
 const hash=s=>createHash('sha256').update(s).digest('hex').slice(0,12)
-const list=execFileSync('git',['-C','..','ls-files','-z'],{encoding:'utf8'}).split('\0')
+const list=planned?[...Object.keys(plan.notes),...plan.images]:execFileSync('git',['-C','..','ls-files','-z'],{encoding:'utf8'}).split('\0')
 const names={'Базы данных':'db','Математический анализ':'math','ООП':'oop','Теория вероятности':'prob','Технологии ИИ':'ai'}
 // The section order is shared by the directory and the reader.
 const sections=[['Лекции','lectures',''],['Экзамен','exam','exam-'],['Рубежки','rk','rk-']]
@@ -39,21 +68,28 @@ for(const path of list.sort()){
  const html=file.endsWith('.html'),title=basename(file,extname(file))
  const num=section==='Лекции'?title.match(/^Л([\d.]+(?:-Л\d+)?)\.\s/)?.[1]:null
  const rk=section==='Рубежки'?title.match(/^РК(\d+)\./)?.[1]:null
- const url=key+'-'+spec[2]+(num?.replace('Л','')||rk||hash(title))+'.html'
+ const natural=key+'-'+spec[2]+(num?.replace('Л','')||rk||hash(title))
+ const item=locked.get(path)
+ locked.delete(path)
+ if(!preview&&!inspect&&!html&&!item)throw Error('Материал не зарегистрирован в ids.json: '+path)
+ const id=item?.id??natural
+ if(!item&&reserved.has(id))throw Error('ID уже закреплён в ids.json: '+id+' → '+path)
+ const url=id+'.html'
  if(pages.some(p=>p.url===url))throw Error('Нужен уникальный адрес: '+path)
- const p={name:title,course,url,html,section,num:num?.replace('-Л','–'),title:title.replace(/^Л[\d.]+(?:-Л\d+)?\.\s/,''),raw:fs.readFileSync(source,'utf8').replace(/^\uFEFF/,''),source}
+ const p={id,path,natural,sections:bindings(item?.sections),checks:bindings(item?.questions),name:title,course,url,html,section,num:num?.replace('-Л','–'),title:title.replace(/^Л[\d.]+(?:-Л\d+)?\.\s/,''),raw:(planned?plan.notes[path]:fs.readFileSync(source,'utf8')).replace(/^\uFEFF/,''),source}
  pages.push(p)
  course.sections.find(s=>s.name===section).items.push(p)
  if(html)cp(source,url)
  else cp(source,url.replace('.html','.md'))
 }
+if(locked.size)throw Error('Обновите пути в ids.json: '+[...locked.keys()].join(', '))
 for(const c of courses)for(const section of c.sections){
  section.items.sort((a,b)=>a.name.localeCompare(b.name,'ru',{numeric:true}))
 }
 if(!pages.length)throw Error('Нет публичных заметок')
 // Reserve space for lazy SVGs before scrolling to a saved section.
 const sizes=new Map()
-for(const url of assets.values()){
+if(!inspect&&!preview)for(const url of assets.values()){
  if(!url.endsWith('.svg'))continue
  const svg=fs.readFileSync(join(dist,url),'utf8').match(/<svg\b[^>]*>/)?.[0]||''
  const box=svg.match(/viewBox=["']([^"']+)["']/)?.[1].split(/[\s,]+/).map(Number)
@@ -65,48 +101,97 @@ for(const p of pages)if(!p.html){
  convert(p,pages,assets)
  p.body=p.body.replace(/<img loading="lazy" src="([^"]+)"/g,(tag,url)=>tag+(sizes.get(url)||''))
  // Question identity excludes the displayed ordinal and surrounding whitespace.
- const seen=new Map()
+ const seen=new Map(),seenKeys=new Set()
  p.questions=[]
  p.body=p.body.replace(/<li class="question"><label><input ([^>]+)><span>(.*?)<\/span><\/label><\/li>/gs,
   (row,attrs,label)=>{
    const base=hash(label.replace(/^\s*\d+[.)]\s*/,'').replace(/\s+/g,' ').trim())
    const occurrence=(seen.get(base)||0)+1
    seen.set(base,occurrence)
-   const id=occurrence===1?base:base+'-'+occurrence
+   const key=occurrence===1?base:base+'-'+occurrence
+   seenKeys.add(key)
+   const id=p.checks.get(key)??key
    p.questions.push(id)
    p.parts.push(['question-'+id,label.replace(/<[^>]*>/g,''),'question'])
    return row.replace('<li ','<li id="question-'+id+'" ').replace('<input ','<input data-question="'+id+'" ')
   })
+ p.questionKeys=seenKeys
+ const headings=p.headingIds
+ const targets=[...headings,...p.questions.map(id=>'question-'+id)]
+ for(const [key,id] of p.sections){
+  if(key!==id&&targets.includes(key))throw Error('Неоднозначный якорь: '+key+' в '+p.path)
+ }
+ if(new Set(targets).size!==targets.length)throw Error('Повтор ID в '+p.path)
+ for(const [map,actual] of [[p.sections,p.sectionKeys],[p.checks,seenKeys]]){
+  if(!inspect&&!preview&&actual.size>map.size)throw Error('Новые ключи отсутствуют в ids.json: '+p.path)
+  for(const key of map.keys())if(!actual.has(key))throw Error('Исчез ключ '+key+' в '+p.path+'. Сверьте ids.json с node .site/build.mjs --ids')
+ }
+ p.revision=hash(p.body)
 }
-console.log(courses.length,pages.length,stats)
-import {render,library} from './views.mjs'
-for(const name of ['app.js','style.css','mark.svg'])cp(name,name)
-for(const family of ['onest','golos-text']){
- for(const subset of ['latin','cyrillic'])cp('node_modules/@fontsource-variable/'+family+'/files/'+family+'-'+subset+'-wght-normal.woff2',family+'-'+subset+'.woff2')
- cp('node_modules/@fontsource-variable/'+family+'/LICENSE',family+'-LICENSE.txt')
+if(inspect||preview){
+ // Keep previously assigned IDs when adding new pages or sections to the registry.
+ function keys(set,map){
+  // A reorder alone should produce no registry diff.
+  const result=Array.from(map,([key,id])=>key===id?key:[id,key])
+  for(const key of set)if(!map.has(key))result.push(key)
+  return result
+ }
+ const rows=pages.filter(p=>!p.html).map(p=>({
+  id:p.id,path:p.path,sections:keys(p.sectionKeys,p.sections),questions:keys(p.questionKeys,p.checks)
+ }))
+ console.log(JSON.stringify(rows,null,2))
+}else emitSite()
+
+function emitSite(){
+ console.log(courses.length,pages.length,stats)
+ for(const name of ['app.js','style.css','mark.svg'])cp(name,name)
+ for(const family of ['onest','golos-text']){
+  for(const subset of ['latin','cyrillic'])cp('node_modules/@fontsource-variable/'+family+'/files/'+family+'-'+subset+'-wght-normal.woff2',family+'-'+subset+'.woff2')
+  cp('node_modules/@fontsource-variable/'+family+'/LICENSE',family+'-LICENSE.txt')
+ }
+ cp('node_modules/katex/dist/katex.min.css','katex.min.css')
+ cp('node_modules/katex/dist/fonts','fonts')
+ cp('node_modules/mermaid/dist/mermaid.min.js','mermaid.min.js')
+ // Only public question titles from the standalone database reader belong in the index.
+ for(const p of pages)if(p.html&&p.course.kind==='db'){
+  const data=p.raw.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)
+  if(data)p.parts=JSON.parse(data[1]).cards.map(c=>['card-'+c.id,c.q,c.v?'question':'extra',c.n])
+ }
+ emit('search.js','window.catalog='+JSON.stringify(pages.map(p=>[p.title,p.course.name,p.url,p.parts||[],p.num?'Лекция '+p.num:p.section]))+';')
+ // Keep stable paths for cached documents and revalidate changed assets in new ones.
+ const assetsByName=new Map()
+ function asset(name){
+  if(!assetsByName.has(name))assetsByName.set(name,name+'?v='+hash(fs.readFileSync(join(dist,name))))
+  return assetsByName.get(name)
+ }
+ // Load rendered notes on demand. Keep the original HTML and Markdown URLs.
+ for(const p of pages)if(!p.html){
+  const id=p.url.slice(0,-5)
+  emit(id+'.js','window.noteBodies['+JSON.stringify(id)+']='+JSON.stringify(p.body)+';')
+ }
+ const data=library(pages,asset)
+ const emulator=process.argv.includes('--emulator')
+ const config=emulator?{projectId:'demo-itmo',apiKey:'demo-itmo',authDomain:'demo-itmo.firebaseapp.com',appId:'demo-itmo'}:
+  JSON.parse(fs.readFileSync('firebase-web.json','utf8'))
+ if(Object.keys(config).length){
+  if(!['apiKey','authDomain','projectId','appId'].every(k=>typeof config[k]==='string'&&config[k])||
+     Object.keys(config).some(k=>!['apiKey','authDomain','projectId','appId'].includes(k)))
+   throw Error('Проверьте публичные поля firebase-web.json')
+  createRequire(import.meta.url)('esbuild').buildSync({absWorkingDir:process.cwd(),entryPoints:['cloud.mjs'],bundle:true,minify:true,format:'esm',target:'es2022',outfile:join(dist,'cloud.js')})
+  data.cloud={config,emulator,src:asset('cloud.js')}
+ }
+ emit('library.js','window.library='+JSON.stringify(data)+';')
+ emit('index.html',render(asset,courses))
+ for(const c of courses)emit(c.url,render(asset,courses,c))
+ for(const p of pages)if(!p.html){
+  const shell=render(asset,courses,p.course,p)
+  emit(p.url,shell)
+  // README links are derived from the current filename.
+  if(p.natural!==p.id){
+   if(pages.some(other=>other.id===p.natural||other!==p&&other.natural===p.natural))
+    throw Error('Занятый адрес: '+p.natural)
+   emit(p.natural+'.html',shell)
+  }
+ }
+ emit('.nojekyll','')
 }
-cp('node_modules/katex/dist/katex.min.css','katex.min.css')
-cp('node_modules/katex/dist/fonts','fonts')
-cp('node_modules/mermaid/dist/mermaid.min.js','mermaid.min.js')
-// Only public question titles from the standalone database reader belong in the index.
-for(const p of pages)if(p.html&&p.course.kind==='db'){
- const data=p.raw.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)
- if(data)p.parts=JSON.parse(data[1]).cards.map(c=>['card-'+c.id,c.q,c.v?'question':'extra',c.n])
-}
-emit('search.js','window.catalog='+JSON.stringify(pages.map(p=>[p.title,p.course.name,p.url,p.parts||[],p.num?'Лекция '+p.num:p.section]))+';')
-// Keep stable paths for cached documents and revalidate changed assets in new ones.
-const assetsByName=new Map()
-function asset(name){
- if(!assetsByName.has(name))assetsByName.set(name,name+'?v='+hash(fs.readFileSync(join(dist,name))))
- return assetsByName.get(name)
-}
-// Load rendered notes on demand. Keep the original HTML and Markdown URLs.
-for(const p of pages)if(!p.html){
- const id=p.url.slice(0,-5)
- emit(id+'.js','window.noteBodies['+JSON.stringify(id)+']='+JSON.stringify(p.body)+';')
-}
-emit('library.js','window.library='+JSON.stringify(library(pages,asset))+';')
-emit('index.html',render(asset,courses))
-for(const c of courses)emit(c.url,render(asset,courses,c))
-for(const p of pages)if(!p.html)emit(p.url,render(asset,courses,p.course,p))
-emit('.nojekyll','')

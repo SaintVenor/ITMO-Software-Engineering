@@ -43,6 +43,9 @@ function localReaderState(pages){
   device:['prefs','size','leading','dbFold']
  }
  const maps=new Set(['pos','boxes','read','open','offsets','prefs'])
+ let owner=''
+ const progressKey=()=>prefix+'progress'+(owner?':'+owner:'')
+ const bucket=group=>group==='progress'?progressKey():prefix+group
  const previous=new Map()
  const get=key=>{try{return localStorage.getItem(key)}catch{return null}}
  const parse=key=>{try{return JSON.parse(get(key))}catch{return null}}
@@ -159,20 +162,24 @@ function localReaderState(pages){
    updates.get(group).set(key,{value,json})
   })
   for(const [group,changes] of updates){
-   const current=parse(prefix+group)
+   const current=parse(bucket(group))
    if(current?.version>3)continue
    const entries=current?.records||{}
-   for(const [key,{value}] of changes)entries[key]={value,updatedAt:Date.now()}
+   for(const [key,{value}] of changes){
+    const stamp=group==='progress'?entries[key]?.updatedAt:undefined
+    entries[key]={value,updatedAt:Math.max(Date.now(),Number.isSafeInteger(stamp)?stamp+1:0)}
+   }
    try{
-    localStorage.setItem(prefix+group,JSON.stringify({version:3,records:entries}))
+    localStorage.setItem(bucket(group),JSON.stringify({version:3,records:entries}))
     for(const [key,{json}] of changes)previous.set(key,json)
+    if(owner&&group==='progress')cloud?.changed([...changes.keys()].some(k=>!k.startsWith('pos:')))
    }catch{/* Browsing remains available with storage disabled. */}
   }
  }
  async function load(){
   const state=migrate()
   for(const [group,fields] of Object.entries(layout)){
-   const current=parse(prefix+group)
+   const current=parse(bucket(group))
    if(current?.version!==3)continue
    for(const [key,record] of Object.entries(current.records||{})){
     const [field,...rest]=key.split(':')
@@ -187,8 +194,175 @@ function localReaderState(pages){
   await save(state)
   return state
  }
- return {load,save}
+ // Two tabs may both read the same snapshot before either writes. Replay only
+ // records changed by the other writer, never its entire stale snapshot.
+ function refresh(state,event){
+  const key=progressKey()
+  if(event&&(event.key!==key||event.storageArea!==window.localStorage))return
+  const current=parse(key)
+  if(current?.version!==3||!current.records)return
+  const entries=current.records
+  let repair=false
+  if(event?.newValue){
+   let before,after
+   try{before=JSON.parse(event.oldValue);after=JSON.parse(event.newValue)}catch{return}
+   if(after?.version!==3)return
+   for(const [name,record] of Object.entries(after.records||{})){
+    if(!record||!Number.isSafeInteger(record.updatedAt)||!Object.hasOwn(record,'value'))continue
+    if(record.updatedAt===before?.records?.[name]?.updatedAt)continue
+    if(!layout.progress.includes(name.split(':')[0]))continue
+    if(!Object.hasOwn(entries,name)||record.updatedAt>entries[name]?.updatedAt){
+     entries[name]=record
+     repair=true
+    }
+   }
+  }
+  if(repair){
+   try{localStorage.setItem(key,JSON.stringify(current))}catch{/* Keep the in-memory copy. */}
+  }
+  const changed=new Set()
+  for(const [name,record] of Object.entries(entries)){
+   const [field,...parts]=name.split(':'),id=parts.join(':')
+   if(!layout.progress.includes(field)||!record||!Object.hasOwn(record,'value'))continue
+   if(maps.has(field)!==!!id||id==='__proto__')continue
+   const json=JSON.stringify(record.value)
+   if(previous.get(name)===json)continue
+   // Preserve a local edit that couldn't be persisted (e.g. quota exceeded).
+   const local=maps.has(field)?state[field][id]:state[field]
+   if(previous.get(name)!==JSON.stringify(local))continue
+   if(maps.has(field))state[field][id]=record.value
+   else state[field]=record.value
+   previous.set(name,json)
+   changed.add(field)
+  }
+  return changed
+ }
+ function read(guest=false){
+  const data=parse(guest?prefix+'progress':progressKey())
+  if(data&&data.version!==3)throw Error('Unsupported progress format')
+  return data?.records||{}
+ }
+ function select(state,uid){
+  const next=uid?remote.config.projectId+':'+uid:''
+  if(next===owner)return new Set()
+  owner=next
+  for(const name of previous.keys())if(layout.progress.includes(name.split(':')[0]))previous.delete(name)
+  for(const field of layout.progress)state[field]=maps.has(field)?{}:undefined
+  refresh(state)
+  return new Set(layout.progress)
+ }
+ function accept(patch){
+  if(!owner||!Object.keys(patch).length)return
+  const records=read()
+  for(const [key,record] of Object.entries(patch)){
+   if(!records[key]||record.updatedAt>=records[key].updatedAt)records[key]=record
+  }
+  localStorage.setItem(progressKey(),JSON.stringify({version:3,records}))
+ }
+ return {load,save,refresh,read,accept,select}
 }
+
+const actionButton=(id,label)=>btn(id,label,esc(label))
+// Firebase is loaded only on demand or to resume a previous sign-in.
+const remote=window.library.cloud
+const enabled=remote&&(/^https?:$/.test(location.protocol))&&
+ (remote.emulator?['127.0.0.1','localhost'].includes(location.hostname):location.protocol==='https:')
+const marker='itmo:v3:auth:'+remote?.config.projectId
+let account=null,cloud=null,starting,message='',failure='',pendingAuth=false
+function buttonAccount(){
+ if(!enabled)return ''
+ const name=account?.displayName||account?.email||'Аккаунт'
+ const icon=account?'<b>'+esc(Array.from(name)[0].toUpperCase())+'</b>':
+  '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 016-6h4a6 6 0 016 6v2"/></svg><span>Войти</span>'
+ return btn('account',account?name+' · '+message:'Войти',icon)
+}
+function accountView(){
+ const providers=account?.providerData.map(p=>p.providerId)||[]
+ const methods=[['google','Google'],['github','GitHub']].map(([id,name])=>{
+  if(providers.includes(id+'.com'))return '<div class="connected">✓ '+name+' подключён</div>'
+  return actionButton('login-'+id,(account?'Привязать ':'Войти через ')+name)
+ }).join('')
+ const body=account?
+  '<strong>'+esc(account.displayName||account.email||'Мой аккаунт')+'</strong><p role="status">'+esc(message)+'</p>'+methods+
+  actionButton('sync-now','Синхронизировать сейчас')+
+  (Object.keys(storage.read(true)).length?actionButton('import-guest','Перенести гостевой прогресс'):'')+
+  actionButton('logout','Выйти'):
+  '<p>Продолжайте чтение на другом устройстве. После входа позиции и отметки сохраняются в Firebase. Вкладки и оформление остаются здесь.</p>'+methods+actionButton('dismiss','Продолжить без входа')
+ return '<div class="accountPanel">'+body+'<small role="alert">'+esc(failure)+'</small></div>'
+}
+function drawAccount(){
+ const button=$('header [data-act=account]')
+ if(button)button.outerHTML=buttonAccount()
+ const panel=D.querySelector('.accountPanel')
+ if(!D.open||!panel)return
+ panel.outerHTML=accountView()
+ for(const b of D.querySelectorAll('.accountPanel button'))b.disabled=(pendingAuth||!cloud)&&b.dataset.act!=='dismiss'
+}
+function selectUser(uid){
+ clearTimeout(timer)
+ const fields=storage.select(mem,uid)
+ if(!fields.size)return
+ waitingForPosition=!!uid&&!location.hash.includes("/")
+ pos=mem.pos
+ updateProgress(fields)
+ if(P&&!P.interactive&&!restoring&&(!uid||waitingForPosition)){
+  restore(pos[P.id])
+  savedScroll=R.scrollTop
+ }
+}
+async function startCloud(){
+ if(!enabled||cloud)return
+ if(starting)return starting
+ try{localStorage.setItem(marker+':check','1');localStorage.removeItem(marker+':check')}
+ catch{failure='Для синхронизации нужен доступ к хранилищу браузера.';drawAccount();return}
+ starting=import('./'+remote.src).then(({connect})=>{
+  cloud=connect({...remote,pages,select:selectUser,read:storage.read,
+   accept:patch=>{
+    const apply=P&&Object.hasOwn(patch,'pos:'+P.id)&&!restoring&&savedScroll===R.scrollTop&&waitingForPosition
+    storage.accept(patch)
+    refreshProgress()
+    if(apply){restore(pos[P.id]);savedScroll=R.scrollTop}
+    waitingForPosition=false
+   },
+   status:(user,text)=>{
+    account=user
+    message=text
+    try{if(user)localStorage.setItem(marker,'1');else localStorage.removeItem(marker)}catch{}
+    drawAccount()
+   }
+  })
+ }).catch(()=>{failure='Не удалось подключиться. Чтение доступно без входа.'})
+ .finally(()=>{starting=null;drawAccount()})
+ return starting
+}
+async function accountAction(act){
+ if(act==='account'){
+  failure=''
+  dialog(accountView(),'Синхронизация')
+  drawAccount()
+  await startCloud()
+  return
+ }
+ if(!cloud||pendingAuth)return
+ failure=''
+ pendingAuth=true
+ drawAccount()
+ try{
+  if(act==='logout'){remember();await cloud.logout();D.close()}
+  if(act==='sync-now')cloud.retry()
+  if(act==='import-guest'&&confirm('Объединить гостевые отметки и позиции с аккаунтом? Для каждого пункта останется более свежее изменение.'))cloud.importGuest()
+  if(act.startsWith('login-'))await cloud.login(act.slice(6))
+ }catch(err){
+  failure=({
+   'auth/popup-closed-by-user':'Вход отменён.',
+   'auth/popup-blocked':'Разрешите всплывающие окна для входа.',
+   'auth/credential-already-in-use':'Этот способ входа уже связан с другим аккаунтом.',
+   'auth/account-exists-with-different-credential':'Войдите прежним способом и привяжите второй в меню аккаунта.',
+   'auth/unauthorized-domain':'Адрес сайта не разрешён в Firebase.'
+  })[err.code]||'Действие не выполнено. Проверьте подключение и повторите.'
+ }finally{pendingAuth=false;drawAccount()}
+}
+let waitingForPosition=false
 
 const storage=localReaderState(pages)
 const mem=await storage.load()
@@ -209,13 +383,23 @@ function anchorPos(){
  const end=heads[heads.indexOf(heading)+1]
  const y=start.getBoundingClientRect().top
  const bottom=end?.getBoundingClientRect().top??article.getBoundingClientRect().bottom
- return {section:heading?.id||'',fraction:(line-y)/Math.max(1,bottom-y),
+ const question=Array.from(block.querySelectorAll('li.question[id]')).find(el=>{
+  const r=el.getBoundingClientRect()
+  return r.top<=line&&r.bottom>line
+ })
+ return {revision:P.revision,question:question?.id,
+  within:question?(line-question.getBoundingClientRect().top)/Math.max(1,question.offsetHeight):undefined,
+  section:heading?.id||'',fraction:(line-y)/Math.max(1,bottom-y),
   block:list.indexOf(block),offset:(line-block.getBoundingClientRect().top)/Math.max(1,block.offsetHeight),
   width:article.clientWidth,height:article.offsetHeight}
 }
-let restoring=false
+let restoring=false,savedScroll=null
 function remember(){
  if(restoring||homeMode||!P||!$('article')||!R.clientWidth)return
+ // Closing an idle tab must not roll back reading in a different tab.
+ if(savedScroll===R.scrollTop)return
+ waitingForPosition=false
+ savedScroll=R.scrollTop
  pos[P.id]=anchorPos()
  save()
 }
@@ -230,7 +414,13 @@ function restore(a){
  if(a.pixels){R.scrollTop=a.pixels;return}
  const block=article.children[a.block],heading=heads.find(h=>h.id===a.section)
  const line=readingLine()
- if(block&&((a.width===article.clientWidth&&a.height===article.offsetHeight)||(a.section&&!heading))){
+ const question=a.question&&document.getElementById(a.question)
+ if(question&&article.contains(question)&&Number.isFinite(a.within)){
+  R.scrollTop+=question.getBoundingClientRect().top-line+a.within*question.offsetHeight
+  return
+ }
+ const unchanged=a.revision===P.revision&&a.width===article.clientWidth&&a.height===article.offsetHeight
+ if(block&&(unchanged||(!a.revision&&!heading))){
   R.scrollTop+=block.getBoundingClientRect().top-line+a.offset*block.offsetHeight
   return
  }
@@ -246,7 +436,7 @@ function theme(){
  root.classList.toggle('noTree',!!prefs.noTree);root.classList.toggle('noToc',!!prefs.noToc)
 }
 function header(){
- $('header').innerHTML='<div class="brand">'+btn('tree','Дерево предметов',panelIcon)+'<a class="word" href="'+homeLink()+'" title="Вернуться на главную"><i>'+I('mark')+'</i>ИТМО</a>'+(P?'<a class="returnCourse" href="#course-'+courseKey(P)+'">/ '+short(P)+'</a>':'')+'</div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по материалам</span><kbd>Ctrl K</kbd>')+'<div class="tools">'+btn('font','Настройки чтения','Аа')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+btn('toc','Содержание')+'</div>'
+ $('header').innerHTML='<div class="brand">'+btn('tree','Дерево предметов',panelIcon)+'<a class="word" href="'+homeLink()+'" title="Вернуться на главную"><i>'+I('mark')+'</i>ИТМО</a>'+(P?'<a class="returnCourse" href="#course-'+courseKey(P)+'">/ '+short(P)+'</a>':'')+'</div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по материалам</span><kbd>Ctrl K</kbd>')+'<div class="tools">'+btn('font','Настройки чтения','Аа')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+btn('toc','Содержание')+buttonAccount()+'</div>'
 }
 function applyType(){let at=anchorPos();theme();restore(at);save()}
 function settings(){
@@ -579,7 +769,7 @@ function drawScore(box){
 function prepHeader(){
  const others=pages.filter(p=>p.k===P.k&&p.sem===P.sem&&p.section===P.section)
  const last=tabs.at(-1)
- $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+(others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+file(p)+'</a>').join(''):'<strong>'+P.section+'</strong>')+'</div><div class="tools">'+btn('report','Сообщить об ошибке')+btn('search','Поиск по материалам · Ctrl K')+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+'</div>'
+ $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+(others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+file(p)+'</a>').join(''):'<strong>'+P.section+'</strong>')+'</div><div class="tools">'+btn('report','Сообщить об ошибке')+btn('search','Поиск по материалам · Ctrl K')+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
 }
 function syncFrame(){
  const doc=$('iframe')?.contentDocument
@@ -593,7 +783,7 @@ function wireFrame(frame,key,terms){
   status.innerHTML='<span role="status">'+message+'</span>'+btn('retryFrame','Повторить загрузку','Повторить загрузку')
  }
  const slow=setTimeout(()=>{
-  if(status.isConnected)retry('Материал загружается дольше обычного…')
+  if(status.isConnected)retry('Материал загружается дольше обычного…<br>Если включён VPN, попробуйте отключить его — так материал может загрузиться быстрее.')
  },12000)
  frame.onload=()=>{
   const doc=frame.contentDocument
@@ -635,7 +825,7 @@ function wireFrame(frame,key,terms){
 }
 
 function homeHeader(){
- $('header').innerHTML='<div class="brand"><a class="word" href="'+homeLink()+'"><i>'+I('mark')+'</i>ИТМО<span> / Конспекты</span></a></div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по конспектам</span><kbd>Ctrl K</kbd>')+'<div class="tools"><a href="https://github.com/saintvenor/ITMO-Software-Engineering" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3c-3.5 1-3.5-2-5-2.5M15 21v-3.5c0-1-.3-1.6-.8-2 3-.3 6-1.4 6-6a4.8 4.8 0 0 0-1.3-3.2c.2-1 .2-2-.2-3.2-1.4 0-2.9.9-3.7 1.4a12 12 0 0 0-6 0C8 3.9 6.7 3.2 5.3 3c-.4 1.3-.4 2.4-.2 3.3A4.8 4.8 0 0 0 3.8 9.5c0 4.6 3 5.7 6 6-.5.4-.8 1.1-.8 2"/></svg> GitHub</a>'+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+'</div>'
+ $('header').innerHTML='<div class="brand"><a class="word" href="'+homeLink()+'"><i>'+I('mark')+'</i>ИТМО<span> / Конспекты</span></a></div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по конспектам</span><kbd>Ctrl K</kbd>')+'<div class="tools"><a href="https://github.com/saintvenor/ITMO-Software-Engineering" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3c-3.5 1-3.5-2-5-2.5M15 21v-3.5c0-1-.3-1.6-.8-2 3-.3 6-1.4 6-6a4.8 4.8 0 0 0-1.3-3.2c.2-1 .2-2-.2-3.2-1.4 0-2.9.9-3.7 1.4a12 12 0 0 0-6 0C8 3.9 6.7 3.2 5.3 3c-.4 1.3-.4 2.4-.2 3.3A4.8 4.8 0 0 0 3.8 9.5c0 4.6 3 5.7 6 6-.5.4-.8 1.1-.8 2"/></svg> GitHub</a>'+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
 }
 function card(g){
  const p=g[0],k=courseKey(p)
@@ -740,13 +930,15 @@ async function paint(preserve=false){
  $$('.katex-display').forEach(mathEdges)
  restoring=false
  if(k&&!preserve){
-  const h=k==='top'?$('.title h1'):document.getElementById(decodeURIComponent(k))
+  const key=decodeURIComponent(k)
+  const h=k==='top'?$('.title h1'):document.getElementById(Object.hasOwn(P.aliases||{},key)?P.aliases[key]:key)
   if(h&&R.contains(h)){
    if(terms.length&&k!=='top')reveal(h,terms)
    else if(k==='top'&&terms.length){reveal(h,terms);R.scrollTop=0}
    else if(k!=='top')h.scrollIntoView({block:'start'})
-  }
+  }else restore(dest)
  }else restore(dest)
+ savedScroll=k&&!preserve?null:R.scrollTop
  progress()
 }
 const issueBase='https://github.com/SaintVenor/ITMO-Software-Engineering/issues/new'
@@ -1024,6 +1216,7 @@ function panel(side){
 }
 document.addEventListener('click',e=>{
  let a=e.target.closest('a'),act=e.target.closest('[data-act]')?.dataset.act
+ if(act&&['account','login-google','login-github','sync-now','import-guest','logout'].includes(act)){accountAction(act);return}
  if(a&&a.hash&&a.pathname===location.pathname&&!e.ctrlKey&&!e.metaKey){
  e.preventDefault();D.close();delete root.dataset.panel
  if(a.closest('.tab')&&a.hash===hash(P?.id))return; if(location.hash!==a.hash)location.hash=a.hash
@@ -1072,7 +1265,31 @@ R.onscroll=()=>{progress();clearTimeout(timer);timer=setTimeout(remember,180)}
 history.scrollRestoration='manual';window.onpagehide=()=>homeMode?cacheHome():remember()
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden)homeMode?cacheHome():remember()
+ else refreshProgress()
 })
+function refreshProgress(event){
+ updateProgress(storage.refresh(mem,event))
+}
+function updateProgress(changed){
+ if(!changed?.size)return
+ if(P&&changed.has('boxes')){
+  for(const e of $$('.question input[data-question]')){
+   e.checked=mem.boxes[P.id+':'+e.dataset.question]??e.defaultChecked
+  }
+ }
+ // Update links without moving the open article or rebuilding the reader.
+ if(homeMode&&(changed.has('last')||changed.has('read'))){
+  const group=sems.flatMap(groups).find(g=>'course-'+courseKey(g[0])===homeMode)
+  const fragment=document.createElement('template')
+  fragment.innerHTML=group?detail(group):front()
+  for(const selector of ['.mast','.begin','.lessons']){
+   const next=fragment.content.querySelector(selector)
+   if(next)H.querySelector(selector)?.replaceWith(next)
+  }
+ }
+}
+window.addEventListener('storage',event=>refreshProgress(event))
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshProgress()})
 window.onhashchange=()=>paint()
 window.onresize=()=>{delete root.dataset.panel;progress();$('.tab.on')?.scrollIntoView({block:'nearest',inline:'nearest'})}
 // Support shared lecture URLs and their original heading anchors.
@@ -1082,4 +1299,8 @@ if(route&&fragment!=='workspace'&&!by(fragment.split('/')[0])&&!/^(course|sem)-/
  history.replaceState(null,'','#'+route+(fragment?'/'+fragment:''))
 }else if(!fragment)history.replaceState(null,'',homeLink())
 await paint()
+if(enabled){
+ window.addEventListener('storage',e=>{if(e.key===marker&&e.newValue)startCloud()})
+ try{if(localStorage.getItem(marker))startCloud()}catch{}
+}
 })().catch(e=>{console.error(e);document.querySelector('main').innerText='Ошибка открытия: '+e.message})
