@@ -8,11 +8,8 @@ if(!document.body.hasAttribute('data-route')){
 }
 const {entries:pages,covers,notes,profiles,diagram}=window.library
 const by=id=>pages.find(p=>p.id===id)
-// Retain the old checklist and its progress for existing links.
 const textbook=by('3-prob-exam-textbook')
 const checklist=by('3-prob-exam-39d8c01e6107')
-const listed=pages.filter(p=>!textbook||p!==checklist)
-const mainMaterial=p=>textbook&&p&&p===checklist?textbook:p
 for(const [,,url,text] of window.catalog){
  const page=by(url.slice(0,-5))
  if(page)page.parts=text
@@ -551,7 +548,7 @@ function tree(revealActive=true){
  return '<details class="'+cls+'" data-key="'+key+'" '+(opened?'open':'')+'><summary>'+I('arrow')+name+'</summary>'+body+'</details>'
  }
  T.innerHTML=treeTools()+[...new Set(pages.map(p=>p.sem))].map(sem=>{
- const items=listed.filter(p=>p.sem===sem)
+ const items=pages.filter(p=>p.sem===sem)
  let rows=[...new Set(items.map(p=>p.c))].map(c=>{
  let group=items.filter(p=>p.c===c),k=group[0].k
  let body=[...new Set(group.map(p=>p.section))].map(s=>{
@@ -834,13 +831,13 @@ async function diagrams(version){
 const H=$('#home'),homeLink=()=> '#sem-'+(mem.sem||sems[0])
 let homeMode=''
 const offsets=mem.offsets??={},sems=[...new Set(pages.map(p=>p.sem))].sort((a,b)=>b-a)
-const groups=sem=>[...new Set(listed.filter(p=>p.sem===sem).map(p=>p.k))].map(k=>listed.filter(p=>p.sem===sem&&p.k===k))
+const groups=sem=>[...new Set(pages.filter(p=>p.sem===sem).map(p=>p.k))].map(k=>pages.filter(p=>p.sem===sem&&p.k===k))
 const types=g=>[...new Set(g.map(p=>p.section))],courseKey=p=>p.sem+'-'+p.k
 const plural=(n,a,b,c)=>n+' '+(n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c)
 const count=n=>plural(n,'материал','материала','материалов')
 function cacheHome(){offsets[homeMode]=H.scrollTop; save()}
 function resume(){
- let p=mainMaterial(by(mem.last))
+ let p=by(mem.last)
  return '<a class="resume" href="'+hash(p.id)+'">'+I('book')+'<strong>Продолжить</strong><span>'+short(p)+' · '+file(p)+'</span>'+I('arrow')+'</a>'
 }
 function row(p){
@@ -875,12 +872,12 @@ function prepHeader(){
 function bookTools(view,page){
  const doc=view.document,tools=doc.getElementById('readingTools')
  const back=doc.createElement('a')
- back.href=location.href.split('#')[0]+'#course-'+courseKey(page)
+ back.href=location.href.split('#')[0]+'#workspace'
  back.target='_top'
  back.className='courseBack'
- back.setAttribute('aria-label','К предмету')
- back.title='К предмету'
- back.innerHTML=I('arrow')+'<span>'+short(page)+'</span>'
+ back.setAttribute('aria-label','Открыть дерево материалов')
+ back.title='Открыть дерево материалов'
+ back.innerHTML='<i>'+I('mark')+'</i><span>ИТМО</span>'
  const fit=()=>view.innerWidth<=760?tools.prepend(back):doc.getElementById('tabs').before(back)
  fit()
  view.matchMedia('(max-width:760px)').addEventListener('change',fit)
@@ -1039,7 +1036,7 @@ function front(){
  return '<div class="mast"><h1>Разработка ПО <span>/ Software Engineering</span></h1>'+(by(mem.last)?resume():'')+'</div><div class="courseTop"><h2>'+mem.sem+' семестр</h2>'+picker+'</div>'+groups(mem.sem).map(card).join('')
 }
 function detail(g){
- const p=g[0],k=courseKey(p),[,description]=notes[k]||[],last=mainMaterial(by(mem.read?.[k]))
+ const p=g[0],k=courseKey(p),[,description]=notes[k]||[],last=by(mem.read?.[k])
  const sections=types(g).map(name=>{
   const docs=g.filter(x=>x.section===name)
   return '<section><h2>'+name+' <small>'+docs.length+'</small></h2>'+docs.map(row).join('')+'</section>'
@@ -1075,7 +1072,21 @@ async function paint(preserve=false){
  CSS.highlights?.delete('found')
  clearTimeout(timer);remember();delete root.dataset.panel;D.close()
  if(homeMode)cacheHome()
- if(id==='workspace'){emptyDesk();return}
+ if(id==='workspace'){
+  const source=P?.textbook?P:null
+  if(source){
+   const open=mem.open??={}
+   open[source.sem]=open[source.sem+source.k]=open[source.sem+source.k+source.section]=true
+   if(!mobile())prefs.noTree=false
+   save()
+  }
+  emptyDesk()
+  if(source){
+   if(mobile())root.dataset.panel='tree'
+   T.querySelector('a[href="'+hash(source.id)+'"]')?.scrollIntoView({block:'nearest'})
+  }
+  return
+ }
  delete root.dataset.empty
  const target=by(id)
  if(!target){showHome(id);return}
@@ -1218,7 +1229,7 @@ const aliases={тв:'prob',теорвер:'prob',тервер:'prob',бд:'db',d
 const examples=['тв л03','матан стокс','ооп solid','бд рк2']
 let index,chosen
 function prepareIndex(){
- return listed.map(p=>({
+ return pages.map(p=>({
   p,title:normalize(p.title),course:normalize(p.c),
   parts:p.parts.map(([id,label,kind,n])=>({id,label,kind,number:n??Number(label.match(/^([0-9]+)[.)]/)?.[1]),text:normalize(label)}))
  }))
