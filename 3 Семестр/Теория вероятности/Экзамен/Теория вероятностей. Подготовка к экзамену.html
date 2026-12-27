@@ -360,10 +360,10 @@ body:is([data-mode=tickets],[data-mode=practice]) #railWrap{display:none}
 .deck{padding-top:35px}
 .deck h1{font:700 clamp(26px,3vw,38px)/1.16 var(--ui);letter-spacing:-.04em;margin:8px 0 0;color:var(--ink)}
 .deck h1 small{font-size:.54em;vertical-align:middle;color:var(--dim);font-weight:500;letter-spacing:0}
-.topicTitle,.groupTitle{font:640 1.07em/1.35 var(--ui);letter-spacing:-.02em;color:var(--ink);margin:32px 0 14px}
-.topicTitle svg{width:32px;height:29px;flex:none;color:var(--blue);stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.topicTitle,.groupTitle{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;overflow-wrap:anywhere;font:680 1.36em/1.25 var(--ui);letter-spacing:-.02em;color:var(--ink);margin:32px 0 14px}
+.topicTitle svg,.groupTitle svg{width:1.65em;height:1.56em;color:var(--blue);stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .topicTitle small,.groupTitle a,.filters button,.collapse{margin-left:auto;white-space:nowrap;letter-spacing:0;font:580 13px var(--ui);color:var(--dim)}
-.groupTitle{font-size:1em}.groupTitle a{color:var(--blue)}
+.groupTitle a{color:var(--blue)}
 .deck section{padding:0;margin:0 0 12px}
 .card{border:1px solid var(--line);border-radius:17px;background:color-mix(in srgb,var(--paper) 48%,var(--bg));box-shadow:0 2px 6px #10192d06}
 .card[data-mark=know]{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
@@ -426,7 +426,7 @@ mark,::highlight(found){background:#e8bc4855;color:inherit}
  #tabs button{padding:0 9px;font-size:13px}.studyTools{padding:0;border:0}.opts button{padding-inline:7px}
 }
 @media(max-width:600px){
- .deck{padding-top:23px}.topicTitle,.groupTitle{font-size:.95em;flex-wrap:wrap;margin-top:24px}.groupTitle a{margin:0}
+ .deck{padding-top:23px}.topicTitle,.groupTitle{font-size:1.18em;gap:5px 9px;margin-top:24px}.groupTitle{grid-template-columns:auto minmax(0,1fr)}.groupTitle a{grid-column:2;justify-self:start;margin:0}
  .card>summary{padding:14px}.cardTop{gap:8px}.actions{margin:12px 0 0}.actions button{padding:8px 9px}
  .answer{padding:0 14px 16px}.actions small{font-size:11px}
  #finder{margin:2dvh auto auto;padding-inline:12px}#scopes button{padding:7px;font-size:12px}
@@ -5137,11 +5137,15 @@ const ticketTopics=[
  [46,47,'Характеристические функции',6],
  [48,50,'Предельные теоремы',7]
 ]
+function topicHeading(cls,title,symbol){
+ const head=element('div',cls)
+ head.innerHTML='<svg viewBox="0 0 36 34" aria-hidden="true">'+groups[symbol][2]+'</svg>'
+ head.append(element('span','',title))
+ return head
+}
 for(const [i,[first,last,name,symbol]] of ticketTopics.entries()){
- const icon=groups[symbol][2]
- const group=element('div','topic'),head=element('div','topicTitle',name)
+ const group=element('div','topic'),head=topicHeading('topicTitle',name,symbol)
  group.id='topic-'+(i+1)
- head.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 36 34" aria-hidden="true">'+icon+'</svg>')
  head.append(element('small'))
  group.append(head)
  topics.push(group)
@@ -5159,7 +5163,8 @@ for(const [i,[first,last,name,symbol]] of ticketTopics.entries()){
 }
 for(const s of exams){
  const n=s.dataset.n,title=s.querySelector('h2').textContent
- const group=element('div','topic'),head=element('div','groupTitle','Билет '+pad(n)+'. '+title)
+ const [,,,symbol]=ticketTopics.find(([first,last])=>n>=first&&n<=last)
+ const group=element('div','topic'),head=topicHeading('groupTitle','Билет '+pad(n)+'. '+title,symbol)
  group.id='bank-'+n
  head.append(anchor(s.id,'К билету →'))
  group.append(head)
