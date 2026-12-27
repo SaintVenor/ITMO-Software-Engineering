@@ -8,6 +8,11 @@ if(!document.body.hasAttribute('data-route')){
 }
 const {entries:pages,covers,notes,profiles,diagram}=window.library
 const by=id=>pages.find(p=>p.id===id)
+// Retain the old checklist and its progress for existing links.
+const textbook=by('3-prob-exam-textbook')
+const checklist=by('3-prob-exam-39d8c01e6107')
+const listed=pages.filter(p=>!textbook||p!==checklist)
+const mainMaterial=p=>textbook&&p&&p===checklist?textbook:p
 for(const [,,url,text] of window.catalog){
  const page=by(url.slice(0,-5))
  if(page)page.parts=text
@@ -362,7 +367,7 @@ function accountView(){
  return '<div class="accountPanel">'+body+'<small role="alert">'+esc(failure||warning.textContent)+'</small></div>'
 }
 function drawAccount(){
- const button=$('header [data-act=account]')
+ const button=P?.textbook?textbookFrame()?.document.querySelector('header [data-act=account]'):$('header [data-act=account]')
  if(button)button.outerHTML=buttonAccount()
  const panel=D.querySelector('.accountPanel')
  if(!D.open||!panel)return
@@ -546,7 +551,7 @@ function tree(revealActive=true){
  return '<details class="'+cls+'" data-key="'+key+'" '+(opened?'open':'')+'><summary>'+I('arrow')+name+'</summary>'+body+'</details>'
  }
  T.innerHTML=treeTools()+[...new Set(pages.map(p=>p.sem))].map(sem=>{
- const items=pages.filter(p=>p.sem===sem)
+ const items=listed.filter(p=>p.sem===sem)
  let rows=[...new Set(items.map(p=>p.c))].map(c=>{
  let group=items.filter(p=>p.c===c),k=group[0].k
  let body=[...new Set(group.map(p=>p.section))].map(s=>{
@@ -829,13 +834,13 @@ async function diagrams(version){
 const H=$('#home'),homeLink=()=> '#sem-'+(mem.sem||sems[0])
 let homeMode=''
 const offsets=mem.offsets??={},sems=[...new Set(pages.map(p=>p.sem))].sort((a,b)=>b-a)
-const groups=sem=>[...new Set(pages.filter(p=>p.sem===sem).map(p=>p.k))].map(k=>pages.filter(p=>p.sem===sem&&p.k===k))
+const groups=sem=>[...new Set(listed.filter(p=>p.sem===sem).map(p=>p.k))].map(k=>listed.filter(p=>p.sem===sem&&p.k===k))
 const types=g=>[...new Set(g.map(p=>p.section))],courseKey=p=>p.sem+'-'+p.k
 const plural=(n,a,b,c)=>n+' '+(n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c)
 const count=n=>plural(n,'материал','материала','материалов')
 function cacheHome(){offsets[homeMode]=H.scrollTop; save()}
 function resume(){
- let p=by(mem.last)
+ let p=mainMaterial(by(mem.last))
  return '<a class="resume" href="'+hash(p.id)+'">'+I('book')+'<strong>Продолжить</strong><span>'+short(p)+' · '+file(p)+'</span>'+I('arrow')+'</a>'
 }
 function row(p){
@@ -860,11 +865,33 @@ function drawScore(box){
  box.innerHTML='<section>'+meter('Оценка автора',Number(d.Оценка))+'</section><section>'+meter('Сложность курса',Number(d.Сложность))+'<small>'+note+'</small></section>'
 }
 function prepHeader(){
+ if(P.textbook){$('header').replaceChildren();return}
  const others=pages.filter(p=>p.k===P.k&&p.sem===P.sem&&p.section===P.section)
- const prepTitle=p=>p.textbook?'Учебник':others.some(item=>item.textbook)?'Список':file(p)
  const last=tabs.at(-1)
- const download=P.textbook?'<a class="downloadBook" download="Теория вероятностей. Подготовка к экзамену.html" title="Скачать автономный учебник" aria-label="Скачать автономный учебник" href="'+P.offline+'">'+I('download')+'</a>':''
- $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+(others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+prepTitle(p)+'</a>').join(''):'<strong>'+P.section+'</strong>')+'</div><div class="tools">'+btn('report','Сообщить об ошибке')+btn('search','Поиск по материалам · Ctrl K')+download+(last&&!P.textbook?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
+ const nav=P===checklist&&textbook?'<a href="'+hash(textbook.id)+'">К учебнику</a>':
+  others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+file(p)+'</a>').join(''):'<strong>'+P.section+'</strong>'
+ $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+nav+'</div><div class="tools">'+btn('report','Сообщить об ошибке')+btn('search','Поиск по материалам · Ctrl K')+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
+}
+function bookTools(view,page){
+ const doc=view.document,tools=doc.getElementById('readingTools')
+ const back=doc.createElement('a')
+ back.href=location.href.split('#')[0]+'#course-'+courseKey(page)
+ back.target='_top'
+ back.className='courseBack'
+ back.setAttribute('aria-label','К предмету')
+ back.title='К предмету'
+ back.innerHTML=I('arrow')+'<span>'+short(page)+'</span>'
+ const fit=()=>view.innerWidth<=760?tools.prepend(back):doc.getElementById('tabs').before(back)
+ fit()
+ view.matchMedia('(max-width:760px)').addEventListener('change',fit)
+ tools.insertAdjacentHTML('beforeend',btn('report','Сообщить об ошибке')+
+  '<a download="Теория вероятностей. Подготовка к экзамену.html" title="Скачать учебник" aria-label="Скачать учебник" href="'+page.offline+'">'+I('download')+'</a>'+buttonAccount())
+ tools.addEventListener('click',e=>{
+  if(textbookFrame()!==view)return
+  const act=e.target.closest('[data-act]')?.dataset.act
+  if(act==='report')feedback(false)
+  if(act==='account')accountAction(act)
+ })
 }
 function syncFrame(){
  const doc=$('iframe')?.contentDocument
@@ -897,6 +924,11 @@ async function wireTextbook(frame,page,key,terms){
    save()
    textbookMarks(view,page)
   },
+  theme(){
+   if(!active())return
+   prefs.dark=root.dataset.dark!=='true'
+   save();theme();syncFrame()
+  },
   type(size,leading){
    if(!active())return
    mem.size=size
@@ -919,6 +951,7 @@ async function wireTextbook(frame,page,key,terms){
    if(previous?.section!==value?.section||previous?.open!==value?.open)cloud?.changed(true)
   }
  }
+ bookTools(view,page)
  view.applyPagesType(mem.size||18,mem.leading||1.7)
  textbookMarks(view,page)
  if(key){
@@ -1006,7 +1039,7 @@ function front(){
  return '<div class="mast"><h1>Разработка ПО <span>/ Software Engineering</span></h1>'+(by(mem.last)?resume():'')+'</div><div class="courseTop"><h2>'+mem.sem+' семестр</h2>'+picker+'</div>'+groups(mem.sem).map(card).join('')
 }
 function detail(g){
- const p=g[0],k=courseKey(p),[,description]=notes[k]||[],last=by(mem.read?.[k])
+ const p=g[0],k=courseKey(p),[,description]=notes[k]||[],last=mainMaterial(by(mem.read?.[k]))
  const sections=types(g).map(name=>{
   const docs=g.filter(x=>x.section===name)
   return '<section><h2>'+name+' <small>'+docs.length+'</small></h2>'+docs.map(row).join('')+'</section>'
@@ -1059,7 +1092,7 @@ async function paint(preserve=false){
  homeMode='';delete root.dataset.home;H.innerHTML=''
  const reloaded=seq===1&&mem.lastLecture===id&&performance.getEntriesByType('navigation')[0]?.type==='reload'
  P=by(id);mem.sem=P.sem;mem.last=P.id;(mem.read??={})[courseKey(P)]=P.id
- if(!P.n)root.dataset.prep=P.k;else mem.lastLecture=P.id
+ if(!P.n)root.dataset.prep=P.textbook?'textbook':P.k;else mem.lastLecture=P.id
  theme();if(P.n)header();else prepHeader()
  if(P.n){closedSet=null;if(!tabs.includes(P.id))tabs.push(P.id)}
  save()
@@ -1185,7 +1218,7 @@ const aliases={тв:'prob',теорвер:'prob',тервер:'prob',бд:'db',d
 const examples=['тв л03','матан стокс','ооп solid','бд рк2']
 let index,chosen
 function prepareIndex(){
- return pages.map(p=>({
+ return listed.map(p=>({
   p,title:normalize(p.title),course:normalize(p.c),
   parts:p.parts.map(([id,label,kind,n])=>({id,label,kind,number:n??Number(label.match(/^([0-9]+)[.)]/)?.[1]),text:normalize(label)}))
  }))

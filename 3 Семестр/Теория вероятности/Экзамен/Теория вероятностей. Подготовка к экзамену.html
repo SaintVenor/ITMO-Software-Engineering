@@ -292,8 +292,8 @@ body #sidebar.revealing{display:flex}
  #mapBar{padding-bottom:6px}
  #mapKey{display:none}
 }
-:root{--ui:onest,Arial,sans-serif;--bg:#fff;--paper:#f5f7fa;--ink:#182131;--body:#243045;--blue:#215bd5;--tint:#e1ecff;--dim:#647286;--line:#e2e7ef;--amber:#a75a0a;--peach:#fff1dc;--bar:62px;--leading:1.7;--side:306px}
-:root[data-theme=dark]{--bg:#171c25;--paper:#10161f;--body:#dce4ef;--ink:#e5ebf4;--dim:#a3afc4;--blue:#89b5ff;--tint:#243753;--line:#2c3542;--amber:#ffc174;--peach:#433222}
+:root{--ui:onest,Arial,sans-serif;--bg:#fff;--paper:#f5f7fa;--ink:#182131;--body:#243045;--blue:#215bd5;--tint:#e1ecff;--dim:#647286;--line:#e2e7ef;--gold:#805500;--yellow:#ffcf54;--amber:#a75a0a;--peach:#fff1dc;--bar:62px;--leading:1.7;--side:306px}
+:root[data-theme=dark]{--bg:#171c25;--paper:#10161f;--body:#dce4ef;--ink:#e5ebf4;--dim:#a3afc4;--blue:#89b5ff;--tint:#243753;--line:#2c3542;--gold:#f3c957;--amber:#ffc174;--peach:#433222}
 body{overflow-anchor:none}
 header{padding:0 24px;gap:12px}
 #tabs{display:flex;align-items:center;gap:4px}
@@ -303,7 +303,7 @@ header{padding:0 24px;gap:12px}
 .opts #textsize{font-size:17px;font-weight:650}
 #panel,#rightPanel,body #hideSidebar{border:0!important;background:transparent!important;color:var(--dim)!important}
 header #panel:hover,header #rightPanel:hover,body #hideSidebar:hover{color:var(--blue)!important}
-[data-theme=dark] #theme svg+svg,[data-theme=light] #theme svg:first-child,[data-pages] #theme{display:none}
+[data-theme=dark] #theme svg+svg,[data-theme=light] #theme svg:first-child{display:none}
 .brand{font-size:16px;padding:21px 16px 21px 20px;gap:10px}
 .brand small{font-weight:500}.brand svg{width:37px}
 #hideSidebar{top:22px;right:9px}
@@ -364,8 +364,16 @@ section[id] .card h2,.card .prompt{font:610 1em/1.4 var(--ui);letter-spacing:-.0
 .actions{margin:11px 0 0 38px;gap:7px;flex-wrap:wrap;font:560 13px var(--ui)}
 .actions button,.filters button,.collapse{padding:7px 12px;border:1px solid var(--line);border-radius:10px;color:var(--dim);background:var(--bg)}
 .actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-button[data-rate=know]:is(:hover,[aria-pressed=true]){color:var(--green);background:var(--mint);border-color:var(--green)}
-button[data-rate=retry]:is(:hover,[aria-pressed=true]){color:var(--amber);background:var(--peach);border-color:var(--amber)}
+button[data-rate]{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 53%,var(--line));background:color-mix(in srgb,var(--yellow) 9%,var(--bg));transition:background .12s,color .12s}
+button[data-rate=know]{color:var(--green);border-color:color-mix(in srgb,var(--green) 53%,var(--line));background:color-mix(in srgb,var(--green) 9%,var(--bg))}
+button[data-rate=know][aria-pressed=true]{color:var(--green);background:var(--mint);border-color:var(--green)}
+button[data-rate=retry][aria-pressed=true]{color:var(--amber);background:var(--peach);border-color:var(--amber)}
+@media(hover:hover){
+ button[data-rate]:hover{background:var(--yellow);color:#322304;border-color:var(--yellow)}
+ button[data-rate=know]:hover{background:var(--green);border-color:var(--green);color:var(--bg)}
+}
+button[data-rate]:focus-visible{outline-color:var(--gold)}
+button[data-rate=know]:focus-visible{outline-color:var(--green)}
 .actions small{font-size:12px;color:var(--dim);margin-left:auto}
 .answer{padding:0 25px 20px}
 .answer:before{content:'';display:block;margin-bottom:1em;border-top:1px solid var(--line)}
@@ -403,13 +411,6 @@ mark,::highlight(found){background:#e8bc4855;color:inherit}
  #tabs button{padding:0 9px;font-size:13px}.studyTools{padding:0;border:0}.opts button{padding-inline:7px}
 }
 @media(max-width:600px){
- :root{--bar:100px}
- header{height:var(--bar);padding-bottom:44px!important}
- #tabs{position:absolute;inset:auto 12px 6px;justify-content:center}
- #tabs button{flex:1;font-size:14px;padding:0 4px}
- #tabs .icon{display:block;width:16px;height:16px}
- .opts{margin-left:auto;gap:4px}.opts button{min-width:35px}
- .opts #mini{width:auto}.opts #mini span{display:none}
  .deck{padding-top:23px}.topicTitle,.groupTitle{font-size:.95em;flex-wrap:wrap;margin-top:24px}.groupTitle a{margin:0}
  .card>summary{padding:14px}.cardTop{gap:8px}.actions{margin:12px 0 0}.actions button{padding:8px 9px}
  .answer{padding:0 14px 16px}.actions small{font-size:11px}
@@ -417,6 +418,54 @@ mark,::highlight(found){background:#e8bc4855;color:inherit}
 }
 @media(max-width:370px){#tabs .icon{display:none}.opts{gap:0}.opts button{min-width:30px;padding:4px}#study{margin-inline:10px;padding:10px}.counts{gap:7px}#scopes button{padding:6px 4px}}
 @media(max-height:610px){#study{margin-top:6px;padding:7px 12px}.summary,#ring,.sideLabel{display:none}.counts{margin:0}.rates{display:flex;justify-content:space-between}.rates button{font-size:11px;display:block;padding:3px}.rates b{display:block}.brand{padding-block:10px}.all{padding-block:9px}#sidebar #hideSidebar{top:12px}}
+#sidebar{overscroll-behavior:contain}
+#sidebar nav{min-height:0;overscroll-behavior-y:contain;scrollbar-color:var(--dim) transparent}
+#tickets .item span{min-width:39px;font-size:11.5px}
+body:is([data-mode=tickets],[data-mode=practice]) main{
+ --pad:clamp(24px,3vw,60px);
+ width:auto;max-width:none;margin:0 max(54px,var(--pad)) 0 var(--pad)
+}
+#more{display:none}
+#readingTools .ico{width:19px;height:19px;flex:none}
+#readingTools a,.courseBack{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;color:var(--dim);height:38px;padding-inline:9px}
+.courseBack .ico{width:17px;height:17px;transform:rotate(180deg)}
+#readingTools a:hover,.courseBack:hover{color:var(--blue);background:var(--tint);text-decoration:none}
+#readingTools [data-act=account] b{display:grid;place-items:center;background:var(--tint);color:var(--blue);width:28px;height:28px;border-radius:50%}
+#readingTools [data-act=account] span{display:none}
+@media(min-width:961px) and (max-width:1220px){
+ header{padding:0 12px;gap:4px}#tabs button{padding-inline:8px}
+ .courseBack span,.studyTools span,#tabs .icon{display:none}
+ #readingTools{gap:0}#readingTools button,#readingTools a{padding-inline:7px}
+}
+@media(max-width:960px){
+ .courseBack span{display:none}
+ header{gap:4px;padding-inline:13px}
+ #tabs button{padding-inline:8px}
+ #readingTools button,#readingTools a{padding-inline:6px}
+}
+@media(max-width:760px),(pointer:coarse){
+ body:is([data-mode=tickets],[data-mode=practice]) main{margin-inline:clamp(10px,3vw,26px)}
+}
+@media(max-width:760px){
+ :root{--bar:55px}
+ header{padding-inline:9px;gap:4px}
+ #panel{margin:0}
+ #tabs{flex:1;justify-content:center}
+ #tabs button{padding-inline:clamp(5px,2vw,14px);font-size:clamp(12px,3.55vw,14px);height:36px}
+ #more{display:flex;color:var(--dim)}
+ #more[aria-expanded=false]+#readingTools{display:none}
+ #readingTools{display:grid;position:fixed;inset:calc(var(--bar) + 4px) 8px auto auto;gap:2px;max-height:calc(100dvh - var(--bar) - 16px);overflow:auto;width:min(264px,94vw);padding:7px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #0003}
+ #readingTools .studyTools{display:contents}
+ #readingTools button,#readingTools a{display:flex;justify-content:start;padding:0 11px;gap:12px;width:100%;height:41px;font:550 14px var(--ui)}
+ #readingTools :is(button,a):after{content:attr(aria-label)}
+ #readingTools #mini:after{content:'Прогресс'}
+ #readingTools #mini span,#readingTools .studyTools span{display:none}
+ #readingTools [data-act=account]:after{content:'Аккаунт'}
+ #readingTools [data-act=account]:has(span):after{content:'Войти'}
+ #readingTools .courseBack span{display:none}
+ #readingTools .courseBack{order:-1}
+}
+@media(max-width:370px){header{padding-inline:5px;gap:0}#tabs{gap:0}#tabs button{padding-inline:5px}}
 @media print{.actions,.filters,.collapse,#railWrap{display:none}main{width:100%}.deck section{break-before:auto}}
 </style>
 </head>
@@ -470,7 +519,8 @@ mark,::highlight(found){background:#e8bc4855;color:inherit}
  <button data-tab="tickets" aria-pressed="false"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-tickets"/></svg>Билеты</button>
  <button data-tab="practice" aria-pressed="false" title="Дополнительные вопросы"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-bank"/></svg>Вопросы</button>
 </div>
-<div class="opts">
+<button id="more" aria-controls="readingTools" aria-expanded="false" title="Инструменты" aria-label="Инструменты"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+<div class="opts" id="readingTools">
 <button data-find title="Поиск по учебнику · Ctrl K" aria-label="Поиск по учебнику"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
 <div class="studyTools">
 <button id="openMap" aria-label="Карта знаний" title="Карта знаний" aria-haspopup="dialog"><svg viewBox="0 0 24 24" class="icon"><use href="#i-map"/></svg><span>Карта</span></button>
@@ -4779,6 +4829,13 @@ const small=matchMedia('(max-width:960px)'),body=document.body,query=by('query')
 const sections=all('article section'),chapters=sections.slice(0,12),exams=sections.slice(12),knowledgeMap=by('knowledgeMap')
 const normalize=s=>s.toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ').trim()
 function anchor(id,title){const a=document.createElement('a');a.href='#'+id;a.textContent=title;return a}
+function toolsMenu(open){
+ by('more').setAttribute('aria-expanded',String(open))
+}
+by('more').onclick=()=>toolsMenu(by('more').getAttribute('aria-expanded')!=='true')
+document.addEventListener('click',e=>{if(!e.target.closest('#more'))toolsMenu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toolsMenu(false)})
+document.addEventListener('focusin',e=>{if(!e.target.closest('#readingTools,#more'))toolsMenu(false)})
 const panel=by('panel')
 function panelState(){
  const open=small.matches?body.classList.contains('open'):!body.classList.contains('closed')
@@ -4800,6 +4857,19 @@ panel.onclick=()=>{setPanel(!panelState());if(panelState())by('hideSidebar').foc
 by('hideSidebar').onclick=()=>{setPanel(false);panel.focus({preventScroll:true})}
 const closeMenu=()=>{body.classList.remove('open');panelState()}
 by('shade').onclick=closeMenu;small.addEventListener('change',closeMenu)
+// Chrome may keep delivering a wheel gesture to its initial target across the divider.
+const sidebar=by('sidebar')
+document.addEventListener('wheel',e=>{
+ if(e.ctrlKey||e.shiftKey||!e.deltaY||!e.cancelable||document.querySelector('dialog[open]'))return
+ const rect=sidebar.getBoundingClientRect()
+ const overPanel=rect.width>0&&e.clientX>=rect.left&&e.clientX<rect.right
+ if(!overPanel&&!sidebar.contains(e.target))return
+ e.preventDefault()
+ const scroller=overPanel?by(tab):document.scrollingElement
+ if(!overPanel&&body.classList.contains('open'))return
+ const unit=e.deltaMode===1?18:e.deltaMode===2?scroller.clientHeight:1
+ scroller.scrollTop+=e.deltaY*unit
+},{capture:true,passive:false})
 function bindPanelDrag(edgeHandle,pull,direction,setOpen){
  const pane=edgeHandle.parentElement
  let drag=null,resetTimer
@@ -5036,7 +5106,23 @@ function addNav(mode,id,index,label){
  a.prepend(element('span','',pad(index)))
  by(mode).append(a)
 }
-for(const [i,[name,numbers,icon]] of groups.entries()){
+// The graph groups related concepts. The exam follows the original numbering.
+const ticketTopics=[
+ [1,6,'События и вероятность',0],
+ [7,9,'Независимость и условная вероятность',1],
+ [10,15,'Схемы испытаний',2],
+ [16,19,'Случайные величины и дискретные законы',4],
+ [20,22,'Функция распределения и плотность',8],
+ [23,27,'Непрерывные распределения',4],
+ [28,30,'Преобразования',9],
+ [31,36,'Сходимость, оценки и законы больших чисел',3],
+ [37,41,'Совместные законы и суммы',10],
+ [42,45,'Условное ожидание и зависимость',11],
+ [46,47,'Характеристические функции',6],
+ [48,50,'Предельные теоремы',7]
+]
+for(const [i,[first,last,name,symbol]] of ticketTopics.entries()){
+ const icon=groups[symbol][2]
  const group=element('div','topic'),head=element('div','topicTitle',name)
  group.id='topic-'+(i+1)
  head.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 36 34" aria-hidden="true">'+icon+'</svg>')
@@ -5044,8 +5130,8 @@ for(const [i,[name,numbers,icon]] of groups.entries()){
  group.append(head)
  topics.push(group)
  decks.tickets.append(group)
- addNav('tickets',group.id,i+1,name)
- for(const n of numbers){
+ addNav('tickets',group.id,pad(first)+'–'+pad(last),name)
+ for(let n=first;n<=last;n++){
   const s=by('q'+n),h=s.querySelector('h2'),answer=element('div','answer')
   oldChildren.set(s.id,[...s.children])
   const footer=s.querySelector('footer')
@@ -5108,8 +5194,8 @@ function displayProgress(){
  }
  for(const a of all('.related a,#contents a[href^="#q"]'))a.classList.toggle('mastered',learned.has(a.hash.slice(1)))
  for(const [i,g] of topics.entries()){
-  const nums=groups[i][1]
-  g.querySelector('small').textContent=nums.filter(n=>learned.has('q'+n)).length+' / '+nums.length
+  const [first,last]=ticketTopics[i]
+  g.querySelector('small').textContent=exams.slice(first-1,last).filter(s=>learned.has(s.id)).length+' / '+(last-first+1)
  }
  if(tab!=='theory'){
   const deck=decks[tab],bar=deck.querySelector('.filters')
@@ -5160,6 +5246,7 @@ by('mini').onclick=()=>setPanel(true)
 function switchTab(name){
  if(name!==tab)positions[tab]=capture()
  tab=name
+ body.dataset.mode=name
  filter=''
  for(const b of tabs.children){
   const on=b.dataset.tab===tab
@@ -5202,7 +5289,7 @@ function update(force=false){
   if(a){
    a.classList.add('active')
    const box=a.getBoundingClientRect(),r=nav.getBoundingClientRect()
-   if(box.top<r.top||box.bottom>r.bottom)nav.scrollTop+=box.top-r.top-50
+   if(!sidebar.matches(':hover')&&(box.top<r.top||box.bottom>r.bottom))nav.scrollTop+=box.top-r.top-50
   }
   rail.replaceChildren()
   const entries=tab==='theory'?[s,...s.querySelectorAll('h3')]:[...group.querySelectorAll('section:not([hidden])')]
@@ -5330,7 +5417,6 @@ function go(id,record=true,detail=null){
  if(mode!==tab||filter)switchTab(mode)
  const s=target.closest('section'),card=cards.get(s?.id)
  if(card){card.d.open=true;fitMath(card.d)}
- 
  if(detail?.closest('details.extra'))detail.closest('details.extra').open=true
  ;(detail||target).scrollIntoView({block:'start'})
  settled()
@@ -5363,6 +5449,7 @@ by('textsize').onclick=()=>by('types').showModal()
 for(const input of all('#types input'))input.oninput=()=>setType(+by('size').value,+by('leading').value)
 by('reset').onclick=()=>{setType(18,1.7);by('types').close()}
 by('theme').onclick=()=>{
+ if(embedded){window.pagesTextbook?.theme();return}
  const next=root.dataset.theme==='dark'?'light':'dark'
  root.dataset.theme=next
  set('theme',next)
