@@ -871,16 +871,11 @@ function prepHeader(){
 }
 function bookTools(view,page){
  const doc=view.document,tools=doc.getElementById('readingTools')
- const back=doc.createElement('a')
+ const back=doc.querySelector('#sidebar .brand')
  back.href=location.href.split('#')[0]+'#workspace'
  back.target='_top'
- back.className='courseBack'
- back.setAttribute('aria-label','Открыть дерево материалов')
+ back.setAttribute('aria-label','ИТМО · Открыть дерево материалов')
  back.title='Открыть дерево материалов'
- back.innerHTML='<i>'+I('mark')+'</i><span>ИТМО</span>'
- const fit=()=>view.innerWidth<=760?tools.prepend(back):doc.getElementById('tabs').before(back)
- fit()
- view.matchMedia('(max-width:760px)').addEventListener('change',fit)
  tools.insertAdjacentHTML('beforeend',btn('report','Сообщить об ошибке')+
   '<a download="Теория вероятностей. Подготовка к экзамену.html" title="Скачать учебник" aria-label="Скачать учебник" href="'+page.offline+'">'+I('download')+'</a>'+buttonAccount())
  tools.addEventListener('click',e=>{

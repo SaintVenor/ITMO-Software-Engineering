@@ -304,8 +304,9 @@ header{padding:0 24px;gap:12px}
 #panel,#rightPanel,body #hideSidebar{border:0!important;background:transparent!important;color:var(--dim)!important}
 header #panel:hover,header #rightPanel:hover,body #hideSidebar:hover{color:var(--blue)!important}
 [data-theme=dark] #theme svg+svg,[data-theme=light] #theme svg:first-child{display:none}
-.brand{font-size:16px;padding:21px 16px 21px 20px;gap:10px}
-.brand small{font-weight:500}.brand svg{width:37px}
+.brand{width:fit-content;font-size:17px;font-weight:800;letter-spacing:-.04em;padding:24px 16px 24px 20px;gap:9px}
+.brand i{display:grid;place-items:center;background:var(--blue);color:var(--bg);width:30px;height:30px;border-radius:9px}
+.brand svg{width:23px;height:23px}
 #hideSidebar{top:22px;right:9px}
 .search{justify-content:start;flex-shrink:0}.search kbd{margin-left:auto}
 #study{margin:17px 18px 4px;padding:14px 15px;border-radius:16px;background:var(--bg);border:1px solid var(--line);font-size:14px}
@@ -425,20 +426,16 @@ body:is([data-mode=tickets],[data-mode=practice]) main{
 }
 #more{display:none}
 #readingTools .ico{width:19px;height:19px;flex:none}
-#readingTools a,.courseBack{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;color:var(--dim);height:38px;padding-inline:9px}
-.courseBack{font-size:17px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
-.courseBack i{display:grid;place-items:center;background:var(--blue);color:var(--bg);width:30px;height:30px;border-radius:9px}
-.courseBack .ico{width:23px;height:23px}
-#readingTools a:hover,.courseBack:hover{color:var(--blue);background:var(--tint);text-decoration:none}
+#readingTools a{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;color:var(--dim);height:38px;padding-inline:9px}
+#readingTools a:hover{color:var(--blue);background:var(--tint);text-decoration:none}
 #readingTools [data-act=account] b{display:grid;place-items:center;background:var(--tint);color:var(--blue);width:28px;height:28px;border-radius:50%}
 #readingTools [data-act=account] span{display:none}
 @media(min-width:961px) and (max-width:1220px){
  header{padding:0 12px;gap:4px}#tabs button{padding-inline:8px}
- .courseBack span,.studyTools span,#tabs .icon{display:none}
+ .studyTools span,#tabs .icon{display:none}
  #readingTools{gap:0}#readingTools button,#readingTools a{padding-inline:7px}
 }
 @media(max-width:960px){
- .courseBack span{display:none}
  header{gap:4px;padding-inline:13px}
  #tabs button{padding-inline:8px}
  #readingTools button,#readingTools a{padding-inline:6px}
@@ -462,8 +459,6 @@ body:is([data-mode=tickets],[data-mode=practice]) main{
  #readingTools #mini span,#readingTools .studyTools span{display:none}
  #readingTools [data-act=account]:after{content:'Аккаунт'}
  #readingTools [data-act=account]:has(span):after{content:'Войти'}
- #readingTools .courseBack span{display:none}
- #readingTools .courseBack{order:-1}
 }
 @media(max-width:370px){header{padding-inline:5px;gap:0}#tabs{gap:0}#tabs button{padding-inline:5px}}
 @media print{.actions,.filters,.collapse,#railWrap{display:none}main{width:100%}.deck section{break-before:auto}}
@@ -491,8 +486,8 @@ body:is([data-mode=tickets],[data-mode=practice]) main{
 <aside id="sidebar">
 <div id="leftEdge" class="edge" aria-hidden="true"></div>
 <button id="hideSidebar" aria-controls="sidebar" title="Свернуть левую панель" aria-label="Свернуть левую панель"><svg viewBox="0 0 24 24" class="icon"><use href="#i-panel"/><path d="M17 9l-3 3 3 3"/></svg></button>
-<a class="brand" href="#contents"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#355fea"/><path d="M6 28C16 28 14 10 20 10S24 28 34 28" stroke="white" stroke-width="2.2" stroke-linecap="round"/><path d="M14 28v-5m6 5V15m6 13v-5" stroke="white" stroke-opacity=".7" stroke-width="1.6"/></svg>
-<span>Теория вероятностей<small>ИТМО · 3 семестр</small></span></a>
+<a class="brand" href="#contents" title="Оглавление" aria-label="ИТМО · Оглавление">
+<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4-8-4Zm0 5 8 4 8-4M4 17l8 4 8-4"/></svg></i>ИТМО</a>
 
 <button class="search" data-find><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-search"/></svg>Поиск по учебнику<kbd>Ctrl K</kbd></button>
 <div id="study">
