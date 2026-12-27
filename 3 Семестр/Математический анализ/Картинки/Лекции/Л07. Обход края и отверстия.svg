@@ -14,7 +14,7 @@ path[stroke]{stroke-width:2.2}</style>
 <path d="M509 39A100 100 0 0 0 389 39" stroke="var(--blue)" marker-end="url(#blue)" />
 <path d="M415.4 93.8A42 42 0 0 1 482.6 93.8" stroke="var(--red)" marker-end="url(#red)" />
 <path d="M482.6 144.2A42 42 0 0 1 415.4 144.2" stroke="var(--red)" marker-end="url(#red)" />
-<text x="463" y="68" fill="var(--blue)">L₁</text>
+<text x="529" y="47" fill="var(--blue)">L₁</text>
 <text x="503" y="124" fill="var(--red)">L₂</text>
-<text x="270" y="78" fill="var(--red)">n ↑</text>
+<text x="449" y="126" text-anchor="middle" fill="var(--text)" font-style="normal" font-size="15">вид сверху</text>
 </g></svg>

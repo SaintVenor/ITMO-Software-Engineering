@@ -36,8 +36,8 @@
   <circle cx="200" cy="261" r="3.5" fill="var(--cfb7185)"/>
   <circle cx="200" cy="120" r="3.5" fill="var(--cfb7185)"/>
 
-  <text x="248" y="99" font-size="14" font-style="italic" fill="var(--ce2e8f0)">y = φ₂(x)</text>
-  <text x="126" y="292" font-size="14" font-style="italic" fill="var(--ce2e8f0)">y = φ₁(x)</text>
+  <text x="248" y="99" font-size="14" font-style="italic" fill="var(--ce2e8f0)">y = v(x)</text>
+  <text x="126" y="292" font-size="14" font-style="italic" fill="var(--ce2e8f0)">y = u(x)</text>
   <text x="120" y="330" text-anchor="middle" font-size="14" font-style="italic" fill="var(--ce2e8f0)">a</text>
   <text x="280" y="330" text-anchor="middle" font-size="14" font-style="italic" fill="var(--ce2e8f0)">b</text>
   <text x="200" y="330" text-anchor="middle" font-size="14" font-style="italic" fill="var(--cfb7185)">x</text>
@@ -63,8 +63,8 @@
   <circle cx="487" cy="190" r="3.5" fill="var(--cfb7185)"/>
   <circle cx="607" cy="190" r="3.5" fill="var(--cfb7185)"/>
 
-  <text x="432" y="138" font-size="14" font-style="italic" fill="var(--ce2e8f0)">x = ψ₁(y)</text>
-  <text x="622" y="152" font-size="14" font-style="italic" fill="var(--ce2e8f0)">x = ψ₂(y)</text>
+  <text x="432" y="138" font-size="14" font-style="italic" fill="var(--ce2e8f0)">x = φ(y)</text>
+  <text x="622" y="152" font-size="14" font-style="italic" fill="var(--ce2e8f0)">x = ψ(y)</text>
   <text x="410" y="115" text-anchor="end" font-size="14" font-style="italic" fill="var(--ce2e8f0)">d</text>
   <text x="410" y="275" text-anchor="end" font-size="14" font-style="italic" fill="var(--ce2e8f0)">c</text>
   <text x="410" y="195" text-anchor="end" font-size="14" font-style="italic" fill="var(--cfb7185)">y</text>

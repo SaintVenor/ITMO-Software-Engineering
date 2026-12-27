@@ -22,6 +22,6 @@
 <text x="345" y="41" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">y</text>
 <text x="347" y="157" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">O</text>
 <text x="399" y="129" font-size="18" text-anchor="middle" font-style="italic" fill="var(--red)">½</text>
-<text x="462" y="161" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">1</text>
+<text x="453" y="161" font-size="18" text-anchor="middle" font-style="italic" fill="var(--text)">1</text>
 <text x="360" y="261" font-size="17" text-anchor="middle" font-style="italic" fill="var(--gold)">z = ½  ⇒  ρ = 1/√2</text>
 </svg>
