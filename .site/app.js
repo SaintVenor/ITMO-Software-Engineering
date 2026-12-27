@@ -871,11 +871,11 @@ function prepHeader(){
 }
 function bookTools(view,page){
  const doc=view.document,tools=doc.getElementById('readingTools')
- const back=doc.querySelector('#sidebar .brand')
- back.href=location.href.split('#')[0]+'#workspace'
- back.target='_top'
- back.setAttribute('aria-label','ИТМО · Открыть дерево материалов')
- back.title='Открыть дерево материалов'
+ const base=location.href.split('#')[0]
+ for(const [selector,route] of [['.itmoHome',homeLink()],['.itmoCourse','#course-'+courseKey(page)]]){
+  const link=doc.querySelector(selector)
+  if(link){link.href=base+route;link.target='_top'}
+ }
  tools.insertAdjacentHTML('beforeend',btn('report','Сообщить об ошибке')+
   '<a download="Теория вероятностей. Подготовка к экзамену.html" title="Скачать учебник" aria-label="Скачать учебник" href="'+page.offline+'">'+I('download')+'</a>'+buttonAccount())
  tools.addEventListener('click',e=>{

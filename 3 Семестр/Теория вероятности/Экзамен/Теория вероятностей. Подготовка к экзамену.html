@@ -304,10 +304,14 @@ header{padding:0 24px;gap:12px}
 #panel,#rightPanel,body #hideSidebar{border:0!important;background:transparent!important;color:var(--dim)!important}
 header #panel:hover,header #rightPanel:hover,body #hideSidebar:hover{color:var(--blue)!important}
 [data-theme=dark] #theme svg+svg,[data-theme=light] #theme svg:first-child{display:none}
-.brand{width:fit-content;font-size:17px;font-weight:800;letter-spacing:-.04em;padding:24px 16px 24px 20px;gap:9px}
+.brand{display:grid;grid-template-columns:auto auto auto;width:fit-content;padding:17px 0 16px 20px;gap:4px 8px;font-size:17px;letter-spacing:-.04em}
+.brand a{display:flex;align-items:center;gap:9px;color:inherit;min-height:30px}
+.brand .itmoCourse,.brand>span{font-size:15px;letter-spacing:-.02em;color:var(--dim);font-weight:550}
+.brand a:hover{color:var(--blue);text-decoration:none}
+.brand small{grid-column:1/-1;margin:0 0 0 39px;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
 .brand i{display:grid;place-items:center;background:var(--blue);color:var(--bg);width:30px;height:30px;border-radius:9px}
 .brand svg{width:23px;height:23px}
-#hideSidebar{top:22px;right:9px}
+#hideSidebar{top:15px;right:9px}
 .search{justify-content:start;flex-shrink:0}.search kbd{margin-left:auto}
 #study{margin:17px 18px 4px;padding:14px 15px;border-radius:16px;background:var(--bg);border:1px solid var(--line);font-size:14px}
 .summary,.counts,.rates button,.topicTitle,.groupTitle,.cardTop,.actions,.filters{display:flex;align-items:center;gap:10px}
@@ -486,8 +490,13 @@ body:is([data-mode=tickets],[data-mode=practice]) main{
 <aside id="sidebar">
 <div id="leftEdge" class="edge" aria-hidden="true"></div>
 <button id="hideSidebar" aria-controls="sidebar" title="Свернуть левую панель" aria-label="Свернуть левую панель"><svg viewBox="0 0 24 24" class="icon"><use href="#i-panel"/><path d="M17 9l-3 3 3 3"/></svg></button>
-<a class="brand" href="#contents" title="Оглавление" aria-label="ИТМО · Оглавление">
+<div class="brand">
+<a class="itmoHome" href="https://saintvenor.github.io/ITMO-Software-Engineering/" title="На главную">
 <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4-8-4Zm0 5 8 4 8-4M4 17l8 4 8-4"/></svg></i>ИТМО</a>
+<span aria-hidden="true">/</span>
+<a class="itmoCourse" href="https://saintvenor.github.io/ITMO-Software-Engineering/3-prob.html" title="К карточке предмета">Теорвер</a>
+<small>Экзамен</small>
+</div>
 
 <button class="search" data-find><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-search"/></svg>Поиск по учебнику<kbd>Ctrl K</kbd></button>
 <div id="study">
