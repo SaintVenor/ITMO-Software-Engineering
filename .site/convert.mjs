@@ -25,19 +25,21 @@ function tagLabels(tokens){
   if(strong&&kids[a+2]?.type!=='strong_close')continue
   const text=kids[a+Number(strong)]
   if(text?.type!=='text')continue
-  const word=text.content.match(/^\p{L}+/u)?.[0]
-  const key=groups[word?.toLowerCase()]
-  if(!key||strong&&(/Σ(?:TEX|REF)\d+Σ/.test(text.content)||(key==='ex'&&text.content.split(/\s+/).length>3)))continue
+  const captionText=strong?text.content.replace(/^\d+(?:\.\d+)*[.)]\s+/u,''):text.content
+  const word=captionText.match(/^\p{L}+/u)?.[0]
+  const caption=strong&&/^\p{L}[\p{L}\d ,–—-]{0,89}[.:]?$/u.test(captionText)
+  const key=groups[word?.toLowerCase()]||(caption&&(/пример[.:]?$/iu.test(text.content)?'ex':'def'))
+  if(!key||strong&&(/Σ(?:TEX|REF)\d+Σ/.test(text.content)))continue
   let end=a,tail=0
   if(strong){
    end=a+2
-   if(standalone.test(text.content)){
+   if(standalone.test(text.content)||caption&&!/[.:]$/.test(text.content)){
     const after=kids[end+1]
     if(after?.type!=='text')continue
     tail=after.content.match(extra)?.[0].length
     if(!tail)continue
     end++
-   }else if(!named.test(text.content)&&text.content.match(literal)?.[0]!==text.content)continue
+   }else if(!caption&&!named.test(text.content)&&text.content.match(literal)?.[0]!==text.content)continue
   }else{
    tail=text.content.match(literal)?.[0].length
    if(!tail)continue

@@ -31,7 +31,8 @@ const svg={
  unfold:'M6 8l6-5 6 5M6 16l6 5 6-5',
  report:'M5 21V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0',external:'M14 4h6v6M20 4L9 15M11 5H4v15h15v-7',
  undo:'M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2',
- tree:'M3 4h18v16H3z M10 4v16',toc:'M8 6h13M8 12h13M8 18h13M3 6h.4M3 12h.4M3 18h.4',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',moon:'M21 13A9 9 0 0 1 11 3a9 9 0 0 0 10 10Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',x:'M6 6l12 12M6 18L18 6',folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z',arrow:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v6l3 2',book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14',plus:'M4 12h16M12 4v16',minus:'M4 12h16',up:'M5 15l7-7 7 7',prob:'M2 18h20M2 15c6 0 5-11 10-11s4 11 10 11M12 12v2',db:'M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',math:'M20 4H6l7 8-7 8h14',oop:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',ai:'M12 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10',file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',mark:'M4 7l8-4 8 4-8 4-8-4Zm0 5 8 4 8-4M4 17l8 4 8-4',closeall:'M6 3l6 5 6-5M6 21l6-5 6 5'}
+ tree:'M3 4h18v16H3z M10 4v16',toc:'M8 6h13M8 12h13M8 18h13M3 6h.4M3 12h.4M3 18h.4',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',moon:'M20.7 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11 11.1Z',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',x:'M6 6l12 12M6 18L18 6',folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z',arrow:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v6l3 2',book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14',plus:'M4 12h16M12 4v16',minus:'M4 12h16',up:'M5 15l7-7 7 7',prob:'M2 18h20M2 15c6 0 5-11 10-11s4 11 10 11M12 12v2',db:'M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',math:'M20 4H6l7 8-7 8h14',oop:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',ai:'M12 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10',file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',closeall:'M6 3l6 5 6-5M6 21l6-5 6 5'}
+const brandMark='<svg viewBox="0 0 64 64" aria-hidden="true"><g class="saintvenor-mark" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"><path d="M55 17V55Q55 60 50 60H14Q9 60 9 55V9Q9 4 14 4H42L55 17Z M42 4V13Q42 17 46 17H55"/><path stroke-width="3.9" d="M18 39H25.5a3.75 3.75 0 0 0 0-7.5h-3.8a3.75 3.75 0 0 1 0-7.5H31l7.5 15L46 24"/><path stroke-width="2.7" d="M18 47H46M18 53H36M18 15H20M25 15H27M32 15H34"/></g></svg>'
 const I=k=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+svg[k]+'"/></svg>'
 const btn=(act,title,face=I(act))=>'<button type="button" data-act="'+act+'" aria-label="'+title+'" title="'+title+'">'+face+'</button>',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'), num=n=>String(n).padStart(2,'0')
 /* Local reader state. Writes happen synchronously before the promise resolves,
@@ -529,7 +530,7 @@ function theme(){
  root.classList.toggle('noTree',!!prefs.noTree);root.classList.toggle('noToc',!!prefs.noToc)
 }
 function header(){
- $('header').innerHTML='<div class="brand">'+btn('tree','Дерево предметов',panelIcon)+'<a class="word" href="'+homeLink()+'" title="Вернуться на главную"><i>'+I('mark')+'</i>ИТМО</a>'+(P?'<a class="returnCourse" href="#course-'+courseKey(P)+'">/ '+short(P)+'</a>':'')+'</div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по материалам</span><kbd>Ctrl K</kbd>')+'<div class="tools">'+btn('font','Настройки чтения','Аа')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+btn('toc','Содержание')+buttonAccount()+'</div>'
+ $('header').innerHTML='<div class="brand">'+btn('tree','Дерево предметов',panelIcon)+'<a class="word" href="'+homeLink()+'" title="Вернуться на главную"><i>'+brandMark+'</i>SaintVenor</a>'+(P?'<a class="returnCourse" href="#course-'+courseKey(P)+'">/ '+short(P)+'</a>':'')+'</div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по материалам</span><kbd>Ctrl K</kbd>')+'<div class="tools">'+btn('font','Настройки чтения','Аа')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+btn('toc','Содержание',panelIcon)+buttonAccount()+'</div>'
 }
 function applyType(){let at=anchorPos();theme();restore(at);save()}
 function settings(){
@@ -582,7 +583,7 @@ function changeTree(action){
 }
 function top(){
  const line=$('#line')
- line.innerHTML='<div class="tabStrip"></div>'+(tabs.length?btn('closeAllTabs','Закрыть все вкладки',I('x')):'')
+ line.innerHTML='<div class="tabStrip"></div>'+(tabs.length>1?btn('closeAllTabs','Закрыть остальные вкладки',I('x')):'')
  const slot=line.firstElementChild
  slot.innerHTML=tabs.map(id=>{
   const p=by(id)
@@ -773,7 +774,7 @@ function emptyDesk(){
  root.dataset.empty='true'
  root.style.setProperty('--progress','0%')
  H.innerHTML=O.innerHTML=$('#rail').innerHTML=''
- document.title='Рабочий стол · Конспекты ИТМО'
+ document.title='Рабочий стол · SaintVenor / Конспекты ИТМО'
  theme();header();tree(false)
  R.innerHTML='<div id="line"></div><div class="emptyDesk">'+catNote()+btn('plus','Открыть материал',I('plus')+'Открыть материал <kbd>Ctrl K</kbd>')+
   (closedSet&&!tabs.length?btn('undoClose','Восстановить вкладки',I('undo')+(closedSet.ids.length===1?'Вернуть вкладку':'Вернуть вкладки · '+closedSet.ids.length)):'')+
@@ -841,7 +842,7 @@ function resume(){
 function row(p){
  return '<a class="hfile" href="'+hash(p.id)+'"><small>'+(p.n||I('file'))+'</small><span>'+esc(p.title)+'</span>'+(p.id===mem.last?'<i>Продолжить</i>':tabs.includes(p.id)?'<i>Открыто</i>':'')+I('arrow')+'</a>'
 }
-const panelIcon='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M9 3v18"/><path class="tip" d="M17 9l-3 3 3 3"/></svg>'
+const panelIcon='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M9 3v18"/></svg>'
 tabs=mem.tabs=tabs.filter(id=>by(id)?.n)
 const isStaff=a=>['Лектор','Практика','Лекции и практика','Курс'].includes(a)
 function staff(k){
@@ -999,7 +1000,7 @@ function wireFrame(frame,key,terms){
   css.textContent='::highlight(found){color:inherit;background:#9077fb66}.switch:has(#light),#theme{display:none!important}'
   doc.head.append(css)
   if(P.k!=='db'||!doc.querySelector('#rail .brand'))return
-  css.textContent+='@media(min-width:901px){.foldDB{display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--body);border-radius:7px;width:34px;height:34px;margin-left:auto;cursor:pointer;padding:4px;flex:none}.foldDB svg{width:21px;height:21px}.foldDB:hover{background:var(--soft)}.topbar .foldDB{display:none;margin:0}.folded #rail{display:none}.folded main{margin-left:0}.folded .topbar .foldDB{display:grid}.folded .tip{transform-origin:center;transform:rotate(180deg)}#rail .brand{padding:0;gap:8px}#rail .brand small{font-size:11px}}@media(max-width:900px){.foldDB{display:none!important}}'
+  css.textContent+='@media(min-width:901px){.foldDB{display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--body);border-radius:7px;width:34px;height:34px;margin-left:auto;cursor:pointer;padding:4px;flex:none}.foldDB svg{width:21px;height:21px}.foldDB:hover{background:var(--soft)}.topbar .foldDB{display:none;margin:0}.folded #rail{display:none}.folded main{margin-left:0}.folded .topbar .foldDB{display:grid}#rail .brand{padding:0;gap:8px}#rail .brand small{font-size:11px}}@media(max-width:900px){.foldDB{display:none!important}}'
   css.textContent+='@media(max-width:900px){.topbar :is(#menu,#analytics,#study,#test){min-height:42px}.topbar :is(#menu,#analytics){min-width:40px}#rail input,main input[type=search],main select{font-size:16px}}'
   const rail=doc.querySelector('#rail .brand'),bar=doc.querySelector('.topbar')
   const set=v=>{doc.documentElement.classList.toggle('folded',v);mem.dbFold=v;save()}
@@ -1019,11 +1020,11 @@ function wireFrame(frame,key,terms){
 }
 
 function homeHeader(){
- $('header').innerHTML='<div class="brand"><a class="word" href="'+homeLink()+'"><i>'+I('mark')+'</i>ИТМО<span> / Конспекты</span></a></div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по конспектам</span><kbd>Ctrl K</kbd>')+'<div class="tools"><a href="https://github.com/saintvenor/ITMO-Software-Engineering" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3c-3.5 1-3.5-2-5-2.5M15 21v-3.5c0-1-.3-1.6-.8-2 3-.3 6-1.4 6-6a4.8 4.8 0 0 0-1.3-3.2c.2-1 .2-2-.2-3.2-1.4 0-2.9.9-3.7 1.4a12 12 0 0 0-6 0C8 3.9 6.7 3.2 5.3 3c-.4 1.3-.4 2.4-.2 3.3A4.8 4.8 0 0 0 3.8 9.5c0 4.6 3 5.7 6 6-.5.4-.8 1.1-.8 2"/></svg> GitHub</a>'+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
+ $('header').innerHTML='<div class="brand"><a class="word" href="'+homeLink()+'"><i>'+brandMark+'</i>SaintVenor<span>/ <em>Конспекты ИТМО</em></span></a></div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по конспектам</span><kbd>Ctrl K</kbd>')+'<div class="tools"><a href="https://github.com/saintvenor/ITMO-Software-Engineering" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21v-3c-3.5 1-3.5-2-5-2.5M15 21v-3.5c0-1-.3-1.6-.8-2 3-.3 6-1.4 6-6a4.8 4.8 0 0 0-1.3-3.2c.2-1 .2-2-.2-3.2-1.4 0-2.9.9-3.7 1.4a12 12 0 0 0-6 0C8 3.9 6.7 3.2 5.3 3c-.4 1.3-.4 2.4-.2 3.3A4.8 4.8 0 0 0 3.8 9.5c0 4.6 3 5.7 6 6-.5.4-.8 1.1-.8 2"/></svg> GitHub</a>'+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
 }
 function card(g){
  const p=g[0],k=courseKey(p)
- return '<a class="strip '+p.k+'" href="#course-'+k+'"><div class="drawing">'+(covers[p.k]||'')+'</div><div><strong>'+p.c+'</strong><p>'+(notes[k]?.[0]||'')+'</p></div><small>'+(plural(g.filter(x=>x.n).length,'конспект','конспекта','конспектов')+(g.filter(x=>!x.n).map(x=>file(x)==='Вопросы'?' · экзамен':' · '+file(x)).join('')))+'</small>'+I('arrow')+'</a>'
+ return '<a class="strip '+p.k+'" href="#course-'+k+'"><div class="drawing">'+(covers[p.k]||'')+'</div><div><strong>'+p.c+'</strong><p>'+(notes[k]?.[0]||'')+'</p></div><small>'+(plural(g.filter(x=>x.n).length,'конспект','конспекта','конспектов')+([...new Set(g.filter(x=>!x.n).map(x=>x.section==='Экзамен'?' · экзамен':' · '+file(x)))].join('')))+'</small>'+I('arrow')+'</a>'
 }
 function front(){
  const picker=sems.length>1?'<div class="switch">'+sems.map(n=>'<a class="'+(mem.sem===n?'current':'')+'" href="#sem-'+n+'">'+n+' семестр</a>').join('')+'</div>':''
@@ -1045,7 +1046,7 @@ function showHome(id){
  T.innerHTML=R.innerHTML=O.innerHTML=$('#rail').innerHTML=''
  heads=[];theme();homeHeader()
  H.innerHTML='<div class="library">'+(g?detail(g):front())+'</div>'
- document.title=(g?g[0].c:mem.sem+' семестр')+' · Конспекты ИТМО'
+ document.title=(g?g[0].c:mem.sem+' семестр')+' · SaintVenor / Конспекты ИТМО'
  if(H.querySelector(".score"))drawScore(H.querySelector(".score"));H.scrollTop=offsets[id]||0;save()
 }
 
@@ -1101,7 +1102,7 @@ async function paint(preserve=false){
  theme();if(P.n)header();else prepHeader()
  if(P.n){closedSet=null;if(!tabs.includes(P.id))tabs.push(P.id)}
  save()
- document.title=P.title+' · Конспекты ИТМО'
+ document.title=P.title+' · SaintVenor / Конспекты ИТМО'
  if(P.n){tree(!preserve&&!reloaded);toc()}else{T.innerHTML=O.innerHTML=$('#rail').innerHTML=''}
  let pager=issueButton()+bar()
  let date=P.date?new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric'}).format(new Date(P.date)):''
@@ -1446,7 +1447,11 @@ document.addEventListener('click',e=>{
   renderKitten()
  }
  if(act==='retryFrame'){paint();return}
- if(act==='closeAllTabs'){clearDesk();return}
+ if(act==='closeAllTabs'){
+  const keep=tabs.includes(P?.id)?P.id:tabs.at(-1)
+  if(keep){tabs.splice(0,tabs.length,keep);save();top()}
+  return
+ }
  if(act==='undoClose'&&closedSet){
   tabs.push(...closedSet.ids)
   const id=closedSet.active

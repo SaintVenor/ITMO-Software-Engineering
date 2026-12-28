@@ -72,7 +72,7 @@ export function render(asset,courses,course,page){
  const fallback=page?.textbook?'<a href="'+page.frame+'">Открыть автономный учебник</a>':page?page.body:links.map(item=>`<p><a href="${item.url}">${esc(item.title||item.name)}</a></p>`).join('')
  return `<!doctype html><html lang="ru" id="top" data-dark="true"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · Конспекты ИТМО</title>
+<title>${esc(title)} · SaintVenor / Конспекты ИТМО</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="${asset('katex.min.css')}">
 <link rel="stylesheet" href="${asset('style.css')}">

@@ -1,8 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-<style>
-  :root { --brand:#4355dc; --symbol:#ffffff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --brand:#5668ef; --symbol:#ffffff; }
-  }
-</style>
-<rect width="36" height="36" rx="10" fill="var(--brand)"/><path d="M7 12 18 7l11 5-11 5z" fill="var(--symbol)"/><path d="m8 18 10 4.5L28 18M8 24l10 4.5L28 24" fill="none" stroke="var(--symbol)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <title>SaintVenor / Конспекты ИТМО</title>
+  <style>
+    @media (prefers-color-scheme: dark) { .saintvenor-mark { stroke: #92acff } }
+    [data-dark="true"] .saintvenor-mark { stroke: #92acff }
+    [data-dark="false"] .saintvenor-mark { stroke: #315cda }
+  </style>
+  <g class="saintvenor-mark" fill="none" stroke="#315cda" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+    <path id="paper" d="M55 17V55Q55 60 50 60H14Q9 60 9 55V9Q9 4 14 4H42L55 17Z M42 4V13Q42 17 46 17H55"/>
+    <path id="sv" stroke-width="3.9" d="M18 39H25.5a3.75 3.75 0 0 0 0-7.5h-3.8a3.75 3.75 0 0 1 0-7.5H31l7.5 15L46 24"/>
+    <path id="lines" stroke-width="2.7" d="M18 47H46M18 53H36M18 15H20M25 15H27M32 15H34"/>
+  </g>
+</svg>

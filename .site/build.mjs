@@ -2,10 +2,12 @@ import {render,library} from './views.mjs'
 import {createRequire} from 'node:module'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
-import {basename,dirname,join,extname,resolve} from 'node:path'
+import {basename,dirname,join,extname,resolve,relative,isAbsolute} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {convert,stats,esc,anchor} from './convert.mjs'
 import {execFileSync} from 'node:child_process'
+const previewAt=process.argv.indexOf('--preview-textbooks')
+const sampleFile=previewAt<0?null:resolve(process.argv[previewAt+1]||'')
 process.chdir(dirname(fileURLToPath(import.meta.url)))
 // Published IDs are permanent. --ids prints current source keys for reviewing edits.
 const inspect=process.argv.includes('--ids')
@@ -33,7 +35,24 @@ function bindings(rows=[]){
  }
  return map
 }
-const dist='dist'
+// Explicit, private mounts for integration tests. Never mix them into Pages dist.
+const samples=new Map()
+let dist='dist'
+if(sampleFile){
+ if(inspect||preview||!process.argv[previewAt+1])throw Error('Для --preview-textbooks нужен отдельный JSON')
+ const dir=fs.realpathSync(dirname(sampleFile))
+ const rel=relative(resolve('..'),dir)
+ if(!isAbsolute(rel)&&!rel.startsWith('..\\')&&!rel.startsWith('../')&&rel!=='..')throw Error('Укажите папку вне ITMO')
+ const rows=JSON.parse(fs.readFileSync(sampleFile,'utf8'))
+ if(!Array.isArray(rows)||!rows.length)throw Error('Нужен список учебников')
+ for(const {path,source} of rows){
+  if(!/^\d+ Семестр\/[^/\\]+\/(Экзамен|Рубежки)\/[^/\\]+\.html$/.test(path)||samples.has(path)||
+     typeof source!=='string'||!source.endsWith('.html'))throw Error('Проверьте путь учебника '+path)
+  samples.set(path,resolve(dir,source))
+ }
+ dist=fs.mkdtempSync(join(dir,'preview-'))
+ console.log('PREVIEW '+dist)
+}
 if(!inspect&&!preview)fs.mkdirSync(dist,{recursive:true})
 const emit=(k,s)=>fs.writeFileSync(join(dist,k),s)
 function cp(s,k){
@@ -51,10 +70,14 @@ if(previewExam){
  if(inspect||preview)throw Error('Для реестра используйте список публичных материалов')
  if(!list.includes(probabilityExam))list.push(probabilityExam)
 }
+for(const path of samples.keys()){
+ if(list.includes(path)||path===probabilityExam)throw Error('Занятый путь '+path)
+ list.push(path)
+}
 function textbookInfo(raw,path){
  const m=raw.match(/<script type="application\/json" id="itmo-textbook">([^\n]+)<\/script>/)
  if(!m){
-  if(raw.includes('id="itmo-textbook"'))throw Error('Нет описания учебника '+path)
+  if(samples.has(path)||raw.includes('id="itmo-textbook"'))throw Error('Нет описания учебника '+path)
   return null
  }
  const info=JSON.parse(m[1])
@@ -63,7 +86,7 @@ function textbookInfo(raw,path){
     !Number.isInteger(info.first)||info.first<1||!Array.isArray(info.chapters)||
     !Array.isArray(info.tickets)||!info.tickets.length||!Number.isInteger(info.topics)||
     info.topics<1||info.topics>info.tickets.length)fail()
- if(info.id==='kotovedenie-demo')throw Error('Демонстрация только для локального просмотра')
+ if(!samples.has(path)&&info.id==='kotovedenie-demo')throw Error('Демонстрация только для локального просмотра')
  const parts=[],questions=[],anchors=[],parents={}
  const actual=[...raw.matchAll(/<section id="([^"]+)" data-n="(\d+)">/g)].map(m=>m[1])
  const settings=JSON.parse(raw.match(/^const book=(.+)$/m)?.[1]||'{}')
@@ -116,7 +139,7 @@ for(const path of list.sort()){
  const [sem,name,section,file,image]=path.split('/')
  if(!/^\d+ Семестр$/.test(sem)||!file)continue
  const key=sem.split(' ')[0]+'-'+(names[name]||hash(name))
- const source='../'+path
+ const source=samples.get(path)||'../'+path
  if(section==='Картинки'&&image&&['Лекции','Экзамен'].includes(file)){
   const url='fig-'+hash(path)+extname(image)
   cp(source,url);assets.set(key+'/'+image,url);continue
@@ -144,7 +167,7 @@ for(const path of list.sort()){
  if(pages.some(p=>p.url===url))throw Error('Нужен уникальный адрес: '+path)
  // In the vault a Git filter converts private practice links for publication.
  // Preview the exam against the indexed public Markdown, including downloads.
- const publicText=previewExam&&!html?execFileSync('git',['-C','..','show',':'+path],{maxBuffer:16777216}):null
+ const publicText=(previewExam||sampleFile)&&!html?execFileSync('git',['-C','..','show',':'+path],{maxBuffer:16777216}):null
  const p={id,path,natural,sections:bindings(item?.sections),checks:bindings(item?.questions),name:title,course,url,html,textbook,section,num:num?.replace('-Л','–'),title:title.replace(/^Л[\d.]+(?:-Л\d+)?\.\s/,''),raw:(planned?plan.notes[path]:htmlText??publicText?.toString('utf8')??fs.readFileSync(source,'utf8')).replace(/^\uFEFF/,''),source}
  if(info)Object.assign(p,info,{revision:hash(htmlText),frame:id+'-offline.html'})
  pages.push(p)
@@ -262,7 +285,7 @@ function emitSite(){
  const data=library(pages,asset)
  const emulator=process.argv.includes('--emulator')
  const config=emulator?{projectId:'demo-itmo',apiKey:'demo-itmo',authDomain:'demo-itmo.firebaseapp.com',appId:'demo-itmo'}:
-  JSON.parse(fs.readFileSync('firebase-web.json','utf8'))
+  sampleFile?{}:JSON.parse(fs.readFileSync('firebase-web.json','utf8'))
  if(Object.keys(config).length){
   if(!['apiKey','authDomain','projectId','appId'].every(k=>typeof config[k]==='string'&&config[k])||
      Object.keys(config).some(k=>!['apiKey','authDomain','projectId','appId'].includes(k)))

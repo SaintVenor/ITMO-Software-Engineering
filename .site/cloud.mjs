@@ -13,7 +13,7 @@ function portable(records,pages){
   if(field==='ratings'){
    if(!p?.textbook||!p.questions.includes(q)||!['know','retry','new'].includes(value))continue
   }else if(field==='boxes'){
-   if(!q||!p?.questions?.includes(q)||typeof value!=='boolean')continue
+   if(p?.interactive||!q||!p?.questions?.includes(q)||typeof value!=='boolean')continue
   }else if(field==='pos'){
    if(!p||(p.interactive&&!p.textbook)||q!==undefined)continue
    if(value!==null){
