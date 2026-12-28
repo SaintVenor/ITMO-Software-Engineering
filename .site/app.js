@@ -8,8 +8,6 @@ if(!document.body.hasAttribute('data-route')){
 }
 const {entries:pages,covers,notes,profiles,diagram}=window.library
 const by=id=>pages.find(p=>p.id===id)
-const textbook=by('3-prob-exam-textbook')
-const checklist=by('3-prob-exam-39d8c01e6107')
 for(const [,,url,text] of window.catalog){
  const page=by(url.slice(0,-5))
  if(page)page.parts=text
@@ -462,7 +460,7 @@ const storage=localReaderState(pages)
 const mem=await storage.load()
 const save=()=>storage.save(mem)
 let pos=mem.pos??={},tabs=mem.tabs??=[],prefs=mem.prefs??={noToc:true},P,heads=[],timer,epoch=0
-const hash=(id,key='')=>'#'+id+(key?'/'+encodeURIComponent(key):''),file=p=>p.n?('Л')+p.n:p.k==='db'?'РК2':p.interactive?'Подготовка':'Вопросы',short=p=>({prob:'Теорвер',oop:'ООП',db:'Базы данных',math:'Матанализ',ai:'ИИ'})[p.k],mobile=()=>innerWidth<=800
+const hash=(id,key='')=>'#'+id+(key?'/'+encodeURIComponent(key):''),file=p=>p.n?('Л')+p.n:p.textbook?p.title:p.k==='db'?'РК2':p.interactive?'Подготовка':'Вопросы',short=p=>({prob:'Теорвер',oop:'ООП',db:'Базы данных',math:'Матанализ',ai:'ИИ'})[p.k],mobile=()=>innerWidth<=800
 function readingLine(){
  return $('#line')?.getBoundingClientRect().bottom||R.getBoundingClientRect().top
 }
@@ -865,7 +863,8 @@ function prepHeader(){
  if(P.textbook){$('header').replaceChildren();return}
  const others=pages.filter(p=>p.k===P.k&&p.sem===P.sem&&p.section===P.section)
  const last=tabs.at(-1)
- const nav=P===checklist&&textbook?'<a href="'+hash(textbook.id)+'">К учебнику</a>':
+ const textbook=others.length===2&&others.find(p=>p.textbook)
+ const nav=textbook?'<a href="'+hash(textbook.id)+'">К учебнику</a>':
   others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+file(p)+'</a>').join(''):'<strong>'+P.section+'</strong>'
  $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+nav+'</div><div class="tools">'+btn('report','Сообщить об ошибке')+btn('search','Поиск по материалам · Ctrl K')+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
 }
@@ -877,7 +876,7 @@ function bookTools(view,page){
   if(link){link.href=base+route;link.target='_top'}
  }
  tools.insertAdjacentHTML('beforeend',btn('report','Сообщить об ошибке')+
-  '<a download="Теория вероятностей. Подготовка к экзамену.html" title="Скачать учебник" aria-label="Скачать учебник" href="'+page.offline+'">'+I('download')+'</a>'+buttonAccount())
+  '<a download="'+esc(page.title)+'.html" title="Скачать учебник" aria-label="Скачать учебник" href="'+page.offline+'">'+I('download')+'</a>'+buttonAccount())
  tools.addEventListener('click',e=>{
   if(textbookFrame()!==view)return
   const act=e.target.closest('[data-act]')?.dataset.act
@@ -957,7 +956,7 @@ async function wireTextbook(frame,page,key,terms){
 function wireFrame(frame,key,terms){
  const status=frame.previousElementSibling
  const page=P
- const db=P.k==='db'
+ const db=P.k==='db'&&!P.textbook
  function retry(message){
   status.classList.add('delayed')
   status.innerHTML='<span role="status">'+message+'</span>'+btn('retryFrame','Повторить загрузку','Повторить загрузку')
@@ -1110,7 +1109,7 @@ async function paint(preserve=false){
  R.innerHTML='<div id="line"></div>'+((P.interactive)?'<div class="frameStatus" role="status">'+I('book')+'Загружаем материал…</div><iframe style="visibility:hidden" title="'+esc(P.title)+'"></iframe>':'<article>'+title+P.body+pager+'</article>')
  if(P.interactive){
   const frame=$('iframe')
-  const key=P.textbook?(k==='top'?'ch1':P.anchors.find(anchor=>anchor===k)):k
+  const key=P.textbook?(k==='top'?P.anchors[0]:P.anchors.find(anchor=>anchor===k)):k
   wireFrame(frame,key,terms)
   frame.src=P.src+(P.textbook?'&pages=1':'')
  }
@@ -1160,7 +1159,7 @@ function issueButton(){
 function reportTargets(p){
  if(p.textbook)return {
   items:p.parts.map(([id,title])=>[id,title]),
-  selected:pos[p.id]?.section?.replace(/^extra-(\d+)-\d+$/,'q$1')
+  selected:p.parents?.[pos[p.id]?.section]??pos[p.id]?.section?.replace(/^extra-(\d+)-\d+$/,'q$1')
  }
  if(p.n){
   const active=heads.findLast(h=>h.getBoundingClientRect().top<=R.getBoundingClientRect().top+100)

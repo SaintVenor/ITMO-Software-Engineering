@@ -59,7 +59,7 @@ export function library(pages,asset){
   const aliases=Object.fromEntries([...p.sections].filter(([key,id])=>key!==id))
   return {id,k,revision:p.revision,aliases:Object.keys(aliases).length?aliases:undefined,sem:p.course.sem.split(' ')[0],c:p.course.name,n:p.num,section:p.section,
    title:p.title,h:p.heading||p.title,toc,date,questions:p.questions,interactive:p.html,
-   textbook:p.textbook||undefined,anchors:p.anchors,offline:p.textbook?id+'-offline.html':undefined,
+   textbook:p.textbook||undefined,anchors:p.anchors,parents:p.parents,offline:p.textbook?id+'-offline.html':undefined,
    src:asset(p.frame||(p.html?p.url:id+'.js'))}
  })
  return {entries,covers,profiles,notes,diagram:asset('mermaid.min.js')}

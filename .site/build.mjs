@@ -51,6 +51,63 @@ if(previewExam){
  if(inspect||preview)throw Error('Для реестра используйте список публичных материалов')
  if(!list.includes(probabilityExam))list.push(probabilityExam)
 }
+function textbookInfo(raw,path){
+ const m=raw.match(/<script type="application\/json" id="itmo-textbook">([^\n]+)<\/script>/)
+ if(!m){
+  if(raw.includes('id="itmo-textbook"'))throw Error('Нет описания учебника '+path)
+  return null
+ }
+ const info=JSON.parse(m[1])
+ const fail=()=>{throw Error('Проверьте манифест учебника: '+path)}
+ if(info.version!==1||typeof info.id!=='string'||!/^[a-z][a-z0-9-]*$/.test(info.id)||
+    !Number.isInteger(info.first)||info.first<1||!Array.isArray(info.chapters)||
+    !Array.isArray(info.tickets)||!info.tickets.length||!Number.isInteger(info.topics)||
+    info.topics<1||info.topics>info.tickets.length)fail()
+ if(info.id==='kotovedenie-demo')throw Error('Демонстрация только для локального просмотра')
+ const parts=[],questions=[],anchors=[],parents={}
+ const actual=[...raw.matchAll(/<section id="([^"]+)" data-n="(\d+)">/g)].map(m=>m[1])
+ const settings=JSON.parse(raw.match(/^const book=(.+)$/m)?.[1]||'{}')
+ const bank=JSON.parse(raw.match(/^const bankData=(.+)$/m)?.[1]||'{}')
+ const probability=path===probabilityExam
+ if(probability!==(info.id==='probability-exam'))fail()
+ if(settings.key!==(probability?'tv10-':'study-'+info.id+'-')||settings.firstTicket!==info.first||
+    Object.keys(bank).length!==(settings.practice?info.tickets.length:0))fail()
+ for(const [i,{id,title,sections}] of info.chapters.entries()){
+  if(id!=='ch'+(i+1)||!Number.isInteger(sections)||sections<0||sections>raw.length/10)fail()
+  parts.push([id,title,'heading',null])
+  anchors.push(id)
+  for(let j=1;j<=sections;j++)anchors.push(id+'s'+j)
+ }
+ for(const [i,{id,title,extras}] of info.tickets.entries()){
+  if(!/^q(?:[1-9]\d*|-[a-z0-9-]+)$/.test(id)||!Array.isArray(extras)||
+     !!extras.length!==settings.practice||JSON.stringify(extras)!==JSON.stringify((bank[i+1]||[]).map(q=>q.id)))fail()
+  parts.push([id,title,'question',info.first+i])
+  questions.push(id,...extras)
+  anchors.push(id,...extras)
+  if(extras.length)anchors.push('bank-'+(i+1))
+  for(const extra of extras){
+   if(!/^extra-[a-z0-9-]+$/.test(extra))fail()
+   parents[extra]=id
+  }
+ }
+ // Written tasks are reading destinations. Only oral cards and extras have ratings.
+ if(info.tasks!==undefined){
+  if(!Array.isArray(info.tasks)||!info.tasks.length)fail()
+  for(const [i,task] of info.tasks.entries()){
+   if(task?.id!=='task-'+(i+1))fail()
+   parts.push([task.id,task.title,'heading',null])
+   anchors.push(task.id)
+  }
+  for(const [,id,n] of raw.matchAll(/<h3 id="(task-([1-9]\d*)s[1-9]\d*)">/g)){
+   if(+n>info.tasks.length)fail()
+   anchors.push(id)
+  }
+ }
+ for(let i=1;i<=info.topics;i++)anchors.push('topic-'+i)
+ if(new Set(anchors).size!==anchors.length||parts.some((p,i)=>p[0]!==actual[i]||typeof p[1]!=='string'||!p[1].trim())||
+    parts.length!==actual.length)fail()
+ return {id:probability?'3-prob-exam-textbook':'book-'+info.id,parts,questions,anchors,parents}
+}
 const names={'Базы данных':'db','Математический анализ':'math','ООП':'oop','Теория вероятности':'prob','Технологии ИИ':'ai'}
 // The section order is shared by the directory and the reader.
 const sections=[['Лекции','lectures',''],['Экзамен','exam','exam-'],['Рубежки','rk','rk-']]
@@ -78,15 +135,18 @@ for(const path of list.sort()){
  const item=locked.get(path)
  locked.delete(path)
  if(!preview&&!inspect&&!html&&!item)throw Error('Материал не зарегистрирован в ids.json: '+path)
- const textbook=path===probabilityExam
- const id=item?.id??(textbook?'3-prob-exam-textbook':natural)
+ const htmlText=html&&!planned?fs.readFileSync(source,'utf8').replace(/^\uFEFF/,''):null
+ const info=htmlText&&textbookInfo(htmlText,path)
+ const textbook=!!info||path===probabilityExam
+ const id=item?.id??info?.id??(textbook?'3-prob-exam-textbook':natural)
  if(!item&&reserved.has(id))throw Error('ID уже закреплён в ids.json: '+id+' → '+path)
  const url=id+'.html'
  if(pages.some(p=>p.url===url))throw Error('Нужен уникальный адрес: '+path)
  // In the vault a Git filter converts private practice links for publication.
  // Preview the exam against the indexed public Markdown, including downloads.
  const publicText=previewExam&&!html?execFileSync('git',['-C','..','show',':'+path],{maxBuffer:16777216}):null
- const p={id,path,natural,sections:bindings(item?.sections),checks:bindings(item?.questions),name:title,course,url,html,textbook,section,num:num?.replace('-Л','–'),title:title.replace(/^Л[\d.]+(?:-Л\d+)?\.\s/,''),raw:(planned?plan.notes[path]:publicText?.toString('utf8')??fs.readFileSync(source,'utf8')).replace(/^\uFEFF/,''),source}
+ const p={id,path,natural,sections:bindings(item?.sections),checks:bindings(item?.questions),name:title,course,url,html,textbook,section,num:num?.replace('-Л','–'),title:title.replace(/^Л[\d.]+(?:-Л\d+)?\.\s/,''),raw:(planned?plan.notes[path]:htmlText??publicText?.toString('utf8')??fs.readFileSync(source,'utf8')).replace(/^\uFEFF/,''),source}
+ if(info)Object.assign(p,info,{revision:hash(htmlText),frame:id+'-offline.html'})
  pages.push(p)
  course.sections.find(s=>s.name===section).items.push(p)
  if(textbook)cp(source,id+'-offline.html')
@@ -165,11 +225,11 @@ function emitSite(){
  cp('node_modules/katex/dist/fonts','fonts')
  cp('node_modules/mermaid/dist/mermaid.min.js','mermaid.min.js')
  // Only public question titles from the standalone database reader belong in the index.
- for(const p of pages)if(p.html&&p.course.kind==='db'){
+ for(const p of pages)if(p.html&&!p.textbook&&p.course.kind==='db'){
   const data=p.raw.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)
   if(data)p.parts=JSON.parse(data[1]).cards.map(c=>['card-'+c.id,c.q,c.v?'question':'extra',c.n])
  }
- for(const p of pages)if(p.textbook){
+ for(const p of pages)if(p.textbook&&!p.frame){
   p.parts=[...p.raw.matchAll(/<section id="((?:ch|q)\d+)" data-n="(\d+)">[\s\S]*?<h2>(.*?)<\/h2>/gs)]
    .map(([,id,n,title])=>[id,title.replace(/<[^>]*>/g,''),id.startsWith('q')?'question':'heading',id.startsWith('q')?Number(n):null])
   p.questions=p.parts.filter(([, ,kind])=>kind==='question').map(([id])=>id)
