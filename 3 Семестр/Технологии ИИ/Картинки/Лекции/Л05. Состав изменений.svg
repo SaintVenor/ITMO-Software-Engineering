@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="498" viewBox="0 0 600 498" font-family="Segoe UI, Arial, sans-serif">
+<title>Л05. Состав изменений</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="498" rx="14" fill="var(--bg)"/>
+<text x="300" y="34" text-anchor="middle" fill="var(--text)" font-size="23" font-weight="650">Объём работ в условных единицах · 2024</text>
+<rect x="74" y="52" width="18" height="16" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<text x="99" y="67" text-anchor="start" fill="var(--green)" font-size="21" font-weight="400">Добавление</text>
+<rect x="319" y="52" width="18" height="16" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="344" y="67" text-anchor="start" fill="var(--blue)" font-size="21" font-weight="400">Рефакторинг</text>
+<rect x="74" y="83" width="18" height="16" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<text x="99" y="98" text-anchor="start" fill="var(--gold)" font-size="21" font-weight="400">Переделка</text>
+<rect x="319" y="83" width="18" height="16" fill="var(--red)" fill-opacity="1" rx="0" stroke="var(--red)" stroke-width="0"/>
+<text x="344" y="98" text-anchor="start" fill="var(--red)" font-size="21" font-weight="400">Удаление</text>
+<path d="M70 437.5H586" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.42"/>
+<text x="61" y="443.5" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">-250</text>
+<path d="M70 400.0H586" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1"/>
+<text x="61" y="406.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">0</text>
+<path d="M70 362.5H586" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.42"/>
+<text x="61" y="368.5" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">250</text>
+<path d="M70 325.0H586" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.42"/>
+<text x="61" y="331.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">500</text>
+<path d="M70 287.5H586" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.42"/>
+<text x="61" y="293.5" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">750</text>
+<path d="M70 250.0H586" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.42"/>
+<text x="61" y="256.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">1000</text>
+<path d="M70 212.5H586" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.42"/>
+<text x="61" y="218.5" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">1250</text>
+<path d="M70 175.0H586" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.42"/>
+<text x="61" y="181.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">1500</text>
+<path d="M70 137.5H586" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.42"/>
+<text x="61" y="143.5" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">1750</text>
+<rect x="82" y="283.0" width="42" height="117.0" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<rect x="82" y="277.0" width="42" height="6.0" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<rect x="82" y="272.5" width="42" height="4.5" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<rect x="82" y="400" width="42" height="13.5" fill="var(--red)" fill-opacity="1" rx="0" stroke="var(--red)" stroke-width="0"/>
+<text x="103" y="469" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="400">Май</text>
+<rect x="146" y="265.0" width="42" height="135.0" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<rect x="146" y="253.75" width="42" height="11.25" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<rect x="146" y="249.25" width="42" height="4.5" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<rect x="146" y="400" width="42" height="21.75" fill="var(--red)" fill-opacity="1" rx="0" stroke="var(--red)" stroke-width="0"/>
+<text x="167" y="469" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="400">Июн</text>
+<rect x="210" y="254.5" width="42" height="145.5" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<rect x="210" y="241.75" width="42" height="12.75" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<rect x="210" y="229.75" width="42" height="12.0" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<rect x="210" y="400" width="42" height="26.25" fill="var(--red)" fill-opacity="1" rx="0" stroke="var(--red)" stroke-width="0"/>
+<text x="231" y="469" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="400">Июл</text>
+<rect x="274" y="265.0" width="42" height="135.0" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<rect x="274" y="253.75" width="42" height="11.25" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<rect x="274" y="242.5" width="42" height="11.25" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<rect x="274" y="400" width="42" height="18.0" fill="var(--red)" fill-opacity="1" rx="0" stroke="var(--red)" stroke-width="0"/>
+<text x="295" y="469" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="400">Авг</text>
+<rect x="338" y="235.0" width="42" height="165.0" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<rect x="338" y="212.5" width="42" height="22.5" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<rect x="338" y="161.5" width="42" height="51.0" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<rect x="338" y="400" width="42" height="13.5" fill="var(--red)" fill-opacity="1" rx="0" stroke="var(--red)" stroke-width="0"/>
+<text x="359" y="469" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="400">Сен</text>
+<rect x="402" y="241.0" width="42" height="159.0" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<rect x="402" y="227.5" width="42" height="13.5" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<rect x="402" y="175.0" width="42" height="52.5" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<rect x="402" y="400" width="42" height="18.75" fill="var(--red)" fill-opacity="1" rx="0" stroke="var(--red)" stroke-width="0"/>
+<text x="423" y="469" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="400">Окт</text>
+<rect x="466" y="212.5" width="42" height="187.5" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<rect x="466" y="191.5" width="42" height="21.0" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<rect x="466" y="139.0" width="42" height="52.5" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<rect x="466" y="400" width="42" height="16.5" fill="var(--red)" fill-opacity="1" rx="0" stroke="var(--red)" stroke-width="0"/>
+<text x="487" y="469" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="400">Ноя</text>
+<rect x="530" y="227.5" width="42" height="172.5" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<rect x="530" y="208.75" width="42" height="18.75" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<rect x="530" y="151.75" width="42" height="57.0" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<rect x="530" y="400" width="42" height="7.5" fill="var(--red)" fill-opacity="1" rx="0" stroke="var(--red)" stroke-width="0"/>
+<text x="551" y="469" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="400">Дек</text>
+</svg>

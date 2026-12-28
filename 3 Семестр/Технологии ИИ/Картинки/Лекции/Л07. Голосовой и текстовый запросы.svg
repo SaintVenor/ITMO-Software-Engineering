@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="568" viewBox="0 0 500 568" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Голосовой и текстовый запросы</title>
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#202329}}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--axis)"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="var(--bg)"/>
+<rect x="12" y="12" width="212" height="42" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="118" y="39" font-size="18" fill="var(--blue)">Telegram · голос</text>
+<path d="M118 54V75" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="12" y="76" width="212" height="42" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="118" y="103" font-size="18" fill="var(--blue)">Скачать файл</text>
+<path d="M118 118V139" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="12" y="140" width="212" height="42" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="118" y="167" font-size="18" fill="var(--blue)">Распознать речь</text>
+<path d="M118 182V203" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="274" y="12" width="212" height="42" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="380" y="39" font-size="18" fill="var(--blue)">Telegram · текст</text>
+<path d="M380 54V203" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="12" y="204" width="474" height="48" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="249" y="234" font-size="18" fill="var(--blue)">Персональный ассистент</text>
+<path d="M118 252V284M380 252V284" stroke="var(--gold)" fill="none" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="12" y="284" width="212" height="117" rx="10" stroke-width="1.8" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.07"/>
+<text x="118" y="314" font-size="18" fill="var(--gold)">Модель OpenAI</text>
+<text x="118" y="350" font-size="18" fill="var(--text)">Окно истории</text>
+<text x="118" y="376" font-size="18" fill="var(--text)">текущего диалога</text>
+<rect x="274" y="284" width="212" height="117" rx="10" stroke-width="1.8" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.07"/>
+<text x="380" y="314" font-size="18" fill="var(--gold)">Инструменты</text>
+<text x="380" y="350" font-size="18" fill="var(--text)">Задачи, контакты,</text>
+<text x="380" y="376" font-size="18" fill="var(--text)">почта, календарь</text>
+<path d="M250 252V430" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="115" y="431" width="270" height="44" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="250" y="459" font-size="18" fill="var(--blue)">Telegram · ответ</text>
+<path d="M170 475V504H110V523" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M330 475V504H390V523" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<text x="110" y="547" font-size="18" fill="var(--green)">Успех</text>
+<text x="390" y="547" font-size="18" fill="var(--red)">Ошибка отправки</text>
+</svg>

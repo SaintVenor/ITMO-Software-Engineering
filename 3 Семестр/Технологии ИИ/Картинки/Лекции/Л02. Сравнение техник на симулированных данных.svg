@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="760" viewBox="0 0 650 760" font-family="Arial, sans-serif">
+<title>Четыре задания • симуляция Rekha и соавт.</title>
+<style>
+:root {--axis:#596579;--text:#20293a;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark) {:root {--axis:#9aa0a6;--text:#d4d4d4;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#181c22}}
+</style>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L7 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<rect width="650" height="760" rx="16" fill="var(--bg)"/>
+<text x="325" y="34" text-anchor="middle" font-size="23" font-weight="700" fill="var(--text)">Четыре задания • симуляция Rekha и соавт.</text>
+<rect x="35" y="61" width="23" height="5" rx="0" fill="var(--blue)" fill-opacity="1"/>
+<text x="66" y="71" text-anchor="start" font-size="21" font-weight="700" fill="var(--blue)">Zero-shot</text>
+<rect x="221" y="61" width="23" height="5" rx="0" fill="var(--gold)" fill-opacity="1"/>
+<text x="252" y="71" text-anchor="start" font-size="21" font-weight="700" fill="var(--gold)">Few-shot</text>
+<rect x="409" y="61" width="23" height="5" rx="0" fill="var(--green)" fill-opacity="1"/>
+<text x="440" y="71" text-anchor="start" font-size="21" font-weight="700" fill="var(--green)">CoT</text>
+<rect x="534" y="61" width="23" height="5" rx="0" fill="var(--red)" fill-opacity="1"/>
+<text x="565" y="71" text-anchor="start" font-size="21" font-weight="700" fill="var(--red)">ToT</text>
+<text x="325" y="111" text-anchor="middle" font-size="21" font-weight="700" fill="var(--text)">Accuracy • условная оценка точности</text>
+<rect x="78" y="268" width="525" height="1" rx="0" fill="var(--axis)" fill-opacity="0.4"/>
+<text x="64" y="274" text-anchor="end" font-size="19" font-weight="400" fill="var(--axis)">70</text>
+<rect x="78" y="202" width="525" height="1" rx="0" fill="var(--axis)" fill-opacity="0.4"/>
+<text x="64" y="208" text-anchor="end" font-size="19" font-weight="400" fill="var(--axis)">90</text>
+<rect x="78" y="136" width="525" height="1" rx="0" fill="var(--axis)" fill-opacity="0.4"/>
+<text x="64" y="142" text-anchor="end" font-size="19" font-weight="400" fill="var(--axis)">110</text>
+<path d="M90 248.91L257 227.27L424 236.32L591 247.13" fill="none" stroke="var(--blue)" stroke-width="3"/>
+<circle cx="90" cy="248.91" r="4" fill="var(--blue)"/>
+<circle cx="257" cy="227.27" r="4" fill="var(--blue)"/>
+<circle cx="424" cy="236.32" r="4" fill="var(--blue)"/>
+<circle cx="591" cy="247.13" r="4" fill="var(--blue)"/>
+<path d="M90 207.57L257 209.35L424 207.06L591 208.40" fill="none" stroke="var(--gold)" stroke-width="3"/>
+<circle cx="90" cy="207.57" r="4" fill="var(--gold)"/>
+<circle cx="257" cy="209.35" r="4" fill="var(--gold)"/>
+<circle cx="424" cy="207.06" r="4" fill="var(--gold)"/>
+<circle cx="591" cy="208.4" r="4" fill="var(--gold)"/>
+<path d="M90 195.77L257 184.95L424 177.88L591 180.13" fill="none" stroke="var(--green)" stroke-width="3"/>
+<circle cx="90" cy="195.77" r="4" fill="var(--green)"/>
+<circle cx="257" cy="184.95" r="4" fill="var(--green)"/>
+<circle cx="424" cy="177.88" r="4" fill="var(--green)"/>
+<circle cx="591" cy="180.13" r="4" fill="var(--green)"/>
+<path d="M90 172.62L257 170.51L424 153.63L591 181.78" fill="none" stroke="var(--red)" stroke-width="3"/>
+<circle cx="90" cy="172.62" r="4" fill="var(--red)"/>
+<circle cx="257" cy="170.51" r="4" fill="var(--red)"/>
+<circle cx="424" cy="153.63" r="4" fill="var(--red)"/>
+<circle cx="591" cy="181.78" r="4" fill="var(--red)"/>
+<text x="90" y="293" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 1</text>
+<text x="257" y="293" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 2</text>
+<text x="424" y="293" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 3</text>
+<text x="591" y="293" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 4</text>
+<text x="325" y="316" text-anchor="middle" font-size="21" font-weight="700" fill="var(--text)">Coherence • условная оценка связности</text>
+<rect x="78" y="473" width="525" height="1" rx="0" fill="var(--axis)" fill-opacity="0.4"/>
+<text x="64" y="479" text-anchor="end" font-size="19" font-weight="400" fill="var(--axis)">80</text>
+<rect x="78" y="407" width="525" height="1" rx="0" fill="var(--axis)" fill-opacity="0.4"/>
+<text x="64" y="413" text-anchor="end" font-size="19" font-weight="400" fill="var(--axis)">95</text>
+<rect x="78" y="341" width="525" height="1" rx="0" fill="var(--axis)" fill-opacity="0.4"/>
+<text x="64" y="347" text-anchor="end" font-size="19" font-weight="400" fill="var(--axis)">110</text>
+<path d="M90 442.16L257 446.55L424 434.39L591 454.62" fill="none" stroke="var(--blue)" stroke-width="3"/>
+<circle cx="90" cy="442.16" r="4" fill="var(--blue)"/>
+<circle cx="257" cy="446.55" r="4" fill="var(--blue)"/>
+<circle cx="424" cy="434.39" r="4" fill="var(--blue)"/>
+<circle cx="591" cy="454.62" r="4" fill="var(--blue)"/>
+<path d="M90 411.83L257 400.58L424 410.72L591 386.23" fill="none" stroke="var(--gold)" stroke-width="3"/>
+<circle cx="90" cy="411.83" r="4" fill="var(--gold)"/>
+<circle cx="257" cy="400.58" r="4" fill="var(--gold)"/>
+<circle cx="424" cy="410.72" r="4" fill="var(--gold)"/>
+<circle cx="591" cy="386.23" r="4" fill="var(--gold)"/>
+<path d="M90 371.49L257 363.40L424 398.52L591 365.96" fill="none" stroke="var(--green)" stroke-width="3"/>
+<circle cx="90" cy="371.49" r="4" fill="var(--green)"/>
+<circle cx="257" cy="363.4" r="4" fill="var(--green)"/>
+<circle cx="424" cy="398.52" r="4" fill="var(--green)"/>
+<circle cx="591" cy="365.96" r="4" fill="var(--green)"/>
+<path d="M90 379.39L257 368.63L424 358.76L591 342.68" fill="none" stroke="var(--red)" stroke-width="3"/>
+<circle cx="90" cy="379.39" r="4" fill="var(--red)"/>
+<circle cx="257" cy="368.63" r="4" fill="var(--red)"/>
+<circle cx="424" cy="358.76" r="4" fill="var(--red)"/>
+<circle cx="591" cy="342.68" r="4" fill="var(--red)"/>
+<text x="90" y="498" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 1</text>
+<text x="257" y="498" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 2</text>
+<text x="424" y="498" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 3</text>
+<text x="591" y="498" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 4</text>
+<text x="325" y="521" text-anchor="middle" font-size="21" font-weight="700" fill="var(--text)">Latency • задержка в секундах</text>
+<rect x="78" y="678" width="525" height="1" rx="0" fill="var(--axis)" fill-opacity="0.4"/>
+<text x="64" y="684" text-anchor="end" font-size="19" font-weight="400" fill="var(--axis)">1,4</text>
+<rect x="78" y="612" width="525" height="1" rx="0" fill="var(--axis)" fill-opacity="0.4"/>
+<text x="64" y="618" text-anchor="end" font-size="19" font-weight="400" fill="var(--axis)">1,7</text>
+<rect x="78" y="546" width="525" height="1" rx="0" fill="var(--axis)" fill-opacity="0.4"/>
+<text x="64" y="552" text-anchor="end" font-size="19" font-weight="400" fill="var(--axis)">2</text>
+<path d="M90 623.77L257 628.26L424 584.27L591 590.86" fill="none" stroke="var(--blue)" stroke-width="3"/>
+<circle cx="90" cy="623.77" r="4" fill="var(--blue)"/>
+<circle cx="257" cy="628.26" r="4" fill="var(--blue)"/>
+<circle cx="424" cy="584.27" r="4" fill="var(--blue)"/>
+<circle cx="591" cy="590.86" r="4" fill="var(--blue)"/>
+<path d="M90 548.69L257 576.60L424 630.96L591 561.92" fill="none" stroke="var(--gold)" stroke-width="3"/>
+<circle cx="90" cy="548.69" r="4" fill="var(--gold)"/>
+<circle cx="257" cy="576.6" r="4" fill="var(--gold)"/>
+<circle cx="424" cy="630.96" r="4" fill="var(--gold)"/>
+<circle cx="591" cy="561.92" r="4" fill="var(--gold)"/>
+<path d="M90 618.41L257 650.06L424 636.37L591 586.47" fill="none" stroke="var(--green)" stroke-width="3"/>
+<circle cx="90" cy="618.41" r="4" fill="var(--green)"/>
+<circle cx="257" cy="650.06" r="4" fill="var(--green)"/>
+<circle cx="424" cy="636.37" r="4" fill="var(--green)"/>
+<circle cx="591" cy="586.47" r="4" fill="var(--green)"/>
+<path d="M90 643.20L257 616.58L424 652.16L591 604.44" fill="none" stroke="var(--red)" stroke-width="3"/>
+<circle cx="90" cy="643.2" r="4" fill="var(--red)"/>
+<circle cx="257" cy="616.58" r="4" fill="var(--red)"/>
+<circle cx="424" cy="652.16" r="4" fill="var(--red)"/>
+<circle cx="591" cy="604.44" r="4" fill="var(--red)"/>
+<text x="90" y="703" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 1</text>
+<text x="257" y="703" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 2</text>
+<text x="424" y="703" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 3</text>
+<text x="591" y="703" text-anchor="middle" font-size="18" font-weight="400" fill="var(--axis)">№ 4</text>
+<text x="325" y="739" text-anchor="middle" font-size="19" font-weight="400" fill="var(--axis)">Номера заданий обозначают разные запросы.</text>
+</svg>

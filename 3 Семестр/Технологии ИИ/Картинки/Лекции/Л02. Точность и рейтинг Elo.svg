@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="480" viewBox="0 0 650 480" font-family="Arial, sans-serif">
+<title>Две шкалы оценки моделей</title>
+<style>
+:root {--axis:#596579;--text:#20293a;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark) {:root {--axis:#9aa0a6;--text:#d4d4d4;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#181c22}}
+</style>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L7 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<rect width="650" height="480" rx="16" fill="var(--bg)"/>
+<text x="325" y="34" text-anchor="middle" font-size="23" font-weight="700" fill="var(--text)">Две шкалы оценки моделей</text>
+<text x="325" y="76" text-anchor="middle" font-size="22" font-weight="700" fill="var(--blue)">GPQA Diamond • доля верных ответов</text>
+<text x="202" y="119" text-anchor="end" font-size="20" font-weight="400" fill="var(--text)">Эксперты OpenAI</text>
+<rect x="220" y="99" width="278.8" height="24" rx="0" fill="var(--blue)" fill-opacity="1"/>
+<text x="508.8" y="119" text-anchor="start" font-size="20" font-weight="700" fill="var(--blue)">69,7 %</text>
+<text x="202" y="159" text-anchor="end" font-size="20" font-weight="400" fill="var(--text)">o1-preview</text>
+<rect x="220" y="139" width="293.2" height="24" rx="0" fill="var(--blue)" fill-opacity="1"/>
+<text x="523.2" y="159" text-anchor="start" font-size="20" font-weight="700" fill="var(--blue)">73,3 %</text>
+<text x="202" y="199" text-anchor="end" font-size="20" font-weight="400" fill="var(--text)">o1 (17.12.2024)</text>
+<rect x="220" y="179" width="302.8" height="24" rx="0" fill="var(--blue)" fill-opacity="1"/>
+<text x="532.8" y="199" text-anchor="start" font-size="20" font-weight="700" fill="var(--blue)">75,7 %</text>
+<text x="325" y="246" text-anchor="middle" font-size="22" font-weight="700" fill="var(--green)">GDPval-AA v2 • рейтинг Elo</text>
+<text x="202" y="288" text-anchor="end" font-size="20" font-weight="400" fill="var(--text)">Эксперт</text>
+<rect x="220" y="282" width="370" height="1" rx="0" fill="var(--axis)" fill-opacity="0.5"/>
+<circle cx="220.0" cy="282" r="7" fill="var(--green)"/>
+<text x="234.0" y="275" text-anchor="start" font-size="20" font-weight="700" fill="var(--green)">1000</text>
+<text x="202" y="334" text-anchor="end" font-size="20" font-weight="400" fill="var(--text)">GPT-5.5 (xhigh)</text>
+<rect x="220" y="328" width="370" height="1" rx="0" fill="var(--axis)" fill-opacity="0.5"/>
+<circle cx="469.57" cy="328" r="7" fill="var(--green)"/>
+<text x="483.57" y="321" text-anchor="start" font-size="20" font-weight="700" fill="var(--green)">1531</text>
+<text x="202" y="380" text-anchor="end" font-size="20" font-weight="400" fill="var(--text)">Claude Opus 4.8</text>
+<rect x="220" y="374" width="370" height="1" rx="0" fill="var(--axis)" fill-opacity="0.5"/>
+<circle cx="519.8599999999999" cy="374" r="7" fill="var(--green)"/>
+<text x="533.8599999999999" y="367" text-anchor="start" font-size="20" font-weight="700" fill="var(--green)">1638</text>
+<text x="325" y="424" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">Внизу отсчёт от 1 000. Сравниваем разности Elo.</text>
+<text x="325" y="455" text-anchor="middle" font-size="19" font-weight="400" fill="var(--axis)">OpenAI • Epoch AI • Artificial Analysis, индекс v4.1</text>
+</svg>

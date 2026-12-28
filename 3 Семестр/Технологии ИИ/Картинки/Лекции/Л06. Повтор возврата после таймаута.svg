@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="476" viewBox="0 0 600 476" font-family="Segoe UI, Arial, sans-serif">
+<title>Л06. Повтор возврата после таймаута</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="476" rx="14" fill="var(--bg)"/>
+<rect x="30" y="14" width="540" height="72" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="300.0" y="43" text-anchor="middle" fill="var(--blue)" font-size="21" font-weight="650">Возврат по заявке R1</text>
+<text x="300.0" y="71" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Сервис записал выплату</text>
+<path d="M300.0 87v22" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="30" y="111" width="540" height="72" fill="var(--gold)" fill-opacity="0.06" rx="10" stroke="var(--gold)" stroke-width="2"/>
+<text x="300.0" y="140" text-anchor="middle" fill="var(--gold)" font-size="21" font-weight="650">Ответ не пришёл вовремя</text>
+<text x="300.0" y="168" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Для агента результат пока неизвестен</text>
+<path d="M300 183V208H153V232" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<path d="M300 208H447V232" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="14" y="234" width="278" height="72" fill="var(--red)" fill-opacity="0.06" rx="10" stroke="var(--red)" stroke-width="2"/>
+<text x="153.0" y="263" text-anchor="middle" fill="var(--red)" font-size="21" font-weight="650">Новая заявка R2</text>
+<text x="153.0" y="291" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">для той же выплаты</text>
+<path d="M153.0 307v22" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="14" y="331" width="278" height="72" fill="var(--red)" fill-opacity="0.06" rx="10" stroke="var(--red)" stroke-width="2"/>
+<text x="153.0" y="360" text-anchor="middle" fill="var(--red)" font-size="21" font-weight="650">Две выплаты</text>
+<text x="153.0" y="388" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Ошибка</text>
+<rect x="308" y="234" width="278" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="447.0" y="263" text-anchor="middle" fill="var(--green)" font-size="21" font-weight="650">Проверка R1</text>
+<text x="447.0" y="291" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Выплата найдена</text>
+<path d="M447.0 307v22" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="308" y="331" width="278" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="447.0" y="360" text-anchor="middle" fill="var(--green)" font-size="21" font-weight="650">Одна выплата</text>
+<text x="447.0" y="388" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Повтор не нужен</text>
+<text x="300" y="447" text-anchor="middle" fill="var(--axis)" font-size="23" font-weight="650">Итог проверяем по журналу операций</text>
+</svg>

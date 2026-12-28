@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="606" viewBox="0 0 600 606" font-family="Segoe UI, Arial, sans-serif">
+<title>Л05. Контекст агента в SDD</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="606" rx="14" fill="var(--bg)"/>
+<rect x="20" y="16" width="268" height="72" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="154.0" y="45" text-anchor="middle" fill="var(--blue)" font-size="21" font-weight="650">Память проекта</text>
+<text x="154.0" y="73" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Правила, архитектура</text>
+<rect x="312" y="16" width="268" height="72" fill="var(--gold)" fill-opacity="0.06" rx="10" stroke="var(--gold)" stroke-width="2"/>
+<text x="446.0" y="45" text-anchor="middle" fill="var(--gold)" font-size="21" font-weight="650">Описание изменения</text>
+<text x="446.0" y="73" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Цель, план, контракты</text>
+<path d="M154 89V112H252V136" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<path d="M446 89V112H348V136" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="137" y="138" width="326" height="44" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="300.0" y="167" text-anchor="middle" fill="var(--green)" font-size="21" font-weight="650">Агент и его инструменты</text>
+<path d="M300 183V208" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="45" y="210" width="510" height="44" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="300.0" y="239" text-anchor="middle" fill="var(--green)" font-size="21" font-weight="650">Изменения кода и тестов</text>
+<rect x="30" y="295" width="540" height="72" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="300.0" y="324" text-anchor="middle" fill="var(--blue)" font-size="21" font-weight="650">Kiro · редактор</text>
+<text x="300.0" y="352" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">steering → требования → проект → задачи</text>
+<rect x="30" y="398" width="540" height="72" fill="var(--gold)" fill-opacity="0.06" rx="10" stroke="var(--gold)" stroke-width="2"/>
+<text x="300.0" y="427" text-anchor="middle" fill="var(--gold)" font-size="21" font-weight="650">Spec Kit · команды и шаблоны</text>
+<text x="300.0" y="455" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Принципы → спецификация → план → задачи</text>
+<rect x="30" y="501" width="540" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="300.0" y="530" text-anchor="middle" fill="var(--green)" font-size="21" font-weight="650">Tessl · MCP и AGENTS.md</text>
+<text x="300.0" y="558" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Модуль.spec.md ↔ код модуля</text>
+</svg>

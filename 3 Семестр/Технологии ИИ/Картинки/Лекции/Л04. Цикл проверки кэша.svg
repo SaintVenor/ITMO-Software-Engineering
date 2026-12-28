@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 397" width="720" height="595.5" font-family="Segoe UI, Arial, sans-serif" font-size="17">
+<title>Цикл проверки кэша</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#202328}}
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="480" height="397" rx="14" fill="var(--bg)"/>
+<text x="174" y="30" text-anchor="middle" fill="var(--text)" font-weight="650">Почему вернулось старое значение?</text>
+<path d="M175 42V67" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="25" y="68" width="295" height="60" rx="8" fill="var(--blue)" fill-opacity=".09" stroke="var(--blue)" stroke-width="1.6"/>
+<text x="172" y="93" text-anchor="middle" fill="var(--blue)" font-weight="650">Модель выбирает шаг</text>
+<text x="172" y="115" text-anchor="middle" fill="var(--text)" font-weight="400">с учётом наблюдений</text>
+<path d="M172 128V175" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<text x="224" y="156" text-anchor="middle" fill="var(--text)" font-weight="400">Вызов</text>
+<rect x="25" y="176" width="295" height="65" rx="8" fill="var(--green)" fill-opacity=".09" stroke="var(--green)" stroke-width="1.6"/>
+<text x="172" y="202" text-anchor="middle" fill="var(--green)" font-weight="650">Среда проверяет права</text>
+<text x="172" y="225" text-anchor="middle" fill="var(--text)" font-weight="400">и запускает unittest</text>
+<path d="M172 241V276" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="25" y="277" width="295" height="87" rx="8" fill="var(--red)" fill-opacity=".09" stroke="var(--red)" stroke-width="1.6"/>
+<text x="172" y="302" text-anchor="middle" fill="var(--red)" font-weight="650">Результат при t = 60</text>
+<text x="172" y="328" text-anchor="middle" fill="var(--text)" font-weight="400">Ожидалось value-2</text>
+<text x="172" y="350" text-anchor="middle" fill="var(--text)" font-weight="400">Получено value-1</text>
+<path d="M320 318H344V118H321" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M320 88H403V175" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<text x="396" y="78" text-anchor="middle" fill="var(--text)" font-weight="400">Ответ</text>
+<rect x="358" y="176" width="113" height="113" rx="8" fill="var(--gold)" fill-opacity=".09" stroke="var(--gold)" stroke-width="1.6"/>
+<text x="414" y="204" text-anchor="middle" fill="var(--gold)" font-weight="650">Условие</text>
+<text x="414" y="226" text-anchor="middle" fill="var(--text)" font-weight="400">пропускает</text>
+<text x="414" y="248" text-anchor="middle" fill="var(--text)" font-weight="400">случай</text>
+<text x="414" y="270" text-anchor="middle" fill="var(--text)" font-weight="400">равенства</text>
+</svg>

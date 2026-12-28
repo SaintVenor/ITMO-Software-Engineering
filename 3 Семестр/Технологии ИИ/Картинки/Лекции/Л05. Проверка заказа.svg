@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="510" viewBox="0 0 600 510" font-family="Segoe UI, Arial, sans-serif">
+<title>Л05. Проверка заказа</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="510" rx="14" fill="var(--bg)"/>
+<rect x="30" y="14" width="540" height="72" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="300.0" y="43" text-anchor="middle" fill="var(--blue)" font-size="21" font-weight="650">Читаемое условие и схема данных</text>
+<text x="300.0" y="71" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">quantity — число строго больше нуля</text>
+<path d="M300.0 87v22" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="30" y="111" width="540" height="72" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="300.0" y="140" text-anchor="middle" fill="var(--blue)" font-size="21" font-weight="650">Генератор или агент</text>
+<text x="300.0" y="168" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Тип Order, валидатор и контрактные тесты</text>
+<path d="M300.0 184v22" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="30" y="208" width="540" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="300.0" y="237" text-anchor="middle" fill="var(--green)" font-size="21" font-weight="650">Проверки перед выпуском</text>
+<text x="300.0" y="265" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Сборка проходит, если тесты успешны</text>
+<path d="M300.0 281v22" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="30" y="305" width="540" height="72" fill="var(--gold)" fill-opacity="0.06" rx="10" stroke="var(--gold)" stroke-width="2"/>
+<text x="300.0" y="334" text-anchor="middle" fill="var(--gold)" font-size="21" font-weight="650">Обработка POST /orders</text>
+<text x="300.0" y="362" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Валидатор проверяет каждое сообщение</text>
+<path d="M300 374V398H156V423" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<path d="M300 398H444V423" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="20" y="425" width="272" height="72" fill="var(--red)" fill-opacity="0.06" rx="10" stroke="var(--red)" stroke-width="2"/>
+<text x="156.0" y="454" text-anchor="middle" fill="var(--red)" font-size="21" font-weight="650">−1 или 0</text>
+<text x="156.0" y="482" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">400 · отказ</text>
+<rect x="308" y="425" width="272" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="444.0" y="454" text-anchor="middle" fill="var(--green)" font-size="20" font-weight="650">1</text>
+<text x="444.0" y="482" text-anchor="middle" fill="var(--text)" font-size="20" font-weight="400">Дальнейшая обработка</text>
+</svg>

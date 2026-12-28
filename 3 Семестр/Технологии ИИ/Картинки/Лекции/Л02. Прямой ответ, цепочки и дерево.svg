@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="390" viewBox="0 0 650 390" font-family="Arial, sans-serif">
+<title>Как устроен поиск решения</title>
+<style>
+:root {--axis:#596579;--text:#20293a;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark) {:root {--axis:#9aa0a6;--text:#d4d4d4;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#181c22}}
+</style>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L7 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<rect width="650" height="390" rx="16" fill="var(--bg)"/>
+<text x="325" y="34" text-anchor="middle" font-size="23" font-weight="700" fill="var(--text)">Как устроен поиск решения</text>
+<text x="20" y="95" text-anchor="start" font-size="21" font-weight="700" fill="var(--axis)">Прямой ответ</text>
+<circle cx="192" cy="88" r="7" fill="var(--axis)"/>
+<path d="M192 88H224" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M224 88H606" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<circle cx="618" cy="88" r="7" fill="var(--axis)"/>
+<text x="20" y="171" text-anchor="start" font-size="21" font-weight="700" fill="var(--blue)">CoT</text>
+<circle cx="192" cy="164" r="7" fill="var(--blue)"/>
+<path d="M192 164H224" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="224" y="142" width="111" height="44" rx="8" fill="var(--blue)" fill-opacity="0.11"/>
+<text x="279" y="171" text-anchor="middle" font-size="20" font-weight="400" fill="var(--blue)">Условия</text>
+<path d="M335 164h17" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="355" y="142" width="111" height="44" rx="8" fill="var(--blue)" fill-opacity="0.11"/>
+<text x="410" y="171" text-anchor="middle" font-size="20" font-weight="400" fill="var(--blue)">Расчёт</text>
+<path d="M466 164h17" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="486" y="142" width="111" height="44" rx="8" fill="var(--blue)" fill-opacity="0.11"/>
+<text x="541" y="171" text-anchor="middle" font-size="20" font-weight="400" fill="var(--blue)">Вывод</text>
+<path d="M597 164h17" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<circle cx="618" cy="164" r="7" fill="var(--blue)"/>
+<text x="20" y="246" text-anchor="start" font-size="21" font-weight="700" fill="var(--green)">CoV</text>
+<circle cx="192" cy="239" r="7" fill="var(--green)"/>
+<path d="M192 239H224" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="224" y="217" width="111" height="44" rx="8" fill="var(--green)" fill-opacity="0.11"/>
+<text x="279" y="246" text-anchor="middle" font-size="20" font-weight="400" fill="var(--green)">Черновик</text>
+<path d="M335 239h17" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="355" y="217" width="111" height="44" rx="8" fill="var(--green)" fill-opacity="0.11"/>
+<text x="410" y="246" text-anchor="middle" font-size="20" font-weight="400" fill="var(--green)">Проверки</text>
+<path d="M466 239h17" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="486" y="217" width="111" height="44" rx="8" fill="var(--green)" fill-opacity="0.11"/>
+<text x="541" y="246" text-anchor="middle" font-size="20" font-weight="400" fill="var(--green)">Правка</text>
+<path d="M597 239h17" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<circle cx="618" cy="239" r="7" fill="var(--green)"/>
+<text x="20" y="331" text-anchor="start" font-size="21" font-weight="700" fill="var(--gold)">ToT</text>
+<circle cx="192" cy="324" r="7" fill="var(--gold)"/>
+<path d="M192 324H224" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M224 324L270 291H450" fill="none" stroke="var(--gold)" stroke-width="2"/>
+<text x="473" y="297" text-anchor="middle" font-size="22" font-weight="700" fill="var(--gold)">×</text>
+<path d="M224 324L270 324H450" fill="none" stroke="var(--gold)" stroke-width="2"/>
+<text x="473" y="330" text-anchor="middle" font-size="22" font-weight="700" fill="var(--gold)">✓</text>
+<path d="M224 324L270 357H450" fill="none" stroke="var(--gold)" stroke-width="2"/>
+<text x="473" y="363" text-anchor="middle" font-size="22" font-weight="700" fill="var(--gold)">×</text>
+<path d="M492 324H606" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<circle cx="618" cy="324" r="7" fill="var(--gold)"/>
+<text x="400" y="73" text-anchor="middle" font-size="20" font-weight="400" fill="var(--axis)">Один переход</text>
+<text x="355" y="316" text-anchor="middle" font-size="20" font-weight="400" fill="var(--gold)">Варианты</text>
+</svg>

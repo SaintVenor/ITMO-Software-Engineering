@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="512" viewBox="0 0 500 512" font-family="Arial, sans-serif" text-anchor="middle">
+<title>От прототипа до проверки интерфейса</title>
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#202329}}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--axis)"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="var(--bg)"/>
+<rect x="52" y="12" width="396" height="47" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="250" y="41.5" font-size="18" fill="var(--blue)">Задача и ограничения дизайн-системы</text>
+<path d="M250 59V84" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="52" y="85" width="396" height="47" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="250" y="114.5" font-size="18" fill="var(--blue)">Прототип и его уточнение</text>
+<path d="M88 132V158" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="10" y="159" width="156" height="80" rx="10" stroke-width="1.8" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.07"/>
+<text x="88" y="190" font-size="18" fill="var(--gold)">Макет</text>
+<text x="88" y="218" font-size="17" fill="var(--text)">Внешний вид</text>
+<path d="M88 239L148 275" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="172" y="159" width="156" height="80" rx="10" stroke-width="1.8" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.07"/>
+<text x="250" y="190" font-size="18" fill="var(--gold)">Спецификация</text>
+<text x="250" y="218" font-size="17" fill="var(--text)">Поведение</text>
+<path d="M250 239L250 275" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="334" y="159" width="156" height="80" rx="10" stroke-width="1.8" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.07"/>
+<text x="412" y="190" font-size="18" fill="var(--gold)">Компоненты</text>
+<text x="412" y="218" font-size="17" fill="var(--text)">Правила кода</text>
+<path d="M412 239L352 275" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="40" y="276" width="420" height="48" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="250" y="306" font-size="18" fill="var(--blue)">Задание агенту и критерии приёмки</text>
+<path d="M250 324V349" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="40" y="350" width="420" height="48" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="250" y="380" font-size="18" fill="var(--blue)">Агент вносит изменения в проект</text>
+<path d="M250 398V423" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="40" y="424" width="420" height="73" rx="10" stroke-width="1.8" stroke="var(--green)" fill="var(--green)" fill-opacity="0.07"/>
+<text x="250" y="451" font-size="18" fill="var(--green)">Разработчик проверяет</text>
+<text x="250" y="480" font-size="18" fill="var(--text)">Сценарий, внешний вид, доступность</text>
+</svg>

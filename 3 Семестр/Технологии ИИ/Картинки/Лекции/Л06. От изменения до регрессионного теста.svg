@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="488" viewBox="0 0 600 488" font-family="Segoe UI, Arial, sans-serif">
+<title>Л06. От изменения до регрессионного теста</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="488" rx="14" fill="var(--bg)"/>
+<rect x="30" y="14" width="540" height="100" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="300.0" y="43" text-anchor="middle" fill="var(--blue)" font-size="21" font-weight="650">Сравнение методов генерации</text>
+<text x="300.0" y="71" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">22 126 тестов в совокупности</text>
+<text x="300.0" y="99" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Часть методов не получала правку</text>
+<path d="M18 137H582" fill="none" stroke="var(--axis)" stroke-width="2" opacity="0.45"/>
+<text x="300" y="177" text-anchor="middle" fill="var(--axis)" font-size="23" font-weight="650">Проверка сигналов инженерами</text>
+<rect x="30" y="202" width="540" height="72" fill="var(--gold)" fill-opacity="0.06" rx="10" stroke="var(--gold)" stroke-width="2"/>
+<text x="300.0" y="231" text-anchor="middle" fill="var(--gold)" font-size="21" font-weight="650">41 обращение к инженерам</text>
+<text x="300.0" y="259" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">с просьбой проверить возможную ошибку</text>
+<path d="M300.0 275v21" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="30" y="298" width="540" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="300.0" y="327" text-anchor="middle" fill="var(--green)" font-size="21" font-weight="650">8 подтверждённых ошибок</text>
+<text x="300.0" y="355" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">По аннотации и разделу 5 работы Meta</text>
+<path d="M300.0 371v21" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="30" y="394" width="540" height="72" fill="var(--red)" fill-opacity="0.06" rx="10" stroke="var(--red)" stroke-width="2"/>
+<text x="300.0" y="423" text-anchor="middle" fill="var(--red)" font-size="21" font-weight="650">Оценка последствий</text>
+<text x="300.0" y="451" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">4 могли привести к серьёзным сбоям</text>
+</svg>

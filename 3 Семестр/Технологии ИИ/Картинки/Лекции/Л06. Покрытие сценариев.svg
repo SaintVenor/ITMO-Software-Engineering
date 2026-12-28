@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="373" viewBox="0 0 600 373" font-family="Segoe UI, Arial, sans-serif">
+<title>Л06. Покрытие сценариев</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="373" rx="14" fill="var(--bg)"/>
+<text x="300" y="35" text-anchor="middle" fill="var(--text)" font-size="23" font-weight="650">Покрытие сценариев · учебный пример</text>
+<text x="69" y="309.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">0%</text>
+<path d="M80 302.0H580" fill="none" stroke="var(--axis)" stroke-width="2" opacity="0.45"/>
+<text x="69" y="252.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">20%</text>
+<path d="M80 245.0H580" fill="none" stroke="var(--axis)" stroke-width="2" opacity="0.45"/>
+<text x="69" y="195.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">40%</text>
+<path d="M80 188.0H580" fill="none" stroke="var(--axis)" stroke-width="2" opacity="0.45"/>
+<text x="69" y="138.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">60%</text>
+<path d="M80 131.0H580" fill="none" stroke="var(--axis)" stroke-width="2" opacity="0.45"/>
+<text x="69" y="81.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">80%</text>
+<path d="M80 74.0H580" fill="none" stroke="var(--axis)" stroke-width="2" opacity="0.45"/>
+<rect x="106" y="279.2" width="72" height="22.8" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="142" y="268.2" text-anchor="middle" fill="var(--blue)" font-size="22" font-weight="650">8%</text>
+<text x="142" y="330" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="650">A</text>
+<rect x="230" y="250.7" width="72" height="51.300000000000004" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="266" y="239.7" text-anchor="middle" fill="var(--blue)" font-size="22" font-weight="650">18%</text>
+<text x="266" y="330" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="650">B</text>
+<rect x="354" y="202.25" width="72" height="99.75" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="390" y="191.25" text-anchor="middle" fill="var(--blue)" font-size="22" font-weight="650">35%</text>
+<text x="390" y="330" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="650">C</text>
+<rect x="478" y="128.15" width="72" height="173.85" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="514" y="117.15" text-anchor="middle" fill="var(--blue)" font-size="22" font-weight="650">61%</text>
+<text x="514" y="330" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="650">D</text>
+<text x="330" y="360" text-anchor="middle" fill="var(--axis)" font-size="21" font-weight="400">Версия набора</text>
+</svg>

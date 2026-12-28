@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="376" viewBox="0 0 600 376" font-family="Segoe UI, Arial, sans-serif">
+<title>Л06. Качество при одинаковой стоимости</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="376" rx="14" fill="var(--bg)"/>
+<path d="M48 312V32" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<path d="M48 312H572" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<text x="63" y="34" text-anchor="start" fill="var(--axis)" font-size="22" font-weight="400">Качество</text>
+<text x="569" y="349" text-anchor="end" fill="var(--axis)" font-size="22" font-weight="400">Стоимость</text>
+<path d="M95 267Q175 130 271 112T506 78" fill="none" stroke="var(--blue)" stroke-width="3" opacity="1"/>
+<path d="M271 112V236" fill="none" stroke="var(--axis)" stroke-width="2" opacity="0.65"/>
+<rect x="88" y="260" width="14" height="14" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="80" y="253" text-anchor="middle" fill="var(--blue)" font-size="24" font-weight="650">A</text>
+<rect x="264" y="105" width="14" height="14" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="256" y="98" text-anchor="middle" fill="var(--blue)" font-size="24" font-weight="650">B</text>
+<rect x="499" y="71" width="14" height="14" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="491" y="64" text-anchor="middle" fill="var(--blue)" font-size="24" font-weight="650">C</text>
+<rect x="264" y="229" width="14" height="14" fill="var(--red)" fill-opacity="1" rx="0" stroke="var(--red)" stroke-width="0"/>
+<text x="256" y="222" text-anchor="middle" fill="var(--red)" font-size="24" font-weight="650">D</text>
+<text x="322" y="193" text-anchor="start" fill="var(--text)" font-size="21" font-weight="400">Цена совпадает,</text>
+<text x="322" y="224" text-anchor="start" fill="var(--text)" font-size="21" font-weight="650">B лучше D</text>
+</svg>

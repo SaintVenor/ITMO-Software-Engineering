@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" font-family="Segoe UI, Arial, sans-serif">
+<title>Л05. Уровни абстракции</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="380" rx="14" fill="var(--bg)"/>
+<rect x="107.0" y="18" width="426" height="44" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="320.0" y="47" text-anchor="middle" fill="var(--blue)" font-size="20" font-weight="650">5 · Требование на естественном языке</text>
+<rect x="95.0" y="90" width="450" height="44" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="320.0" y="119" text-anchor="middle" fill="var(--blue)" font-size="20" font-weight="650">4 · Декларативный запрос SQL</text>
+<rect x="83.0" y="162" width="474" height="44" fill="var(--axis)" fill-opacity="0.06" rx="10" stroke="var(--axis)" stroke-width="2"/>
+<text x="320.0" y="191" text-anchor="middle" fill="var(--axis)" font-size="20" font-weight="650">3 · Программа на C или Java</text>
+<rect x="71.0" y="234" width="498" height="44" fill="var(--axis)" fill-opacity="0.06" rx="10" stroke="var(--axis)" stroke-width="2"/>
+<text x="320.0" y="263" text-anchor="middle" fill="var(--axis)" font-size="20" font-weight="650">2 · Команды ассемблера</text>
+<rect x="59.0" y="306" width="522" height="44" fill="var(--axis)" fill-opacity="0.06" rx="10" stroke="var(--axis)" stroke-width="2"/>
+<text x="320.0" y="335" text-anchor="middle" fill="var(--axis)" font-size="20" font-weight="650">1 · Двоичный машинный код</text>
+<path d="M28 331V31" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+</svg>

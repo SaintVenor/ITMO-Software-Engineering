@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 371" width="720" height="556.5" font-family="Segoe UI, Arial, sans-serif" font-size="17">
+<title>Кто читает файл</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#202328}}
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="480" height="371" rx="14" fill="var(--bg)"/>
+<rect x="28" y="16" width="424" height="65" rx="8" fill="var(--blue)" fill-opacity=".09" stroke="var(--blue)" stroke-width="1.6"/>
+<text x="240" y="42" text-anchor="middle" fill="var(--blue)" font-weight="650">Ollama   ·   Qwen3.5-4B</text>
+<text x="240" y="65" text-anchor="middle" fill="var(--text)" font-weight="400">Вычисления на CPU или GPU</text>
+<path d="M65 177V82" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M415 81V176" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<text x="135" y="112" text-anchor="middle" fill="var(--text)" font-weight="400">Запрос и</text>
+<text x="135" y="135" text-anchor="middle" fill="var(--text)" font-weight="400">результат</text>
+<text x="135" y="158" text-anchor="middle" fill="var(--text)" font-weight="400">чтения</text>
+<text x="333" y="113" text-anchor="middle" fill="var(--text)" font-weight="400">Предложение</text>
+<text x="333" y="136" text-anchor="middle" fill="var(--text)" font-weight="400">вызвать read</text>
+<rect x="28" y="177" width="424" height="63" rx="8" fill="var(--green)" fill-opacity=".09" stroke="var(--green)" stroke-width="1.6"/>
+<text x="240" y="202" text-anchor="middle" fill="var(--green)" font-weight="650">Клиент OpenCode</text>
+<text x="240" y="225" text-anchor="middle" fill="var(--text)" font-weight="400">Проверяет права и вызывает инструмент</text>
+<path d="M65 240V306" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M415 307V241" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<text x="144" y="280" text-anchor="middle" fill="var(--text)" font-weight="400">Чтение файла</text>
+<text x="322" y="280" text-anchor="middle" fill="var(--text)" font-weight="400">Текст раздела</text>
+<rect x="28" y="307" width="424" height="47" rx="8" fill="var(--gold)" fill-opacity=".09" stroke="var(--gold)" stroke-width="1.6"/>
+<text x="240" y="336" text-anchor="middle" fill="var(--gold)" font-weight="650">README.md   ·   раздел «Тесты»</text>
+</svg>

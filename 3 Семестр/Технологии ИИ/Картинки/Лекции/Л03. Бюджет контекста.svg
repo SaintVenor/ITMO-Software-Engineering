@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 245" width="720" height="367.5" font-family="Segoe UI, Arial, sans-serif" font-size="17">
+<title>Бюджет контекста</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme:dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#202328}}
+</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="480" height="245" rx="14" fill="var(--bg)"/>
+<text x="240" y="31" text-anchor="middle" fill="var(--text)" font-weight="650">Окно сервера  ·  4096 токенов</text>
+<rect x="24" y="48" width="168.75" height="46" rx="8" fill="var(--blue)" fill-opacity=".09" stroke="var(--blue)" stroke-width="1.6"/>
+<text x="108.375" y="77" text-anchor="middle" fill="var(--blue)" font-weight="650">1600</text>
+<rect x="192.75" y="48" width="182.25" height="46" rx="8" fill="var(--green)" fill-opacity=".09" stroke="var(--green)" stroke-width="1.6"/>
+<text x="283.875" y="77" text-anchor="middle" fill="var(--green)" font-weight="650">1728</text>
+<rect x="375" y="48" width="81" height="46" rx="8" fill="var(--gold)" fill-opacity=".09" stroke="var(--gold)" stroke-width="1.6"/>
+<text x="415.5" y="77" text-anchor="middle" fill="var(--gold)" font-weight="650">768</text>
+<text x="26" y="122" text-anchor="start" fill="var(--blue)" font-weight="400">1600   Инструкции, история, вопрос, инструменты</text>
+<text x="26" y="150" text-anchor="start" fill="var(--green)" font-weight="400">1728   Свободно для результата чтения</text>
+<text x="26" y="178" text-anchor="start" fill="var(--gold)" font-weight="400">  768   Резерв на генерацию</text>
+<text x="240" y="220" text-anchor="middle" fill="var(--red)" font-weight="650">Весь файл в 2500 токенов не поместится</text>
+</svg>

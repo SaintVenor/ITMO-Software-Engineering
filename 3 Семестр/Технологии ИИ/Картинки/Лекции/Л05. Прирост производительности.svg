@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="512" viewBox="0 0 600 512" font-family="Segoe UI, Arial, sans-serif">
+<title>Л05. Прирост производительности</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="512" rx="14" fill="var(--bg)"/>
+<text x="300" y="33" text-anchor="middle" fill="var(--text)" font-size="24" font-weight="650">Прирост производительности, %</text>
+<text x="300" y="65" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">136 команд · 27 компаний · схема плотности</text>
+<path d="M67 456.0H575" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.4"/>
+<text x="55" y="463.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">-20</text>
+<path d="M67 404.0H575" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1"/>
+<text x="55" y="411.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">0</text>
+<path d="M67 352.0H575" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.4"/>
+<text x="55" y="359.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">20</text>
+<path d="M67 300.0H575" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.4"/>
+<text x="55" y="307.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">40</text>
+<path d="M67 248.0H575" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.4"/>
+<text x="55" y="255.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">60</text>
+<path d="M67 196.0H575" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.4"/>
+<text x="55" y="203.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">80</text>
+<path d="M67 144.0H575" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.4"/>
+<text x="55" y="151.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">100</text>
+<path d="M67 92.0H575" fill="none" stroke="var(--axis)" stroke-width="1" opacity="0.4"/>
+<text x="55" y="99.0" text-anchor="end" fill="var(--axis)" font-size="19" font-weight="400">120</text>
+<path transform="translate(190 404) scale(.79 1)" d="M0 -275 C-3 -228 -17 -248 -20 -183 S-75 -61 -47 -25 S-3 -2 0 32Z" fill="var(--blue)" fill-opacity=".72" stroke="var(--blue)" stroke-width="2"/>
+<path transform="translate(190 404) scale(.79 1)" d="M0 -107 C9 -88 27 -104 28 -69 S141 -47 73 -25 S81 -3 0 32Z" fill="var(--red)" fill-opacity=".72" stroke="var(--red)" stroke-width="2"/>
+<path transform="translate(410 404) scale(.79 1)" d="M0 -122 C-6 -104 -28 -115 -48 -87 S-204 -49 -103 -30 S-46 6 -23 23 L0 49Z" fill="var(--blue)" fill-opacity=".72" stroke="var(--blue)" stroke-width="2"/>
+<path transform="translate(410 404) scale(.79 1)" d="M0 -80 C4 -67 20 -77 40 -46 S177 -23 106 -10 S23 -5 16 32 L0 67Z" fill="var(--red)" fill-opacity=".72" stroke="var(--red)" stroke-width="2"/>
+<text x="190" y="493" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="650">Greenfield</text>
+<text x="410" y="493" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="650">Brownfield</text>
+<text x="308" y="126" text-anchor="middle" fill="var(--blue)" font-size="20" font-weight="650">Простые задачи</text>
+<text x="308" y="156" text-anchor="middle" fill="var(--red)" font-size="20" font-weight="650">Сложные задачи</text>
+</svg>

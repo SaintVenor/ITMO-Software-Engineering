@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="536" viewBox="0 0 650 536" font-family="Arial, sans-serif">
+<title>Жизненный цикл изменения в продукте</title>
+<style>
+:root {--axis:#596579;--text:#20293a;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark) {:root {--axis:#9aa0a6;--text:#d4d4d4;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#181c22}}
+</style>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L7 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<rect width="650" height="536" rx="16" fill="var(--bg)"/>
+<text x="325" y="34" text-anchor="middle" font-size="23" font-weight="700" fill="var(--text)">Жизненный цикл изменения в продукте</text>
+<rect x="26" y="60" width="265" height="60" rx="10" fill="var(--blue)" fill-opacity="0.11"/>
+<text x="158.5" y="85.5" text-anchor="middle" font-size="20" font-weight="700" fill="var(--blue)">0   Исследование</text>
+<text x="158.5" y="108.5" text-anchor="middle" font-size="20" font-weight="400" fill="var(--blue)">Потребность, требования</text>
+<rect x="360" y="60" width="263" height="60" rx="10" fill="var(--blue)" fill-opacity="0.11"/>
+<text x="491.5" y="85.5" text-anchor="middle" font-size="20" font-weight="700" fill="var(--blue)">1   Проектирование</text>
+<text x="491.5" y="108.5" text-anchor="middle" font-size="20" font-weight="400" fill="var(--blue)">Поиск, выбор решения</text>
+<path d="M291 90H358" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M492 120V155" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="360" y="157" width="263" height="60" rx="10" fill="var(--blue)" fill-opacity="0.11"/>
+<text x="491.5" y="182.5" text-anchor="middle" font-size="20" font-weight="700" fill="var(--blue)">2   Разработка</text>
+<text x="491.5" y="205.5" text-anchor="middle" font-size="20" font-weight="400" fill="var(--blue)">Код и ревью</text>
+<rect x="26" y="157" width="265" height="60" rx="10" fill="var(--red)" fill-opacity="0.11"/>
+<text x="158.5" y="182.5" text-anchor="middle" font-size="20" font-weight="700" fill="var(--red)">Правки</text>
+<text x="158.5" y="205.5" text-anchor="middle" font-size="20" font-weight="400" fill="var(--red)">Отладка и повтор</text>
+<path d="M360 201H293" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M291 174H358" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="360" y="260" width="263" height="60" rx="10" fill="var(--green)" fill-opacity="0.11"/>
+<text x="491.5" y="285.5" text-anchor="middle" font-size="20" font-weight="700" fill="var(--green)">3   Проверка</text>
+<text x="491.5" y="308.5" text-anchor="middle" font-size="20" font-weight="400" fill="var(--green)">Тесты, документация</text>
+<path d="M492 217V258" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M360 290H158V219" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="26" y="370" width="265" height="60" rx="10" fill="var(--gold)" fill-opacity="0.11"/>
+<text x="158.5" y="395.5" text-anchor="middle" font-size="20" font-weight="700" fill="var(--gold)">4   После выпуска</text>
+<text x="158.5" y="418.5" text-anchor="middle" font-size="20" font-weight="400" fill="var(--gold)">Мониторинг, поддержка</text>
+<rect x="360" y="370" width="263" height="60" rx="10" fill="var(--green)" fill-opacity="0.11"/>
+<text x="491.5" y="395.5" text-anchor="middle" font-size="20" font-weight="700" fill="var(--green)">CI/CD</text>
+<text x="491.5" y="418.5" text-anchor="middle" font-size="20" font-weight="400" fill="var(--green)">Сборка, тесты, поставка</text>
+<path d="M492 320V368" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M623 187H636V400H625" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M360 400H293" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M158 430V469H12V90H24" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<text x="322" y="476" text-anchor="middle" font-size="21" font-weight="700" fill="var(--gold)">Новые обращения и идеи</text>
+<text x="325" y="512" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">Ревью и тесты могут вернуть задачу в разработку.</text>
+</svg>

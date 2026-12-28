@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="486" viewBox="0 0 650 486" font-family="Arial, sans-serif">
+<title>Ориентир для выбора подхода</title>
+<style>
+:root {--axis:#596579;--text:#20293a;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark) {:root {--axis:#9aa0a6;--text:#d4d4d4;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#181c22}}
+</style>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L7 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<rect width="650" height="486" rx="16" fill="var(--bg)"/>
+<text x="325" y="34" text-anchor="middle" font-size="23" font-weight="700" fill="var(--text)">Ориентир для выбора подхода</text>
+<text x="29" y="77" text-anchor="start" font-size="21" font-weight="700" fill="var(--axis)">Потребность во внешних знаниях</text>
+<path d="M33 400V94" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M33 400H631" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#tip)"/>
+<text x="625" y="436" text-anchor="end" font-size="21" font-weight="700" fill="var(--axis)">Потребность в адаптации весов</text>
+<text x="325" y="468" text-anchor="middle" font-size="19" font-weight="400" fill="var(--axis)">По обеим осям потребность растёт по стрелке.</text>
+<rect x="51" y="99" width="277" height="137" rx="10" fill="var(--green)" fill-opacity="0.1"/>
+<text x="189" y="131" text-anchor="middle" font-size="22" font-weight="700" fill="var(--green)">RAG</text>
+<text x="189" y="163" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">Найти свежий лимит</text>
+<text x="189" y="190" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">в документации</text>
+<text x="189" y="217" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">для нужной версии.</text>
+<rect x="340" y="99" width="277" height="137" rx="10" fill="var(--blue)" fill-opacity="0.1"/>
+<text x="478" y="131" text-anchor="middle" font-size="22" font-weight="700" fill="var(--blue)">RAG + дообучение</text>
+<text x="478" y="163" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">Найти актуальные факты</text>
+<text x="478" y="190" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">и выдать ответ в стиле,</text>
+<text x="478" y="217" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">освоенном на примерах.</text>
+<rect x="51" y="251" width="277" height="137" rx="10" fill="var(--gold)" fill-opacity="0.1"/>
+<text x="189" y="283" text-anchor="middle" font-size="22" font-weight="700" fill="var(--gold)">Промпт</text>
+<text x="189" y="315" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">Преобразовать текст</text>
+<text x="189" y="342" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">по инструкции</text>
+<text x="189" y="369" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">и образцу в запросе.</text>
+<rect x="340" y="251" width="277" height="137" rx="10" fill="var(--red)" fill-opacity="0.1"/>
+<text x="478" y="283" text-anchor="middle" font-size="22" font-weight="700" fill="var(--red)">Дообучение</text>
+<text x="478" y="315" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">Освоить устойчивый</text>
+<text x="478" y="342" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">стиль ответов на серии</text>
+<text x="478" y="369" text-anchor="middle" font-size="20" font-weight="400" fill="var(--text)">обучающих примеров.</text>
+</svg>

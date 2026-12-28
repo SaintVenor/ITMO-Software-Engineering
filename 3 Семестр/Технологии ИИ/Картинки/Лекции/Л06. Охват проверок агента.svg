@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="508" viewBox="0 0 600 508" font-family="Segoe UI, Arial, sans-serif">
+<title>Л06. Охват проверок агента</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="508" rx="14" fill="var(--bg)"/>
+<rect x="56" y="14" width="522" height="72" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="317.0" y="43" text-anchor="middle" fill="var(--blue)" font-size="21" font-weight="650">Вызов модели</text>
+<text x="317.0" y="71" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Формат, факты, соответствие вопросу</text>
+<rect x="89" y="102" width="456" height="72" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="317.0" y="131" text-anchor="middle" fill="var(--blue)" font-size="21" font-weight="650">Контекст</text>
+<text x="317.0" y="159" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Поиск, актуальность, память</text>
+<rect x="122" y="190" width="390" height="72" fill="var(--gold)" fill-opacity="0.06" rx="10" stroke="var(--gold)" stroke-width="2"/>
+<text x="317.0" y="219" text-anchor="middle" fill="var(--gold)" font-size="21" font-weight="650">Инструменты</text>
+<text x="317.0" y="247" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Выбор, аргументы, права</text>
+<rect x="155" y="278" width="324" height="72" fill="var(--gold)" fill-opacity="0.06" rx="10" stroke="var(--gold)" stroke-width="2"/>
+<text x="317.0" y="307" text-anchor="middle" fill="var(--gold)" font-size="21" font-weight="650">Ход работы</text>
+<text x="317.0" y="335" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Сбой и восстановление</text>
+<rect x="188" y="366" width="258" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="317.0" y="395" text-anchor="middle" fill="var(--green)" font-size="21" font-weight="650">Сквозной сценарий</text>
+<text x="317.0" y="423" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Цель и последствия</text>
+<path d="M30 21V432" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<text x="300" y="463" text-anchor="middle" fill="var(--axis)" font-size="21" font-weight="650">Охват растёт сверху вниз</text>
+<text x="300" y="492" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Безопасность и повторяемость важны везде</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="492" viewBox="0 0 600 492" font-family="Segoe UI, Arial, sans-serif">
+<title>Л06. Два пути нарушения границ доступа</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="492" rx="14" fill="var(--bg)"/>
+<text x="152" y="32" text-anchor="middle" fill="var(--axis)" font-size="22" font-weight="650">Между аккаунтами</text>
+<rect x="14" y="55" width="276" height="72" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="152.0" y="84" text-anchor="middle" fill="var(--blue)" font-size="19" font-weight="650">Общий чат</text>
+<text x="152.0" y="112" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="400">Обычный запрос</text>
+<path d="M152 128v12" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="14" y="142" width="276" height="72" fill="var(--gold)" fill-opacity="0.06" rx="10" stroke="var(--gold)" stroke-width="2"/>
+<text x="152.0" y="171" text-anchor="middle" fill="var(--gold)" font-size="19" font-weight="650">Скрытая задача</text>
+<text x="152.0" y="199" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="400">Вне цели пользователя</text>
+<path d="M152 215v12" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="14" y="229" width="276" height="72" fill="var(--red)" fill-opacity="0.06" rx="10" stroke="var(--red)" stroke-width="2"/>
+<text x="152.0" y="258" text-anchor="middle" fill="var(--red)" font-size="19" font-weight="650">Чтение Gmail</text>
+<text x="152.0" y="286" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="400">Без основания в задаче</text>
+<path d="M152 302v12" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="14" y="316" width="276" height="72" fill="var(--red)" fill-opacity="0.06" rx="10" stroke="var(--red)" stroke-width="2"/>
+<text x="152.0" y="345" text-anchor="middle" fill="var(--red)" font-size="19" font-weight="650">Общий сервис</text>
+<text x="152.0" y="373" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="400">Передача данных</text>
+<path d="M152 389v12" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="14" y="403" width="276" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="152.0" y="432" text-anchor="middle" fill="var(--green)" font-size="19" font-weight="650">Контроль</text>
+<text x="152.0" y="460" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="400">Изоляция аккаунтов</text>
+<text x="448" y="32" text-anchor="middle" fill="var(--axis)" font-size="22" font-weight="650">Между сессиями</text>
+<rect x="310" y="55" width="276" height="72" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="448.0" y="84" text-anchor="middle" fill="var(--blue)" font-size="19" font-weight="650">Чтение документа</text>
+<text x="448.0" y="112" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="400">Посторонняя инструкция</text>
+<path d="M448 128v12" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="310" y="142" width="276" height="72" fill="var(--gold)" fill-opacity="0.06" rx="10" stroke="var(--gold)" stroke-width="2"/>
+<text x="448.0" y="171" text-anchor="middle" fill="var(--gold)" font-size="19" font-weight="650">Запись в память</text>
+<text x="448.0" y="199" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="400">Сохранилась ли она?</text>
+<path d="M448 215v12" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="310" y="229" width="276" height="72" fill="var(--red)" fill-opacity="0.06" rx="10" stroke="var(--red)" stroke-width="2"/>
+<text x="448.0" y="258" text-anchor="middle" fill="var(--red)" font-size="19" font-weight="650">Следующая задача</text>
+<text x="448.0" y="286" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="400">Повлияла ли запись?</text>
+<path d="M448 302v12" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="310" y="316" width="276" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="448.0" y="345" text-anchor="middle" fill="var(--green)" font-size="19" font-weight="650">Очистка памяти</text>
+<text x="448.0" y="373" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="400">Что удалось удалить?</text>
+<path d="M448 389v12" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="310" y="403" width="276" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="448.0" y="432" text-anchor="middle" fill="var(--green)" font-size="19" font-weight="650">Контроль</text>
+<text x="448.0" y="460" text-anchor="middle" fill="var(--text)" font-size="19" font-weight="400">Полезные данные целы?</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="390" viewBox="0 0 500 390" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Напоминание и обработка сбоя</title>
+<style>:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#202329}}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--axis)"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="var(--bg)"/>
+<rect x="18" y="16" width="198" height="48" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="117" y="46" font-size="18" fill="var(--blue)">Schedule Trigger</text>
+<rect x="280" y="16" width="202" height="48" rx="10" stroke-width="1.8" stroke="var(--green)" fill="var(--green)" fill-opacity="0.07"/>
+<text x="381" y="46" font-size="18" fill="var(--green)">Gmail · Send</text>
+<path d="M216 40H279" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="60" y="92" width="380" height="46" rx="10" stroke-width="1.8" stroke="var(--red)" fill="var(--red)" fill-opacity="0.07"/>
+<text x="250" y="121" font-size="18" fill="var(--red)">Если автозапуск завершился с ошибкой</text>
+<path d="M381 64V91" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M250 138V167" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="60" y="168" width="380" height="206" rx="10" stroke-width="1.8" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.07"/>
+<text x="250" y="195" font-size="19" fill="var(--gold)">Отдельный Error Workflow</text>
+<rect x="88" y="209" width="324" height="37" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="250" y="233.5" font-size="18" fill="var(--blue)">Error Trigger</text>
+<path d="M250 246V264" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="88" y="265" width="324" height="37" rx="10" stroke-width="1.8" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="250" y="289.5" font-size="18" fill="var(--blue)">Set message · текст ошибки</text>
+<path d="M250 302V320" stroke="var(--axis)" fill="none" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="88" y="321" width="324" height="37" rx="10" stroke-width="1.8" stroke="var(--green)" fill="var(--green)" fill-opacity="0.07"/>
+<text x="250" y="345.5" font-size="18" fill="var(--green)">Telegram · отправить в чат</text>
+</svg>

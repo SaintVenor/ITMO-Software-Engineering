@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="405" viewBox="0 0 650 405" font-family="Arial, sans-serif">
+<title>Мировые расходы на ИИ • млрд долларов</title>
+<style>
+:root {--axis:#596579;--text:#20293a;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark) {:root {--axis:#9aa0a6;--text:#d4d4d4;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#181c22}}
+</style>
+<defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L7 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<rect width="650" height="405" rx="16" fill="var(--bg)"/>
+<text x="325" y="34" text-anchor="middle" font-size="23" font-weight="700" fill="var(--text)">Мировые расходы на ИИ • млрд долларов</text>
+<rect x="37" y="60" width="15" height="15" rx="0" fill="var(--blue)" fill-opacity="1"/>
+<text x="59" y="74" text-anchor="start" font-size="20" font-weight="400" fill="var(--blue)">Инфраструктура</text>
+<rect x="252" y="60" width="15" height="15" rx="0" fill="var(--green)" fill-opacity="1"/>
+<text x="274" y="74" text-anchor="start" font-size="20" font-weight="400" fill="var(--green)">Услуги</text>
+<rect x="385" y="60" width="15" height="15" rx="0" fill="var(--gold)" fill-opacity="1"/>
+<text x="407" y="74" text-anchor="start" font-size="20" font-weight="400" fill="var(--gold)">ПО</text>
+<rect x="470" y="60" width="15" height="15" rx="0" fill="var(--axis)" fill-opacity="1"/>
+<text x="492" y="74" text-anchor="start" font-size="20" font-weight="400" fill="var(--axis)">Остальное</text>
+<text x="18" y="138" text-anchor="start" font-size="21" font-weight="700" fill="var(--text)">2025</text>
+<rect x="84" y="110" width="134.0222222222222" height="38" rx="0" fill="var(--blue)" fill-opacity="1"/>
+<rect x="218.0222222222222" y="110" width="61.033055555555556" height="38" rx="0" fill="var(--green)" fill-opacity="1"/>
+<rect x="279.05527777777775" y="110" width="39.324444444444445" height="38" rx="0" fill="var(--gold)" fill-opacity="1"/>
+<rect x="318.3797222222222" y="110" width="9.669166666666667" height="38" rx="0" fill="var(--axis)" fill-opacity="1"/>
+<text x="337.0488888888889" y="137" text-anchor="start" font-size="22" font-weight="700" fill="var(--text)">1757</text>
+<text x="84" y="173" text-anchor="start" font-size="20" font-weight="400" fill="var(--blue)">Из них на инфраструктуру 965 млрд (55 %)</text>
+<text x="18" y="223" text-anchor="start" font-size="21" font-weight="700" fill="var(--text)">2026</text>
+<rect x="84" y="195" width="189.7722222222222" height="38" rx="0" fill="var(--blue)" fill-opacity="1"/>
+<rect x="273.77222222222224" y="195" width="81.75625" height="38" rx="0" fill="var(--green)" fill-opacity="1"/>
+<rect x="355.52847222222226" y="195" width="62.841388888888886" height="38" rx="0" fill="var(--gold)" fill-opacity="1"/>
+<rect x="418.36986111111116" y="195" width="16.719722222222224" height="38" rx="0" fill="var(--axis)" fill-opacity="1"/>
+<text x="444.0895833333334" y="222" text-anchor="start" font-size="22" font-weight="700" fill="var(--text)">2528</text>
+<text x="84" y="258" text-anchor="start" font-size="20" font-weight="400" fill="var(--blue)">Из них на инфраструктуру 1366 млрд (54 %)</text>
+<text x="18" y="308" text-anchor="start" font-size="21" font-weight="700" fill="var(--text)">2027</text>
+<rect x="84" y="280" width="242.8072222222222" height="38" rx="0" fill="var(--blue)" fill-opacity="1"/>
+<rect x="326.8072222222222" y="280" width="105.70027777777777" height="38" rx="0" fill="var(--green)" fill-opacity="1"/>
+<rect x="432.5075" y="280" width="88.3536111111111" height="38" rx="0" fill="var(--gold)" fill-opacity="1"/>
+<rect x="520.8611111111111" y="280" width="26.568055555555556" height="38" rx="0" fill="var(--axis)" fill-opacity="1"/>
+<text x="556.4291666666667" y="307" text-anchor="start" font-size="22" font-weight="700" fill="var(--text)">3337</text>
+<text x="84" y="343" text-anchor="start" font-size="20" font-weight="400" fill="var(--blue)">Из них на инфраструктуру 1748 млрд (52 %)</text>
+<text x="325" y="383" text-anchor="middle" font-size="20" font-weight="400" fill="var(--axis)">Оценка и прогноз Gartner от 15 января 2026 года</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="670" viewBox="0 0 600 670" font-family="Segoe UI, Arial, sans-serif">
+<title>Л05. Опрос разработчиков</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="670" rx="14" fill="var(--bg)"/>
+<text x="20" y="36" text-anchor="start" fill="var(--blue)" font-size="23" font-weight="650">Агенты в работе · 31 877 ответов</text>
+<text x="20" y="72" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Используют</text>
+<rect x="344" y="58" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="58" width="50.98499999999999" height="14" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="582" y="72" text-anchor="end" fill="var(--blue)" font-size="20" font-weight="650">30,9%</text>
+<text x="20" y="106" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Планируют</text>
+<rect x="344" y="92" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="92" width="28.709999999999997" height="14" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="582" y="106" text-anchor="end" fill="var(--blue)" font-size="20" font-weight="650">17,4%</text>
+<text x="20" y="140" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Только подсказки в редакторе</text>
+<rect x="344" y="126" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="126" width="22.77" height="14" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="582" y="140" text-anchor="end" fill="var(--blue)" font-size="20" font-weight="650">13,8%</text>
+<text x="20" y="174" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Не планируют</text>
+<rect x="344" y="160" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="160" width="62.535" height="14" fill="var(--blue)" fill-opacity="1" rx="0" stroke="var(--blue)" stroke-width="0"/>
+<text x="582" y="174" text-anchor="end" fill="var(--blue)" font-size="20" font-weight="650">37,9%</text>
+<text x="20" y="242" text-anchor="start" fill="var(--gold)" font-size="23" font-weight="650">Угроза текущей работе · 36 000</text>
+<text x="20" y="278" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Нет</text>
+<rect x="344" y="264" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="264" width="104.94" height="14" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<text x="582" y="278" text-anchor="end" fill="var(--gold)" font-size="20" font-weight="650">63,6%</text>
+<text x="20" y="312" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Нет уверенности</text>
+<rect x="344" y="298" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="298" width="35.144999999999996" height="14" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<text x="582" y="312" text-anchor="end" fill="var(--gold)" font-size="20" font-weight="650">21,3%</text>
+<text x="20" y="346" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Да</text>
+<rect x="344" y="332" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="332" width="24.75" height="14" fill="var(--gold)" fill-opacity="1" rx="0" stroke="var(--gold)" stroke-width="0"/>
+<text x="582" y="346" text-anchor="end" fill="var(--gold)" font-size="20" font-weight="650">15%</text>
+<text x="20" y="414" text-anchor="start" fill="var(--green)" font-size="23" font-weight="650">Трудности · 31 476 · выбор нескольких</text>
+<text x="20" y="450" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Почти верное решение</text>
+<rect x="344" y="436" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="436" width="108.89999999999999" height="14" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<text x="582" y="450" text-anchor="end" fill="var(--green)" font-size="20" font-weight="650">66%</text>
+<text x="20" y="484" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Отладка занимает дольше</text>
+<rect x="344" y="470" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="470" width="74.58" height="14" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<text x="582" y="484" text-anchor="end" fill="var(--green)" font-size="20" font-weight="650">45,2%</text>
+<text x="20" y="518" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Нет регулярного использования</text>
+<rect x="344" y="504" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="504" width="38.775" height="14" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<text x="582" y="518" text-anchor="end" fill="var(--green)" font-size="20" font-weight="650">23,5%</text>
+<text x="20" y="552" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Меньше уверенности в себе</text>
+<rect x="344" y="538" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="538" width="33.0" height="14" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<text x="582" y="552" text-anchor="end" fill="var(--green)" font-size="20" font-weight="650">20%</text>
+<text x="20" y="586" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Трудно понять, как работает код</text>
+<rect x="344" y="572" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="572" width="26.895" height="14" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<text x="582" y="586" text-anchor="end" fill="var(--green)" font-size="20" font-weight="650">16,3%</text>
+<text x="20" y="620" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Другое</text>
+<rect x="344" y="606" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="606" width="19.139999999999997" height="14" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<text x="582" y="620" text-anchor="end" fill="var(--green)" font-size="20" font-weight="650">11,6%</text>
+<text x="20" y="654" text-anchor="start" fill="var(--text)" font-size="19" font-weight="400">Трудностей нет</text>
+<rect x="344" y="640" width="165" height="14" fill="var(--axis)" fill-opacity="0.13" rx="0" stroke="var(--axis)" stroke-width="0"/>
+<rect x="344" y="640" width="6.6" height="14" fill="var(--green)" fill-opacity="1" rx="0" stroke="var(--green)" stroke-width="0"/>
+<text x="582" y="654" text-anchor="end" fill="var(--green)" font-size="20" font-weight="650">4%</text>
+</svg>

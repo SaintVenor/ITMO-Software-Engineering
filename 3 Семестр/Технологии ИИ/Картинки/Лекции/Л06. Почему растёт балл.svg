@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="487" viewBox="0 0 600 487" font-family="Segoe UI, Arial, sans-serif">
+<title>Л06. Почему растёт балл</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a;--bg:#1e2127}}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10Z" fill="var(--axis)"/></marker></defs>
+<rect width="600" height="487" rx="14" fill="var(--bg)"/>
+<rect x="21" y="16" width="501" height="72" fill="var(--green)" fill-opacity="0.06" rx="10" stroke="var(--green)" stroke-width="2"/>
+<text x="271.5" y="45" text-anchor="middle" fill="var(--green)" font-size="21" font-weight="650">Рост возможностей</text>
+<text x="271.5" y="73" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Улучшение сохраняется на новых задачах</text>
+<path d="M523 52H563V322H512" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="21" y="111" width="501" height="72" fill="var(--red)" fill-opacity="0.06" rx="10" stroke="var(--red)" stroke-width="2"/>
+<text x="271.5" y="140" text-anchor="middle" fill="var(--red)" font-size="21" font-weight="650">Утечка заданий</text>
+<text x="271.5" y="168" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Вопросы или решения попали в обучение</text>
+<path d="M523 147H563V322H512" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="21" y="206" width="501" height="72" fill="var(--gold)" fill-opacity="0.06" rx="10" stroke="var(--gold)" stroke-width="2"/>
+<text x="271.5" y="235" text-anchor="middle" fill="var(--gold)" font-size="21" font-weight="650">Подгонка</text>
+<text x="271.5" y="263" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Много итераций настройки на одном тесте</text>
+<path d="M523 242H563V322H512" fill="none" stroke="var(--axis)" stroke-width="2" opacity="1" marker-end="url(#arrow)"/>
+<rect x="90" y="300" width="420" height="44" fill="var(--axis)" fill-opacity="0.06" rx="10" stroke="var(--axis)" stroke-width="2"/>
+<text x="300.0" y="329" text-anchor="middle" fill="var(--axis)" font-size="21" font-weight="650">На знакомом наборе балл вырос</text>
+<path d="M300 345V376" fill="none" stroke="var(--axis)" stroke-width="3" opacity="1" marker-end="url(#arrow)"/>
+<rect x="21" y="378" width="558" height="72" fill="var(--blue)" fill-opacity="0.06" rx="10" stroke="var(--blue)" stroke-width="2"/>
+<text x="300.0" y="407" text-anchor="middle" fill="var(--blue)" font-size="21" font-weight="650">Проверка переноса</text>
+<text x="300.0" y="435" text-anchor="middle" fill="var(--text)" font-size="21" font-weight="400">Отдельный закрытый набор новых заданий</text>
+</svg>
