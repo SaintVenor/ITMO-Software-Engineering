@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="314" viewBox="0 0 460 314" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+<title>Два зачисления по 100, потерянное обновление на счёте 123</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--bg:#20242c}}
+text{fill:var(--text)}.b{fill:var(--blue)}.g{fill:var(--gold)}.r{fill:var(--red)}
+line,path.link{stroke:var(--axis);stroke-width:2;fill:none;marker-end:url(#a)}
+</style>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L7 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<rect width="460" height="314" rx="14" fill="var(--bg)"/>
+<text x="230" y="31" font-weight="bold">Счёт 123 • исходно 300</text>
+<text x="126" y="69" class="b">Т1 от 001</text><text x="339" y="69" class="g">Т2 от 345</text>
+<line x1="25" y1="77" x2="25" y2="247"/>
+<text x="126" y="102" class="b">Читает 300</text>
+<text x="339" y="135" class="g">Читает 300</text>
+<text x="126" y="168" class="b">Пишет 400</text>
+<text x="126" y="202" class="b">COMMIT</text>
+<text x="339" y="228" class="g">Пишет 400</text>
+<text x="339" y="255" class="g">COMMIT</text>
+<text x="230" y="293" class="r" font-weight="bold">Получили 400 вместо 500</text>
+</svg>

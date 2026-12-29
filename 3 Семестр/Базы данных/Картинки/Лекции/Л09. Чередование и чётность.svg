@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="232" viewBox="0 0 460 232" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+<title>Три полосы RAID 5 с перемещением блока чётности</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--bg:#20242c}}
+text{fill:var(--text)}.b{fill:var(--blue)}.g{fill:var(--gold)}.r{fill:var(--red)}
+line,path.link{stroke:var(--axis);stroke-width:2;fill:none;marker-end:url(#a)}
+</style>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L7 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<rect width="460" height="232" rx="14" fill="var(--bg)"/>
+<text x="230" y="29" font-weight="bold">RAID 5 • одна строка — одна полоса</text>
+<text x="86" y="64">Диск 1</text><text x="230" y="64">Диск 2</text><text x="374" y="64">Диск 3</text>
+<rect x="21" y="76" width="130" height="34" rx="6" fill="none" stroke="var(--blue)"/><text x="86" y="99" class="b">D1</text><rect x="165" y="76" width="130" height="34" rx="6" fill="none" stroke="var(--blue)"/><text x="230" y="99" class="b">D2</text><rect x="309" y="76" width="130" height="34" rx="6" fill="none" stroke="var(--gold)"/><text x="374" y="99" class="g">D1 ⊕ D2</text><rect x="21" y="116" width="130" height="34" rx="6" fill="none" stroke="var(--gold)"/><text x="86" y="139" class="g">D3 ⊕ D4</text><rect x="165" y="116" width="130" height="34" rx="6" fill="none" stroke="var(--blue)"/><text x="230" y="139" class="b">D3</text><rect x="309" y="116" width="130" height="34" rx="6" fill="none" stroke="var(--blue)"/><text x="374" y="139" class="b">D4</text><rect x="21" y="156" width="130" height="34" rx="6" fill="none" stroke="var(--blue)"/><text x="86" y="179" class="b">D5</text><rect x="165" y="156" width="130" height="34" rx="6" fill="none" stroke="var(--gold)"/><text x="230" y="179" class="g">D5 ⊕ D6</text><rect x="309" y="156" width="130" height="34" rx="6" fill="none" stroke="var(--blue)"/><text x="374" y="179" class="b">D6</text>
+<text x="107" y="216" class="b">D — данные</text><text x="325" y="216" class="g">⊕ — побитовый XOR</text>
+</svg>
