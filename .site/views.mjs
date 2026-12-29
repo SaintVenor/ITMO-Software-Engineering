@@ -57,7 +57,8 @@ export function library(pages,asset){
   })
   const date=p.raw.match(/^дата:\s*(\d{4}-\d\d-\d\d)/m)?.[1]
   const aliases=Object.fromEntries([...p.sections].filter(([key,id])=>key!==id))
-  return {id,k,revision:p.revision,aliases:Object.keys(aliases).length?aliases:undefined,sem:p.course.sem.split(' ')[0],c:p.course.name,n:p.num,section:p.section,
+  const format=p.textbook?'textbook':p.cards?'cards':p.html?'html':p.questions.length?'questions':'markdown'
+  return {id,k,courseKey:p.course.key,format,rk:p.rk,revision:p.revision,aliases:Object.keys(aliases).length?aliases:undefined,sem:p.course.sem.split(' ')[0],c:p.course.name,n:p.num,section:p.section,
    title:p.title,h:p.heading||p.title,toc,date,questions:p.questions,interactive:p.html,
    textbook:p.textbook||undefined,anchors:p.anchors,parents:p.parents,offline:p.textbook?id+'-offline.html':undefined,
    src:asset(p.frame||(p.html?p.url:id+'.js'))}

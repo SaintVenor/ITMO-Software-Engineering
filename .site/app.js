@@ -8,6 +8,16 @@ if(!document.body.hasAttribute('data-route')){
 }
 const {entries:pages,covers,notes,profiles,diagram}=window.library
 const by=id=>pages.find(p=>p.id===id)
+// k selects artwork. The course URL key is shared by the tree, navigation and progress.
+const courseKey=p=>p.courseKey||p.sem+'-'+p.k
+const treeKey=p=>p.k==='folder'?courseKey(p):p.sem+p.k
+const lecture=p=>p?.section==='Лекции'
+const courses=new Map()
+for(const p of pages){
+ const key=courseKey(p)
+ if(!courses.has(key))courses.set(key,[])
+ courses.get(key).push(p)
+}
 for(const [,,url,text] of window.catalog){
  const page=by(url.slice(0,-5))
  if(page)page.parts=text
@@ -157,13 +167,13 @@ function localReaderState(pages){
    if(value!==null)state.open[after]??=value==='1'
   }
   for(const p of pages){
-   const course=p.sem+'-'+p.k
+   const course=courseKey(p)
    const last=oldId('last:'+course)
    if(last)state.read[course]??=last
    folder('sem-'+p.sem,p.sem)
-   folder(course,p.sem+p.k)
+   folder(course,treeKey(p))
    const part={'Лекции':'lectures','Экзамен':'exam','Рубежки':'rk'}[p.section]
-   if(part)folder(course+'-'+part,p.sem+p.k+p.section)
+   if(part)folder(course+'-'+part,treeKey(p)+p.section)
    const pixels=Number(old(p.id+'.html:scroll'))
    if(!(p.id in state.pos)&&pixels>0)state.pos[p.id]={pixels}
    const ids=p.textbook?[]:legacyQuestions[p.id]||p.questions||[]
@@ -461,7 +471,14 @@ const storage=localReaderState(pages)
 const mem=await storage.load()
 const save=()=>storage.save(mem)
 let pos=mem.pos??={},tabs=mem.tabs??=[],prefs=mem.prefs??={noToc:true},P,heads=[],timer,epoch=0
-const hash=(id,key='')=>'#'+id+(key?'/'+encodeURIComponent(key):''),file=p=>p.n?('Л')+p.n:p.textbook?p.title:p.k==='db'?'РК2':p.interactive?'Подготовка':'Вопросы',short=p=>({prob:'Теорвер',oop:'ООП',db:'Базы данных',math:'Матанализ',ai:'ИИ'})[p.k],mobile=()=>innerWidth<=800
+const hash=(id,key='')=>'#'+id+(key?'/'+encodeURIComponent(key):''),mobile=()=>innerWidth<=800
+const short=p=>({prob:'Теорвер',oop:'ООП',db:'Базы данных',math:'Матанализ',ai:'ИИ'})[p.k]||p.c
+function file(p){
+ if(p.n)return 'Л'+p.n
+ if(p.rk)return 'РК'+p.rk
+ if(p.format==='questions')return 'Вопросы'
+ return p.title
+}
 function readingLine(){
  return $('#line')?.getBoundingClientRect().bottom||R.getBoundingClientRect().top
 }
@@ -530,7 +547,7 @@ function theme(){
  root.classList.toggle('noTree',!!prefs.noTree);root.classList.toggle('noToc',!!prefs.noToc)
 }
 function header(){
- $('header').innerHTML='<div class="brand">'+btn('tree','Дерево предметов',panelIcon)+'<a class="word" href="'+homeLink()+'" title="Вернуться на главную"><i>'+brandMark+'</i>SaintVenor</a>'+(P?'<a class="returnCourse" href="#course-'+courseKey(P)+'">/ '+short(P)+'</a>':'')+'</div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по материалам</span><kbd>Ctrl K</kbd>')+'<div class="tools">'+btn('report','Сообщить об ошибке')+btn('font','Настройки чтения','Аа')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+btn('toc','Содержание',panelIcon)+buttonAccount()+'</div>'
+ $('header').innerHTML='<div class="brand">'+btn('tree','Дерево предметов',panelIcon)+'<a class="word" href="'+homeLink()+'" title="Вернуться на главную"><i>'+brandMark+'</i>SaintVenor</a>'+(P?'<a class="returnCourse" href="#course-'+courseKey(P)+'">/ '+esc(short(P))+'</a>':'')+'</div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по материалам</span><kbd>Ctrl K</kbd>')+'<div class="tools">'+btn('report','Сообщить об ошибке')+btn('font','Настройки чтения','Аа')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+btn('toc','Содержание',panelIcon)+buttonAccount()+'</div>'
 }
 function applyType(){let at=anchorPos();theme();restore(at);save()}
 function settings(){
@@ -548,13 +565,13 @@ function tree(revealActive=true){
  }
  T.innerHTML=treeTools()+[...new Set(pages.map(p=>p.sem))].map(sem=>{
  const items=pages.filter(p=>p.sem===sem)
- let rows=[...new Set(items.map(p=>p.c))].map(c=>{
- let group=items.filter(p=>p.c===c),k=group[0].k
+ let rows=groups(sem).map(group=>{
+ const p=group[0],key=treeKey(p)
  let body=[...new Set(group.map(p=>p.section))].map(s=>{
  let all=group.filter(p=>p.section===s)
- return branch(all,'section',I('folder')+s+'<small>'+all.length+'</small>',sem+k+s,all.map(item).join(''),all.length===1)
+ return branch(all,'section',I('folder')+s+'<small>'+all.length+'</small>',key+s,all.map(item).join(''),all.length===1)
  }).join('')
- return branch(group,'subject',I(k)+c,sem+k,body,false)
+ return branch(group,'subject',I(p.k)+esc(p.c),key,body,false)
  }).join('')
  return branch(items,'semester',sem+' семестр',sem,rows,false)
  }).join('')+'<div class="grip" data-side="l"></div>'
@@ -588,7 +605,7 @@ function top(){
  slot.innerHTML=tabs.map(id=>{
   const p=by(id)
   const close=btn('close:'+id,'Закрыть вкладку',I('x'))
-  return '<div class="tab '+(id===P?.id?'on':'')+'"><a href="'+hash(id)+'" title="'+esc(p.title)+'">'+I(p.k)+short(p)+' · '+file(p)+'</a>'+close+'</div>'
+  return '<div class="tab '+(id===P?.id?'on':'')+'"><a href="'+hash(id)+'" title="'+esc(p.title)+'">'+I(p.k) +esc(short(p))+' · '+esc(file(p))+'</a>'+close+'</div>'
  }).join('')+btn('plus','Открыть материал')
  slot.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'})
  slot.onwheel=e=>{
@@ -785,7 +802,7 @@ function emptyDesk(){
 }
 function toc(){
  let links=P.toc.map(o=>'<a href="'+hash(P.id,o.id)+'" class="chapter"><small>'+o.no+'</small><span>'+esc(o.title)+'</span></a>').join('')
- const extras=pages.filter(p=>p.c===P.c&&p.sem===P.sem&&!p.n&&p.id!==P.id).map(item).join('')
+ const extras=pages.filter(p=>courseKey(p)===courseKey(P)&&!lecture(p)&&p.id!==P.id).map(item).join('')
  O.innerHTML='<div class="paneltitle tocHead"><span>Содержание</span>'+btn('report','Сообщить об ошибке')+btn('hide','Закрыть',I('x'))+'</div>'+
   '<a class="totop" href="'+hash(P.id,'top')+'">'+I('up')+' Начало</a>'+links+
   (extras?'<div class="divider"></div><div class="paneltitle">По предмету</div>'+extras:'')+
@@ -802,13 +819,13 @@ function art(k){
  oop:'<g fill="currentColor" fill-opacity=".06"><path d="M85 7l50 24v54l-50 25-50-25V31Z"/><path d="M35 31l50 24 50-24-50-24Z" fill="url(#hatch)"/><path d="M85 55v55M60 43v54M110 43v54M35 58l50 24 50-24"/></g><path d="M35 85l50-26 50 26M85 59V7" stroke-dasharray="4 3"/>',
  db:'<ellipse cx="85" cy="25" rx="46" ry="16" fill="url(#hatch)"/><path d="M39 25v65a46 16 0 0 0 92 0V25M39 46a46 16 0 0 0 92 0M39 68a46 16 0 0 0 92 0"/><path d="M39 90a46 16 0 0 1 92 0" stroke-dasharray="3 4"/>',
  ai:[23,58,93].map(y=>[13,43,73,103].map(z=>'<path d="M32 '+y+'L85 '+z+' 138 '+y+'"/>').join('')).join('')+[32,85,138].map(x=>(x===85?[13,43,73,103]:[23,58,93]).map(y=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--bg)"/>').join('')).join('')
- }[k]
+ }[k]||'<path d="M27 27h42l13 13h61v58H27zM41 54h76M41 67h49M41 80h59"/>'
  return venn.slice(0,venn.indexOf('</defs>')+7)+grid+motif+'</svg>'
 }
 
 
 function bar(){
- let idx=pages.filter(p=>p.c===P.c&&p.section===P.section),i=idx.indexOf(P)
+ let idx=courses.get(courseKey(P)).filter(p=>p.section===P.section),i=idx.indexOf(P)
  return '<div class="pager">'+[idx[i-1],idx[i+1]].map((p,j)=>p?'<a href="'+hash(p.id)+'"><small>'+(j?'Далее →':'← Назад')+'</small>'+esc(p.title)+'</a>':'<span></span>').join('')+'</div>'
 }
 function progress(){
@@ -830,20 +847,20 @@ async function diagrams(version){
 const H=$('#home'),homeLink=()=> '#sem-'+(mem.sem||sems[0])
 let homeMode=''
 const offsets=mem.offsets??={},sems=[...new Set(pages.map(p=>p.sem))].sort((a,b)=>b-a)
-const groups=sem=>[...new Set(pages.filter(p=>p.sem===sem).map(p=>p.k))].map(k=>pages.filter(p=>p.sem===sem&&p.k===k))
-const types=g=>[...new Set(g.map(p=>p.section))],courseKey=p=>p.sem+'-'+p.k
+const groups=sem=>[...courses.values()].filter(g=>g[0].sem===sem)
+const types=g=>[...new Set(g.map(p=>p.section))]
 const plural=(n,a,b,c)=>n+' '+(n%100>=11&&n%100<=14?c:n%10===1?a:n%10>=2&&n%10<=4?b:c)
 const count=n=>plural(n,'материал','материала','материалов')
 function cacheHome(){offsets[homeMode]=H.scrollTop; save()}
 function resume(){
  let p=by(mem.last)
- return '<a class="resume" href="'+hash(p.id)+'">'+I('book')+'<strong>Продолжить</strong><span>'+short(p)+' · '+file(p)+'</span>'+I('arrow')+'</a>'
+ return '<a class="resume" href="'+hash(p.id)+'">'+I('book')+'<strong>Продолжить</strong><span>' +esc(short(p))+' · '+esc(file(p))+'</span>'+I('arrow')+'</a>'
 }
 function row(p){
  return '<a class="hfile" href="'+hash(p.id)+'"><small>'+(p.n||I('file'))+'</small><span>'+esc(p.title)+'</span>'+(p.id===mem.last?'<i>Продолжить</i>':tabs.includes(p.id)?'<i>Открыто</i>':'')+I('arrow')+'</a>'
 }
 const panelIcon='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M9 3v18"/></svg>'
-tabs=mem.tabs=tabs.filter(id=>by(id)?.n)
+tabs=mem.tabs=tabs.filter(id=>lecture(by(id)))
 const isStaff=a=>['Лектор','Практика','Лекции и практика','Курс'].includes(a)
 function staff(k){
  if(!profiles[k])return ''
@@ -862,12 +879,12 @@ function drawScore(box){
 }
 function prepHeader(){
  if(P.textbook){$('header').replaceChildren();return}
- const others=pages.filter(p=>p.k===P.k&&p.sem===P.sem&&p.section===P.section)
+ const others=courses.get(courseKey(P)).filter(p=>p.section===P.section)
  const last=tabs.at(-1)
- const textbook=others.length===2&&others.find(p=>p.textbook)
+ const textbook=P.section==='Экзамен'&&others.length===2&&others.find(p=>p.textbook)
  const nav=textbook?'<a href="'+hash(textbook.id)+'">К учебнику</a>':
-  others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+file(p)+'</a>').join(''):'<strong>'+P.section+'</strong>'
- $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+short(P)+'</a><div class="studyNav">'+nav+'</div><div class="tools">'+btn('report','Сообщить об ошибке')+btn('search','Поиск по материалам · Ctrl K')+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
+  others.length>1?others.map(p=>'<a class="'+(p===P?'here':'')+'" href="'+hash(p.id)+'">'+esc(file(p))+'</a>').join(''):'<strong>'+esc(file(P))+'</strong>'
+ $('header').innerHTML='<a class="backCourse" href="#course-'+courseKey(P)+'">'+I('arrow')+esc(short(P))+'</a><div class="studyNav">'+nav+'</div><div class="tools">'+btn('report','Сообщить об ошибке')+btn('search','Поиск по материалам · Ctrl K')+(last?'<a class="desk" aria-label="К лекциям" title="К лекциям" href="'+hash(mem.lastLecture||last)+'">'+I('book')+'</a>':'')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+buttonAccount()+'</div>'
 }
 function bookTools(view,page){
  const doc=view.document,tools=doc.getElementById('readingTools')
@@ -960,7 +977,7 @@ function backToCourse(page){
 function wireFrame(frame,key,terms){
  const status=frame.previousElementSibling
  const page=P
- const db=P.k==='db'&&!P.textbook
+ const db=page.format==='cards'
  function retry(message){
   status.classList.add('delayed')
   status.innerHTML='<span role="status">'+message+'</span>'+btn('retryFrame','Повторить загрузку','Повторить загрузку')+backToCourse(page)
@@ -997,14 +1014,14 @@ function wireFrame(frame,key,terms){
   frame.style.visibility='visible'
   status.remove()
   if(page.textbook)return
-  if(!doc.querySelector('#rail'))return
   doc.addEventListener('keydown',e=>{
    if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){e.preventDefault();if(!D.open)search()}
   })
+  if(!db)return
   const css=doc.createElement('style')
   css.textContent='::highlight(found){color:inherit;background:#9077fb66}.switch:has(#light),#theme{display:none!important}'
   doc.head.append(css)
-  if(P.k!=='db'||!doc.querySelector('#rail .brand'))return
+  if(!doc.querySelector('#rail .brand')||!doc.querySelector('.topbar'))return
   css.textContent+='@media(min-width:901px){.foldDB{display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--body);border-radius:7px;width:34px;height:34px;margin-left:auto;cursor:pointer;padding:4px;flex:none}.foldDB svg{width:21px;height:21px}.foldDB:hover{background:var(--soft)}.topbar .foldDB{display:none;margin:0}.folded #rail{display:none}.folded main{margin-left:0}.folded .topbar .foldDB{display:grid}#rail .brand{padding:0;gap:8px}#rail .brand small{font-size:11px}}@media(max-width:900px){.foldDB{display:none!important}}'
   css.textContent+='@media(max-width:900px){.topbar :is(#menu,#analytics,#study,#test){min-height:42px}.topbar :is(#menu,#analytics){min-width:40px}#rail input,main input[type=search],main select{font-size:16px}}'
   const rail=doc.querySelector('#rail .brand'),bar=doc.querySelector('.topbar')
@@ -1029,23 +1046,33 @@ function homeHeader(){
 }
 function card(g){
  const p=g[0],k=courseKey(p)
- return '<a class="strip '+p.k+'" href="#course-'+k+'"><div class="drawing">'+(covers[p.k]||'')+'</div><div><strong>'+p.c+'</strong><p>'+(notes[k]?.[0]||'')+'</p></div><small>'+(plural(g.filter(x=>x.n).length,'конспект','конспекта','конспектов')+([...new Set(g.filter(x=>!x.n).map(x=>x.section==='Экзамен'?' · экзамен':' · '+file(x)))].join('')))+'</small>'+I('arrow')+'</a>'
+ return '<a class="strip '+p.k+'" href="#course-'+k+'"><div class="drawing">'+(covers[p.k]||'')+'</div><div><strong>'+esc(p.c)+'</strong><p>'+(notes[k]?.[0]||'')+'</p></div><small>'+(plural(g.filter(lecture).length,'конспект','конспекта','конспектов')+([...new Set(g.filter(x=>!lecture(x)).map(x=>x.section==='Экзамен'?' · экзамен':' · '+esc(file(x))))].join('')))+'</small>'+I('arrow')+'</a>'
 }
 function front(){
  const picker=sems.length>1?'<div class="switch">'+sems.map(n=>'<a class="'+(mem.sem===n?'current':'')+'" href="#sem-'+n+'">'+n+' семестр</a>').join('')+'</div>':''
  return '<div class="mast"><h1>Разработка ПО <span>/ Software Engineering</span></h1>'+(by(mem.last)?resume():'')+'</div><div class="courseTop"><h2>'+mem.sem+' семестр</h2>'+picker+'</div>'+groups(mem.sem).map(card).join('')
 }
 function detail(g){
- const p=g[0],k=courseKey(p),[,description]=notes[k]||[],last=by(mem.read?.[k])
+ const p=g[0],k=courseKey(p),[,description]=notes[k]||[]
+ const saved=mem.read?.[k]??(p.k==='folder'?mem.read?.[p.sem+'-folder']:null)
+ const last=g.find(page=>page.id===saved)
  const sections=types(g).map(name=>{
   const docs=g.filter(x=>x.section===name)
   return '<section><h2>'+name+' <small>'+docs.length+'</small></h2>'+docs.map(row).join('')+'</section>'
  }).join('')
- return '<a class="backlink" href="'+homeLink()+'">'+I('arrow')+mem.sem+' семестр</a><div class="topic '+p.k+'"><div class="cover"><div class="banner"><div><h1>'+p.c+'</h1><p>'+(description||'')+'</p><a class="begin" href="'+hash((last||p).id)+'">'+I('book')+(last?'Продолжить · '+file(last):'Начать чтение')+'</a></div><div class="drawing">'+(covers[p.k]||'')+'</div></div>'+staff(k)+'</div><div class="columns"><div class="guide">'+about(k)+'</div><div class="lessons">'+sections+'</div></div></div>'
+ return '<a class="backlink" href="'+homeLink()+'">'+I('arrow')+mem.sem+' семестр</a><div class="topic '+p.k+'"><div class="cover"><div class="banner"><div><h1>'+esc(p.c)+'</h1><p>'+(description||'')+'</p><a class="begin" href="'+hash((last||p).id)+'">'+I('book')+(last?'Продолжить · '+esc(file(last)):'Начать чтение')+'</a></div><div class="drawing">'+(covers[p.k]||'')+'</div></div>'+staff(k)+'</div><div class="columns"><div class="guide">'+about(k)+'</div><div class="lessons">'+sections+'</div></div></div>'
 }
 function showHome(id){
  restoring=false;delete root.dataset.prep
- const g=sems.flatMap(groups).find(a=>'course-'+courseKey(a[0])===id)
+ const legacy=id.match(/^course-(\d+)-folder$/)
+ if(legacy){
+  const options=groups(legacy[1]).filter(group=>group[0].k==='folder')
+  const last=by(mem.read?.[id.slice(7)])
+  const selected=options.length===1?options[0]:options.find(group=>group.includes(last))
+  id=selected?'course-'+courseKey(selected[0]):'sem-'+legacy[1]
+  history.replaceState(null,'','#'+id)
+ }
+ const g=id.startsWith('course-')?courses.get(id.slice(7)):undefined
  mem.sem=g?.[0].sem||sems.find(n=>id==='sem-'+n)||sems[0]
  P=null;homeMode=id;root.dataset.home='catalog';root.style.setProperty('--progress','0%')
  T.innerHTML=R.innerHTML=O.innerHTML=$('#rail').innerHTML=''
@@ -1107,7 +1134,7 @@ async function paint(preserve=false){
   const source=P?.textbook?P:null
   if(source){
    const open=mem.open??={}
-   open[source.sem]=open[source.sem+source.k]=open[source.sem+source.k+source.section]=true
+   open[source.sem]=open[treeKey(source)]=open[treeKey(source)+source.section]=true
    if(!mobile())prefs.noTree=false
    save()
   }
@@ -1139,15 +1166,15 @@ async function paint(preserve=false){
  homeMode='';delete root.dataset.home;H.innerHTML=''
  const reloaded=seq===1&&mem.lastLecture===id&&performance.getEntriesByType('navigation')[0]?.type==='reload'
  P=by(id);mem.sem=P.sem;mem.last=P.id;(mem.read??={})[courseKey(P)]=P.id
- if(!P.n)root.dataset.prep=P.textbook?'textbook':P.k;else mem.lastLecture=P.id
- theme();if(P.n)header();else prepHeader()
- if(P.n){closedSet=null;if(!tabs.includes(P.id))tabs.push(P.id)}
+ if(!lecture(P))root.dataset.prep=P.format||P.k;else mem.lastLecture=P.id
+ theme();if(lecture(P))header();else prepHeader()
+ if(lecture(P)){closedSet=null;if(!tabs.includes(P.id))tabs.push(P.id)}
  save()
  document.title=P.title+' · SaintVenor / Конспекты ИТМО'
- if(P.n){tree(!preserve&&!reloaded);toc()}else{T.innerHTML=O.innerHTML=$('#rail').innerHTML=''}
+ if(lecture(P)){tree(!preserve&&!reloaded);toc()}else{T.innerHTML=O.innerHTML=$('#rail').innerHTML=''}
  let pager=issueButton()+bar()
  let date=P.date?new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric'}).format(new Date(P.date)):''
- let title='<div class="title"><div><div class="meta"><strong>'+(P.n?'Лекция '+P.n:P.section)+'</strong><span>'+P.c+'</span>'+(date?'<span>'+date+'</span>':'')+'</div><h1>'+esc(P.h)+'</h1></div>'+art(P.k)+'</div>'
+ let title='<div class="title"><div><div class="meta"><strong>'+(lecture(P)?(P.n?'Лекция '+P.n:'Лекция'):P.section)+'</strong><span>'+esc(P.c)+'</span>'+(date?'<span>'+date+'</span>':'')+'</div><h1>'+esc(P.h)+'</h1></div>'+art(P.k)+'</div>'
  R.innerHTML='<div id="line"></div>'+((P.interactive)?'<div class="frameStatus" role="status">'+I('book')+'Загружаем материал…'+backToCourse(P)+'</div><iframe style="visibility:hidden" title="'+esc(P.title)+'"></iframe>':'<article>'+title+P.body+pager+'</article>')
  if(P.interactive){
   const frame=$('iframe')
@@ -1155,7 +1182,7 @@ async function paint(preserve=false){
   wireFrame(frame,key,terms)
   frame.src=P.src+(P.textbook?'&pages=1':'')
  }
- if(P.n)top()
+ if(lecture(P))top()
  $$('article a').forEach(a=>{let url=a.getAttribute('href');if(a.closest('.pager')||!url||url.includes('://'))return;let [dest,key]=url.split('#');a.href=hash(dest.replace('.html','')||P.id,key||'top')})
  $$('article h2').forEach((h,i)=>{
  const no=P.toc[i]?.no
@@ -1203,7 +1230,7 @@ function reportTargets(p){
   items:p.parts.map(([id,title])=>[id,title]),
   selected:p.parents?.[pos[p.id]?.section]??pos[p.id]?.section?.replace(/^extra-(\d+)-\d+$/,'q$1')
  }
- if(p.n){
+ if(lecture(p)){
   const active=heads.findLast(h=>h.getBoundingClientRect().top<=R.getBoundingClientRect().top+100)
   return {items:p.toc.map(h=>[h.id,h.title.replace(/\\#/g,'#')]),selected:active?.id}
  }
@@ -1234,7 +1261,7 @@ function feedback(cat){
  }
  const p=P,{items,selected}=reportTargets(p)
  const course=p.sem+' семестр · '+p.c,material=(p.n?'Л'+p.n+' · ':'')+p.h
- const field=items.length?'<label>'+(p.n?'Раздел':'Вопрос')+'<span class="partPick"><span></span>'+I('arrow')+'<select id="issuePart"><option value="">Весь материал</option>'+
+ const field=items.length?'<label>'+(lecture(p)?'Раздел':'Вопрос')+'<span class="partPick"><span></span>'+I('arrow')+'<select id="issuePart"><option value="">Весь материал</option>'+
   items.map(([id,label])=>'<option value="'+esc(id)+'"'+(id===selected?' selected':'')+'>'+esc(label)+'</option>').join('')+'</select></span></label>':''
  dialog('<div class="feedback"><div class="issueContext"><small>'+esc(course)+'</small><strong>'+esc(material)+'</strong>'+field+'<div class="issueDetail"></div></div>'+
   note+go+'<button type="button" class="issueCopy" aria-live="polite">Скопировать данные материала</button></div>',caption)
@@ -1271,25 +1298,29 @@ function prepareIndex(){
  }))
 }
 function parseQuery(value){
- let subject,number,section,question
+ let subject,number,section,question,rk,semester
  const words=[]
- const query=normalize(value.trim()).replace(/базы данных/g,'бд').replace(/теория вероятности/g,'тв').replace(/математический анализ/g,'матан').replace(/(?:вопрос|билет)\s*№?\s*(\d+)/g,(_,n)=>{question=+n;return ' '}).replace(/(?:^|\s)(?:лекция|лекции|л)\s*№?\s*(\d+(?:\.\d+)?)/gu,' л$1').replace(/рк\s*2/g,'рк2')
+ const query=normalize(value.trim()).replace(/базы данных/g,'бд').replace(/теория вероятности/g,'тв').replace(/математический анализ/g,'матан').replace(/(?:вопрос|билет)\s*№?\s*(\d+)/g,(_,n)=>{question=+n;return ' '}).replace(/(?:^|\s)(?:лекция|лекции|л)\s*№?\s*(\d+(?:\.\d+)?)/gu,' л$1')
+  .replace(/(?:^|\s)(?:(\d+)\s*семестр|семестр\s*(\d+))(?=\s|$)/g,(_,a,b)=>{semester=a||b;return ' '})
+  .replace(/(?:^|\s)рк\s*№?\s*(\d+)(?=\s|$)/g,(_,n)=>{rk=Number(n);section='Рубежки';return ' '})
  for(const w of query.split(/\s+/).filter(Boolean)){
   if(Object.hasOwn(aliases,w))subject=aliases[w]
+  else if(['cpp','с++'].includes(w)&&pages.some(p=>normalize(p.c)==='c++'))words.push('c++')
   else if(/^л?\d+(?:\.\d+)?$/.test(w))number=Number(w.replace('л',''))
   else if(['экзамен','экз'].includes(w))section='Экзамен'
-  else if(['рубежка','рк2','рк'].includes(w))section='Рубежки'
+  else if(['рубежка','рубежки','рк'].includes(w))section='Рубежки'
   else words.push(w)
  }
  if(section&&number!=null){question=number;number=undefined}
- return {subject,number,section,question,words:[...new Set(words)]}
+ return {subject,number,section,question,rk,semester,words:[...new Set(words)]}
 }
 function matches(value,filter){
  index??=prepareIndex()
- const {subject,number,section,question,words}=parseQuery(value)
+ const {subject,number,section,question,rk,semester,words}=parseQuery(value)
  const qnum=question??(filter&&filter!=='Лекции'?number:undefined)
  const hits=[]
  for(const {p,title,course,parts} of index){
+  if((semester&&semester!==p.sem)||(rk!=null&&Number(p.rk)!==rk))continue
   if((subject&&subject!==p.k)||(section&&section!==p.section)||(filter&&filter!==p.section))continue
   if(number!=null&&qnum==null){
    const [a,b=a]=p.n?.split('–').map(Number)||[]
@@ -1298,11 +1329,11 @@ function matches(value,filter){
   const inTitle=words.every(w=>course.includes(w)||title.includes(w))
   const phrase=words.join(' ')
   const relevant=words.filter(w=>!course.includes(w))
-  if(qnum!=null&&p.n)continue
+  if(qnum!=null&&lecture(p))continue
   if(inTitle&&qnum==null){
    const score=title===phrase?170:words.some(w=>title.includes(w))?105:70
    hits.push({p,score})
-   if(!(filter&&!p.n&&!words.length)&&(!p.n||!relevant.length||score===170))continue
+   if(!(filter&&!lecture(p)&&!words.length)&&(!lecture(p)||!relevant.length||score===170))continue
   }
   let best
   for(const part of parts){
@@ -1311,7 +1342,7 @@ function matches(value,filter){
    const exact=part.text===phrase
    const full=part.text.includes(phrase)
    const score=(part.kind==='heading'?104:['body','code'].includes(part.kind)?32:part.kind==='extra'?53:64)+(exact?32:full?12:0)+(part.text.startsWith(words[0])?5:0)
-   if(p.n){
+   if(lecture(p)){
     if(inTitle&&part.kind!=='heading')continue
     if(!best||score>best.score)best={p,part,score}
    }else hits.push({p,part,score})
@@ -1352,7 +1383,7 @@ function marked(text,words,excerpt=false){
  return html+esc(text.slice(start,end))+(end<text.length?'…':'')
 }
 function hitRow({p,part},words){
- const context=p.c+' · '+file(p)+(part?.kind==='code'?' · Код':'')+(part?.kind==='heading'?' · '+p.title:'')+(part?.kind==='extra'?' · Дополнительный вопрос':'')
+ const context=(sems.length>1?p.sem+' семестр · ':'')+p.c+' · '+file(p)+(part?.kind==='code'?' · Код':'')+(part?.kind==='heading'?' · '+p.title:'')+(part?.kind==='extra'?' · Дополнительный вопрос':'')
  const heading=part&&!['body','code'].includes(part.kind)?part.label:p.title
  const snippet=['body','code'].includes(part?.kind)?'<span class="excerpt">'+marked(part.label,words,true)+'</span>':''
  return '<a href="'+hash(p.id,part?.id||'top')+'" class="'+p.k+'"><i>'+I(p.k)+'</i><span><small>'+marked(context,words)+'</small><b>'+marked(heading,words)+'</b>'+snippet+'</span>'+I('arrow')+'</a>'
@@ -1387,10 +1418,13 @@ function search(){
   const q=input.value.trim().slice(0,160)
   D.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.filter)))
   if(!q&&!filter){
-   const groups=[...new Map(pages.map(p=>[p.k,p])).values()]
-   const subjects=controls(groups.map(p=>[short(p),I(p.k)+esc(short(p))]),'subjects')
-   const open=[...new Set([P,...tabs.map(by).reverse()])].filter(p=>p?.n).slice(0,3)
-   const quick=pages.filter(p=>!p.n)
+   const subjects=controls([...courses.values()].map(([p])=>{
+    const label=short(p)+(sems.length>1?' · '+p.sem+' семестр':'')
+    const query=short(p)+(sems.length>1?' '+p.sem+' семестр':'')
+    return [query,I(p.k)+esc(label)]
+   }),'subjects')
+   const open=[...new Set([P,...tabs.map(by).reverse()])].filter(lecture).slice(0,3)
+   const quick=pages.filter(p=>!lecture(p))
    const group=(label,arr)=>arr.length?'<h3>'+label+'</h3>'+arr.map(p=>hitRow({p},[]).replace('/top"','"')).join(''):''
    terms=[]
    box.innerHTML='<h3>Предметы</h3>'+subjects+group('Открытые вкладки',open)+group('Подготовка',quick)+'<h3>Примеры запросов</h3>'+suggestions
@@ -1544,7 +1578,7 @@ function updateProgress(changed){
  }
  // Update links without moving the open article or rebuilding the reader.
  if(homeMode&&(changed.has('last')||changed.has('read'))){
-  const group=sems.flatMap(groups).find(g=>'course-'+courseKey(g[0])===homeMode)
+  const group=homeMode.startsWith('course-')&&courses.get(homeMode.slice(7))
   const fragment=document.createElement('template')
   fragment.innerHTML=group?detail(group):front()
   for(const selector of ['.mast','.begin','.lessons']){

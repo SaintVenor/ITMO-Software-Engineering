@@ -138,7 +138,8 @@ const courses=[],pages=[],assets=new Map()
 for(const path of list.sort()){
  const [sem,name,section,file,image]=path.split('/')
  if(!/^\d+ Семестр$/.test(sem)||!file)continue
- const key=sem.split(' ')[0]+'-'+(names[name]||hash(name))
+ const kind=Object.hasOwn(names,name)?names[name]:null
+ const key=sem.split(' ')[0]+'-'+(kind||hash(name))
  const source=samples.get(path)||'../'+path
  if(section==='Картинки'&&image&&['Лекции','Экзамен'].includes(file)){
   const url='fig-'+hash(path)+extname(image)
@@ -148,9 +149,9 @@ for(const path of list.sort()){
  if(!spec||!/\.(md|html)$/.test(file)||image)continue
  let course=courses.find(c=>c.key===key)
  if(!course){
-  course={sem,name,key,kind:names[name]||'folder',url:key+'.html',sections:sections.map(([name,id])=>({name,id,items:[]}))}
+  course={sem,name,key,kind:kind||'folder',url:key+'.html',sections:sections.map(([name,id])=>({name,id,items:[]}))}
   courses.push(course)
- }
+ }else if(course.name!==name)throw Error('Повтор ключа предмета: '+key)
  const html=file.endsWith('.html'),title=basename(file,extname(file))
  const num=section==='Лекции'?title.match(/^Л([\d.]+(?:-Л\d+)?)\.\s/)?.[1]:null
  const rk=section==='Рубежки'?title.match(/^РК(\d+)\./)?.[1]:null
@@ -169,6 +170,7 @@ for(const path of list.sort()){
  // Preview the exam against the indexed public Markdown, including downloads.
  const publicText=(previewExam||sampleFile)&&!html?execFileSync('git',['-C','..','show',':'+path],{maxBuffer:16777216}):null
  const p={id,path,natural,sections:bindings(item?.sections),checks:bindings(item?.questions),name:title,course,url,html,textbook,section,num:num?.replace('-Л','–'),title:title.replace(/^Л[\d.]+(?:-Л\d+)?\.\s/,''),raw:(planned?plan.notes[path]:htmlText??publicText?.toString('utf8')??fs.readFileSync(source,'utf8')).replace(/^\uFEFF/,''),source}
+ p.rk=rk||undefined
  if(info)Object.assign(p,info,{revision:hash(htmlText),frame:id+'-offline.html'})
  pages.push(p)
  course.sections.find(s=>s.name===section).items.push(p)
@@ -248,9 +250,11 @@ function emitSite(){
  cp('node_modules/katex/dist/fonts','fonts')
  cp('node_modules/mermaid/dist/mermaid.min.js','mermaid.min.js')
  // Only public question titles from the standalone database reader belong in the index.
- for(const p of pages)if(p.html&&!p.textbook&&p.course.kind==='db'){
+ for(const p of pages)if(p.html&&!p.textbook&&p.id==='3-db-rk-2'){
   const data=p.raw.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)
-  if(data)p.parts=JSON.parse(data[1]).cards.map(c=>['card-'+c.id,c.q,c.v?'question':'extra',c.n])
+  if(!data)throw Error('Нет данных прежней РК2 БД: '+p.path)
+  p.cards=true
+  p.parts=JSON.parse(data[1]).cards.map(c=>['card-'+c.id,c.q,c.v?'question':'extra',c.n])
  }
  for(const p of pages)if(p.textbook&&!p.frame){
   p.parts=[...p.raw.matchAll(/<section id="((?:ch|q)\d+)" data-n="(\d+)">[\s\S]*?<h2>(.*?)<\/h2>/gs)]

@@ -32,7 +32,10 @@ function portable(records,pages){
    }
   }else if(field==='read'||key==='last'||key==='lastLecture'){
    const page=pages.find(p=>p.id===value)
-   if(!page||field==='read'&&key!=='read:'+page.sem+'-'+page.k||key==='lastLecture'&&!page.n)continue
+   if(!page)continue
+   const legacy=page.sem+'-'+page.k
+   if(field==='read'&&key!=='read:'+(page.courseKey||legacy)&&key!=='read:'+legacy)continue
+   if(key==='lastLecture'&&page.section!=='Лекции'&&!page.n)continue
   }else continue
   result[key]={value,updatedAt:record.updatedAt}
  }

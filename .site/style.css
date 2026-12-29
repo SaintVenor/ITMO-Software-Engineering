@@ -333,10 +333,11 @@ article p{padding-block:2px}
 .courseTop{justify-content:space-between;align-items:end;margin-bottom:28px}
 .courseTop .eyebrow{margin-bottom:10px}
 #home .library h1{font-size:clamp(32px,4vw,48px)}
-.switch{background:var(--soft);padding:4px;border-radius:12px;border:1px solid var(--edge)}
+.switch{flex-wrap:wrap;max-width:100%;background:var(--soft);padding:4px;border-radius:12px;border:1px solid var(--edge)}
 .switch a{color:var(--sub);padding:8px 15px;border-radius:8px;font-weight:550}
 .switch a:hover,.switch .current{background:var(--tint);color:var(--a)}
-.db{--h:264}.math{--h:172}.oop{--h:18}.prob{--h:224}.ai{--h:333}
+.db{--h:264}.math{--h:172}.oop{--h:18}.prob{--h:224}.ai{--h:333}.folder{--h:201}
+.folder :is(strong,h1),.hfile span,.banner h1{overflow-wrap:anywhere}
 .strip,.topic{--ink:hsl(var(--h) 67% 36%);--wash:hsl(var(--h) 88% 92%);--paper:#fff;--stroke:hsl(var(--h) 50% 84%)}
 [data-dark=true] :is(.strip,.topic){--ink:hsl(var(--h) 89% 81%);--wash:hsl(var(--h) 47% 23%);--paper:#191f2c;--stroke:hsl(var(--h) 35% 30%)}
 .strip,.banner{background:linear-gradient(100deg,var(--wash) 4%,var(--paper) 58%);border:1px solid var(--stroke);border-radius:17px;overflow:hidden}
@@ -425,7 +426,10 @@ html[data-prep]{--line:0px;--header:51px}
 .backCourse,.desk{font-weight:550;color:var(--sub)}
 .backCourse:hover,.desk:hover{color:var(--a)}
 .backCourse svg{transform:rotate(180deg);width:16px}
-.studyNav{position:absolute;left:50%;transform:translateX(-50%);gap:4px;font-size:13px}
+.studyNav{position:absolute;left:50%;transform:translateX(-50%);gap:4px;font-size:13px;max-width:40%;overflow-x:auto;white-space:nowrap}
+.backCourse{min-width:0;max-width:28%;overflow:hidden;white-space:nowrap}
+.backCourse .ico{flex:none}
+@media(max-width:700px){.studyNav{min-width:0}.backCourse{flex:1;max-width:none}}
 .studyNav a{padding:6px 13px;color:var(--sub);border-radius:7px}
 .studyNav .here,.studyNav a:hover{color:var(--a);background:var(--tint)}
 @media(max-width:700px){[data-home] .tools a{font-size:0;gap:0;margin:0}.studyNav{position:static;transform:none;font-size:12px}.studyNav a{padding:6px}.backCourse{gap:3px;font-size:12px}[data-prep] header{padding-inline:8px}[data-prep] .tools button{width:28px;min-width:28px}.desk svg{width:17px}}
