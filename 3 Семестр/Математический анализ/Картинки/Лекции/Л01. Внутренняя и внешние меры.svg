@@ -1,77 +1,65 @@
-<svg viewBox="0 0 480 495" width="480" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" width="480" style="max-width:100%">
 <style>
-  :root { --c60a5fa:#0d5aba; --cf59e0b:#8f5e0a; --c94a3b8:#4c596e; --cfb7185:#ba0d26; --cf1f5f9:#172339; --ce2e8f0:#172339; }
-  @media (prefers-color-scheme: dark) {
-    :root { --c60a5fa:#60a5fa; --cf59e0b:#f59e0b; --c94a3b8:#94a3b8; --cfb7185:#fb7185; --cf1f5f9:#f1f5f9; --ce2e8f0:#e2e8f0; }
-  }
+:scope{--line1:#516785;--ocean:#1d63ac;--sand:#b95a08;--ink1:#193451}
+@media(prefers-color-scheme:dark){:scope{--line1:#8695ab;--ocean:#77bafa;--sand:#ffbd69;--ink1:#eef4ff}}
+:scope:where([data-theme="dark"] *){--line1:#8695ab;--ocean:#77bafa;--sand:#ffbd69;--ink1:#eef4ff}
+:scope:where([data-theme="light"] *){--line1:#516785;--ocean:#1d63ac;--sand:#b95a08;--ink1:#193451}
 </style>
-
-  <defs>
-    <pattern id="hatchA" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--c60a5fa)" stroke-width="2.5" opacity="0.75"/>
-    </pattern>
-  </defs>
-
-  <!-- ячейки B \ A: пересекают границу -->
-  <g fill="var(--cf59e0b)" opacity="0.30">
-    <rect x="200" y="60" width="40" height="40"/><rect x="240" y="60" width="40" height="40"/>
-    <rect x="200" y="340" width="40" height="40"/><rect x="240" y="340" width="40" height="40"/>
-    <rect x="160" y="100" width="40" height="40"/><rect x="280" y="100" width="40" height="40"/>
-    <rect x="160" y="300" width="40" height="40"/><rect x="280" y="300" width="40" height="40"/>
-    <rect x="160" y="60" width="40" height="40"/><rect x="280" y="60" width="40" height="40"/>
-    <rect x="160" y="340" width="40" height="40"/><rect x="280" y="340" width="40" height="40"/>
-    <rect x="80" y="180" width="40" height="40"/><rect x="360" y="180" width="40" height="40"/>
-    <rect x="80" y="220" width="40" height="40"/><rect x="360" y="220" width="40" height="40"/>
-    <rect x="120" y="140" width="40" height="40"/><rect x="320" y="140" width="40" height="40"/>
-    <rect x="120" y="260" width="40" height="40"/><rect x="320" y="260" width="40" height="40"/>
-    <rect x="120" y="100" width="40" height="40"/><rect x="320" y="100" width="40" height="40"/>
-    <rect x="120" y="300" width="40" height="40"/><rect x="320" y="300" width="40" height="40"/>
-    <rect x="80" y="140" width="40" height="40"/><rect x="360" y="140" width="40" height="40"/>
-    <rect x="80" y="260" width="40" height="40"/><rect x="360" y="260" width="40" height="40"/>
-  </g>
-
-  <!-- ячейки A: целиком внутри E -->
-  <g fill="url(#hatchA)">
-    <rect x="200" y="180" width="40" height="40"/><rect x="240" y="180" width="40" height="40"/>
-    <rect x="200" y="220" width="40" height="40"/><rect x="240" y="220" width="40" height="40"/>
-    <rect x="200" y="140" width="40" height="40"/><rect x="240" y="140" width="40" height="40"/>
-    <rect x="200" y="260" width="40" height="40"/><rect x="240" y="260" width="40" height="40"/>
-    <rect x="200" y="100" width="40" height="40"/><rect x="240" y="100" width="40" height="40"/>
-    <rect x="200" y="300" width="40" height="40"/><rect x="240" y="300" width="40" height="40"/>
-    <rect x="160" y="180" width="40" height="40"/><rect x="280" y="180" width="40" height="40"/>
-    <rect x="160" y="220" width="40" height="40"/><rect x="280" y="220" width="40" height="40"/>
-    <rect x="160" y="140" width="40" height="40"/><rect x="280" y="140" width="40" height="40"/>
-    <rect x="160" y="260" width="40" height="40"/><rect x="280" y="260" width="40" height="40"/>
-    <rect x="120" y="180" width="40" height="40"/><rect x="320" y="180" width="40" height="40"/>
-    <rect x="120" y="220" width="40" height="40"/><rect x="320" y="220" width="40" height="40"/>
-  </g>
-
-  <!-- координатная сетка -->
-  <g stroke="var(--c94a3b8)" stroke-width="1" opacity="0.45">
-    <line x1="40" y1="20" x2="440" y2="20"/><line x1="40" y1="60" x2="440" y2="60"/>
-    <line x1="40" y1="100" x2="440" y2="100"/><line x1="40" y1="140" x2="440" y2="140"/>
-    <line x1="40" y1="180" x2="440" y2="180"/><line x1="40" y1="220" x2="440" y2="220"/>
-    <line x1="40" y1="260" x2="440" y2="260"/><line x1="40" y1="300" x2="440" y2="300"/>
-    <line x1="40" y1="340" x2="440" y2="340"/><line x1="40" y1="380" x2="440" y2="380"/>
-    <line x1="40" y1="420" x2="440" y2="420"/>
-    <line x1="40" y1="20" x2="40" y2="420"/><line x1="80" y1="20" x2="80" y2="420"/>
-    <line x1="120" y1="20" x2="120" y2="420"/><line x1="160" y1="20" x2="160" y2="420"/>
-    <line x1="200" y1="20" x2="200" y2="420"/><line x1="240" y1="20" x2="240" y2="420"/>
-    <line x1="280" y1="20" x2="280" y2="420"/><line x1="320" y1="20" x2="320" y2="420"/>
-    <line x1="360" y1="20" x2="360" y2="420"/><line x1="400" y1="20" x2="400" y2="420"/>
-    <line x1="440" y1="20" x2="440" y2="420"/>
-  </g>
-
-  <!-- множество E -->
-  <circle cx="240" cy="220" r="140" fill="none" stroke="var(--cfb7185)" stroke-width="2.5"/>
-  <text x="240" y="228" text-anchor="middle" font-size="20" font-style="italic" fill="var(--cf1f5f9)">E</text>
-  <text x="392" y="112" font-size="16" font-style="italic" fill="var(--cfb7185)">∂E</text>
-  <line x1="388" y1="118" x2="352" y2="146" stroke="var(--cfb7185)" stroke-width="1.2" opacity="0.9"/>
-
-  <!-- легенда -->
-  <rect x="40" y="443" width="20" height="20" fill="url(#hatchA)" stroke="var(--c94a3b8)" stroke-width="0.8"/>
-  <text x="70" y="458" font-size="14" fill="var(--ce2e8f0)">A — ячейки целиком внутри E, A ⊂ E</text>
-  <rect x="40" y="471" width="20" height="20" fill="var(--cf59e0b)" opacity="0.30"/>
-  <rect x="40" y="471" width="20" height="20" fill="none" stroke="var(--c94a3b8)" stroke-width="0.8"/>
-  <text x="70" y="486" font-size="14" fill="var(--ce2e8f0)">B \ A — ячейки, задевающие границу; B ⊃ E</text>
-</svg>
+<defs><pattern id="inner" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="var(--ocean)" fill-opacity=".16"/><path d="M-1 1L1 -1M0 8L8 0M7 9L9 7" stroke="var(--ocean)" stroke-width="1.6"/></pattern></defs>
+<rect x="112" y="86" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="112" y="118" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="112" y="150" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="112" y="182" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="144" y="54" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="144" y="86" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="144" y="118" width="32" height="32" fill="url(#inner)"/>
+<rect x="144" y="150" width="32" height="32" fill="url(#inner)"/>
+<rect x="144" y="182" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="144" y="214" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="176" y="22" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="176" y="54" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="176" y="86" width="32" height="32" fill="url(#inner)"/>
+<rect x="176" y="118" width="32" height="32" fill="url(#inner)"/>
+<rect x="176" y="150" width="32" height="32" fill="url(#inner)"/>
+<rect x="176" y="182" width="32" height="32" fill="url(#inner)"/>
+<rect x="176" y="214" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="176" y="246" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="208" y="22" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="208" y="54" width="32" height="32" fill="url(#inner)"/>
+<rect x="208" y="86" width="32" height="32" fill="url(#inner)"/>
+<rect x="208" y="118" width="32" height="32" fill="url(#inner)"/>
+<rect x="208" y="150" width="32" height="32" fill="url(#inner)"/>
+<rect x="208" y="182" width="32" height="32" fill="url(#inner)"/>
+<rect x="208" y="214" width="32" height="32" fill="url(#inner)"/>
+<rect x="208" y="246" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="240" y="22" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="240" y="54" width="32" height="32" fill="url(#inner)"/>
+<rect x="240" y="86" width="32" height="32" fill="url(#inner)"/>
+<rect x="240" y="118" width="32" height="32" fill="url(#inner)"/>
+<rect x="240" y="150" width="32" height="32" fill="url(#inner)"/>
+<rect x="240" y="182" width="32" height="32" fill="url(#inner)"/>
+<rect x="240" y="214" width="32" height="32" fill="url(#inner)"/>
+<rect x="240" y="246" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="272" y="22" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="272" y="54" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="272" y="86" width="32" height="32" fill="url(#inner)"/>
+<rect x="272" y="118" width="32" height="32" fill="url(#inner)"/>
+<rect x="272" y="150" width="32" height="32" fill="url(#inner)"/>
+<rect x="272" y="182" width="32" height="32" fill="url(#inner)"/>
+<rect x="272" y="214" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="272" y="246" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="304" y="54" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="304" y="86" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="304" y="118" width="32" height="32" fill="url(#inner)"/>
+<rect x="304" y="150" width="32" height="32" fill="url(#inner)"/>
+<rect x="304" y="182" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="304" y="214" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="336" y="86" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="336" y="118" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="336" y="150" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<rect x="336" y="182" width="32" height="32" fill="var(--sand)" fill-opacity=".36"/>
+<path d="M80 22v256M112 22v256M144 22v256M176 22v256M208 22v256M240 22v256M272 22v256M304 22v256M336 22v256M368 22v256M400 22v256M80 22h320M80 54h320M80 86h320M80 118h320M80 150h320M80 182h320M80 214h320M80 246h320M80 278h320" stroke="var(--line1)" stroke-opacity=".6" fill="none"/>
+<circle cx="240" cy="150" r="107" stroke="var(--ink1)" stroke-width="3" fill="none"/>
+<path d="M326 86L372 51H419" fill="none" stroke="var(--ink1)" stroke-width="1.6"/>
+<rect x="52" y="300" width="24" height="24" fill="url(#inner)"/><rect x="52" y="337" width="24" height="24" fill="var(--sand)" fill-opacity=".4"/>
+<g fill="var(--ink1)" font-size="19" font-family="Arial,sans-serif"><text x="424" y="56">∂E</text><text x="90" y="319">A — клетки целиком внутри круга</text><text x="90" y="356">B ∖ A — клетки на границе</text></g></svg>

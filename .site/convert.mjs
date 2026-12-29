@@ -7,7 +7,7 @@ export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 export const anchor=s=>s.toLowerCase().replace(/[^\p{L}\d]+/gu,'-').replace(/^-|-$/g,'')
 export const stats={math:0,images:0,code:0,diagrams:0}
 // Annotate Markdown tokens only after building the search index and assigning ids.
-const groups={__proto__:null,определение:'def',свойство:'def',свойства:'def',теорема:'thm',лемма:'thm',утверждение:'thm',следствие:'thm',доказательство:'proof',пример:'ex',замечание:'note'}
+const groups={__proto__:null,определение:'def',свойство:'prop',свойства:'prop',дополнительно:'extra',дополнение:'extra',проверка:'proof',решение:'proof',обоснование:'proof',вывод:'proof',теорема:'thm',лемма:'thm',утверждение:'thm',следствие:'thm',доказательство:'proof',пример:'ex',замечание:'note'}
 const keyword=Object.keys(groups).join('|')
 const stem='(?:'+keyword+')(?:[ \\u00a0]+\\d+(?:\\.\\d+)*)?'
 const suffix='(?:[ \\u00a0]+\\([^()\\nΣ]{1,72}\\))?[.:]'
@@ -28,7 +28,7 @@ function tagLabels(tokens){
   const captionText=strong?text.content.replace(/^\d+(?:\.\d+)*[.)]\s+/u,''):text.content
   const word=captionText.match(/^\p{L}+/u)?.[0]
   const caption=strong&&/^\p{L}[\p{L}\d ,–—-]{0,89}[.:]?$/u.test(captionText)
-  const key=groups[word?.toLowerCase()]||(caption&&(/пример[.:]?$/iu.test(text.content)?'ex':'def'))
+  const key=groups[word?.toLowerCase()]||(caption&&(/пример[.:]?$/iu.test(text.content)?'ex':'label'))
   if(!key||strong&&(/Σ(?:TEX|REF)\d+Σ/.test(text.content)))continue
   let end=a,tail=0
   if(strong){
@@ -61,6 +61,8 @@ export function convert(page,pages,assets){
  const md=new MarkdownIt({html:false,linkify:false})
  const titles=[], math=[], special=[]
  let text=page.raw.replace(/\r/g,'').replace(/^---\n[\s\S]*?\n---\n/,'').trim()
+ // The legacy probability notes use a standalone proof-end symbol.
+ if(page.course.kind==='prob')text=text.replace(/[ \t]*\$\\blacksquare\$[ \t]*$/gm,'')
  const h=text.match(/^# (.+)/)
  page.heading=h?.[1].replace(/^Л(?:екция\s*)?[\d.]+[-–Л\d.]*\s+/,'')||page.title
  if(h)text=text.slice(h[0].length).trimStart()

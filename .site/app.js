@@ -530,7 +530,7 @@ function theme(){
  root.classList.toggle('noTree',!!prefs.noTree);root.classList.toggle('noToc',!!prefs.noToc)
 }
 function header(){
- $('header').innerHTML='<div class="brand">'+btn('tree','Дерево предметов',panelIcon)+'<a class="word" href="'+homeLink()+'" title="Вернуться на главную"><i>'+brandMark+'</i>SaintVenor</a>'+(P?'<a class="returnCourse" href="#course-'+courseKey(P)+'">/ '+short(P)+'</a>':'')+'</div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по материалам</span><kbd>Ctrl K</kbd>')+'<div class="tools">'+btn('font','Настройки чтения','Аа')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+btn('toc','Содержание',panelIcon)+buttonAccount()+'</div>'
+ $('header').innerHTML='<div class="brand">'+btn('tree','Дерево предметов',panelIcon)+'<a class="word" href="'+homeLink()+'" title="Вернуться на главную"><i>'+brandMark+'</i>SaintVenor</a>'+(P?'<a class="returnCourse" href="#course-'+courseKey(P)+'">/ '+short(P)+'</a>':'')+'</div>'+btn('search','Поиск по материалам · Ctrl K',I('search')+'<span>Поиск по материалам</span><kbd>Ctrl K</kbd>')+'<div class="tools">'+btn('report','Сообщить об ошибке')+btn('font','Настройки чтения','Аа')+btn('theme','Сменить тему',I(root.dataset.dark==='true'?'sun':'moon'))+btn('toc','Содержание',panelIcon)+buttonAccount()+'</div>'
 }
 function applyType(){let at=anchorPos();theme();restore(at);save()}
 function settings(){
@@ -954,20 +954,25 @@ async function wireTextbook(frame,page,key,terms){
   }
  }else view.applyPagesPosition(pos[page.id])
 }
+function backToCourse(page){
+ return '<a class="courseBack" href="#course-'+courseKey(page)+'">Вернуться к предмету</a>'
+}
 function wireFrame(frame,key,terms){
  const status=frame.previousElementSibling
  const page=P
  const db=P.k==='db'&&!P.textbook
  function retry(message){
   status.classList.add('delayed')
-  status.innerHTML='<span role="status">'+message+'</span>'+btn('retryFrame','Повторить загрузку','Повторить загрузку')
+  status.innerHTML='<span role="status">'+message+'</span>'+btn('retryFrame','Повторить загрузку','Повторить загрузку')+backToCourse(page)
  }
+ if(!navigator.onLine)retry('Нет подключения к сети. Проверяем локальную копию…')
  const slow=setTimeout(()=>{
   if(status.isConnected)retry('Материал загружается дольше обычного…<br>Если включён VPN, попробуйте отключить его — так материал может загрузиться быстрее.')
  },12000)
  frame.onload=async()=>{
   const doc=frame.contentDocument
-  if(!frame.isConnected||doc?.URL==='about:blank')return
+  if(!frame.isConnected)return
+  if(doc?.URL==='about:blank'){if(!navigator.onLine)retry('Нет подключения к сети.');return}
   clearTimeout(slow)
   // Browsers may give each file:// document an opaque origin.
   if(page.textbook&&!doc&&location.protocol==='file:'){
@@ -1045,7 +1050,7 @@ function showHome(id){
  P=null;homeMode=id;root.dataset.home='catalog';root.style.setProperty('--progress','0%')
  T.innerHTML=R.innerHTML=O.innerHTML=$('#rail').innerHTML=''
  heads=[];theme();homeHeader()
- H.innerHTML='<div class="library">'+(g?detail(g):front())+'</div>'
+ H.innerHTML='<div class="library">'+(g?detail(g):front())+'<footer class="credits">Спасибо всем, кто делится конспектами, проверяет решения и сообщает об ошибках. <a href="https://t.me/ZJlouVenor" target="_blank" rel="noopener">Telegram · @ZJlouVenor</a></footer></div>'
  document.title=(g?g[0].c:mem.sem+' семестр')+' · SaintVenor / Конспекты ИТМО'
  if(H.querySelector(".score"))drawScore(H.querySelector(".score"));H.scrollTop=offsets[id]||0;save()
 }
@@ -1059,7 +1064,38 @@ function mathEdges(e){
 const mathSizes=new ResizeObserver(entries=>{
  for(const {target} of entries)mathEdges(target)
 })
+// Keep the existing reader alive while its replacement is in flight.
+let waiting
+function clearWait(){
+ if(!waiting)return
+ clearTimeout(waiting.timer)
+ waiting.panel.remove()
+ waiting=null
+}
+function waitForNote(page){
+ const panel=document.createElement('div')
+ panel.className='frameStatus noteWait'
+ panel.innerHTML=I('book')+'<span role="status">Загружаем материал…</span>'+backToCourse(page)
+ document.body.append(panel)
+ const status=panel.querySelector('[role=status]')
+ const retry=()=>{
+  if(panel.querySelector('button'))return
+  panel.insertAdjacentHTML('beforeend',btn('retryFrame','Повторить загрузку','Повторить загрузку'))
+ }
+ const state=waiting={panel,timer:setTimeout(()=>{
+  status.textContent='Загрузка занимает больше времени, чем обычно. Проверьте соединение. Если включён VPN, попробуйте отключить его.'
+  retry()
+ },8000)}
+ state.fail=()=>{
+  clearTimeout(state.timer)
+  status.textContent=navigator.onLine?'Не удалось загрузить материал. Проверьте соединение или отключите VPN.':'Нет подключения к сети. Можно вернуться к списку материалов.'
+  retry()
+ }
+ panel.querySelector('a').focus({preventScroll:true})
+ return state
+}
 async function paint(preserve=false){
+ clearWait()
  mathSizes.disconnect()
  const [id,k]=location.hash.slice(1).split('/'),seq=++epoch
  const terms=chosen?.hash===location.hash?chosen.words:[]
@@ -1086,11 +1122,16 @@ async function paint(preserve=false){
  const target=by(id)
  if(!target){showHome(id);return}
  if(!target.interactive&&!target.body){
-  try{await load(target.src)}catch(err){
-   if(seq===epoch){showHome('course-'+courseKey(target));H.querySelector('.library').insertAdjacentHTML('afterbegin','<p role="alert">Материал не загрузился. Повторите попытку.</p>')}
+  const state=waitForNote(target)
+  try{
+   await load(target.src)
+   if(typeof window.noteBodies[id]!=='string')throw Error('Нет текста материала')
+  }catch(err){
+   if(seq===epoch){pending.delete(target.src);state.fail()}
    return
   }
   if(seq!==epoch)return
+  clearWait()
   target.body=window.noteBodies[id]
  }
  restoring=true
@@ -1107,7 +1148,7 @@ async function paint(preserve=false){
  let pager=issueButton()+bar()
  let date=P.date?new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric'}).format(new Date(P.date)):''
  let title='<div class="title"><div><div class="meta"><strong>'+(P.n?'Лекция '+P.n:P.section)+'</strong><span>'+P.c+'</span>'+(date?'<span>'+date+'</span>':'')+'</div><h1>'+esc(P.h)+'</h1></div>'+art(P.k)+'</div>'
- R.innerHTML='<div id="line"></div>'+((P.interactive)?'<div class="frameStatus" role="status">'+I('book')+'Загружаем материал…</div><iframe style="visibility:hidden" title="'+esc(P.title)+'"></iframe>':'<article>'+title+P.body+pager+'</article>')
+ R.innerHTML='<div id="line"></div>'+((P.interactive)?'<div class="frameStatus" role="status">'+I('book')+'Загружаем материал…'+backToCourse(P)+'</div><iframe style="visibility:hidden" title="'+esc(P.title)+'"></iframe>':'<article>'+title+P.body+pager+'</article>')
  if(P.interactive){
   const frame=$('iframe')
   const key=P.textbook?(k==='top'?P.anchors[0]:P.anchors.find(anchor=>anchor===k)):k
@@ -1446,7 +1487,7 @@ document.addEventListener('click',e=>{
   if(catsSeen<kittenLines.length)kitten=(kitten+1)%kittenLines.length
   renderKitten()
  }
- if(act==='retryFrame'){paint();return}
+ if(act==='retryFrame'){if(waiting)pending.delete(by(location.hash.slice(1).split('/')[0])?.src);paint();return}
  if(act==='closeAllTabs'){
   const keep=tabs.includes(P?.id)?P.id:tabs.at(-1)
   if(keep){tabs.splice(0,tabs.length,keep);save();top()}

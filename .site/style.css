@@ -120,7 +120,7 @@ pre code{font:inherit;background:none;padding:0}
 .pager small{display:block;color:var(--sub)}
 #reader > iframe{width:100%;height:calc(100% - var(--line));display:block;border:none;background:var(--bg)}
 #reader:has(.frameStatus){position:relative}
-.frameStatus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--bg);color:var(--sub);animation:showStatus 0s .35s backwards}
+.frameStatus{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:var(--bg);color:var(--sub);animation:none}
 .frameStatus .ico{width:30px;height:30px;color:var(--a)}
 .frameStatus.delayed{animation:none}
 .frameStatus button{height:44px;background:var(--tint);color:var(--a);padding:0 16px}
@@ -688,3 +688,23 @@ html[data-prep=textbook]{--header:0px}
 @media(max-width:980px){.word span{display:none}}
 @media(max-width:900px){html:not([data-home]) .returnCourse{display:none}}
 @media(max-width:520px){html:not([data-home]) .word{font-size:0;gap:0}[data-home] .word{font-size:16px}}
+
+article .sem.prop{color:#ac304f}
+[data-dark=true] article .sem.prop{color:#ff92ab}
+
+article .sem.extra{color:#865300}
+[data-dark=true] article .sem.extra{color:#ffca74}
+
+article .sem.note{color:#855100}
+[data-dark=true] article .sem.note{color:#ffca74}
+
+article .sem.label{color:#315675}
+[data-dark=true] article .sem.label{color:#abc3d9}
+
+.noteWait{position:fixed;z-index:1000}
+.courseBack,.credits a{color:var(--a);text-decoration:underline;text-underline-offset:3px}
+.courseBack{padding:10px 14px}
+.credits{margin-top:34px;padding:20px 0;border-top:1px solid var(--edge);font:450 14px/1.6 var(--face);color:var(--sub)}
+.credits a{display:inline-block;margin-left:4px}
+@media(max-width:620px){html:not([data-home]) header .returnCourse{display:none}}
+@media(max-width:380px){html:not([data-home]):not([data-prep]) header :is(.tools button,.brand button,[data-act=search]){min-width:33px;width:33px;padding:0}}
