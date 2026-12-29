@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="403" viewBox="0 0 640 403" font-family="Georgia, Times New Roman, serif" font-size="24" text-anchor="middle">
+<title>Л11. Две фазы фиксации</title>
+<style>
+:root { --axis:#596579; --text:#20293a; --blue:#1c59af; --gold:#906000; --red:#bd2545; }
+@media (prefers-color-scheme: dark) { :root { --axis:#9aa0a6; --text:#d4d4d4; --blue:#5b9bd5; --gold:#e8c547; --red:#ff6b7a; } }
+</style>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L6 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<text x="90" y="34" fill="var(--text)">Узел А</text>
+<path d="M90 48v338" fill="none" stroke="var(--axis)" stroke-width="2" />
+<text x="320" y="34" fill="var(--text)">Координатор</text>
+<path d="M320 48V177M320 221V386" fill="none" stroke="var(--axis)" stroke-width="2" />
+<text x="550" y="34" fill="var(--text)">Узел Б</text>
+<path d="M550 48v338" fill="none" stroke="var(--axis)" stroke-width="2" />
+<path d="M320 82h-228" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#arr)"/>
+<text x="205" y="73" fill="var(--blue)">Подготовка?</text>
+<path d="M320 82h228" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#arr)"/>
+<text x="435" y="73" fill="var(--blue)">Подготовка?</text>
+<path d="M90 154h228" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#arr)"/>
+<text x="205" y="145" fill="var(--gold)">Готов</text>
+<path d="M550 154h-228" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#arr)"/>
+<text x="435" y="145" fill="var(--gold)">Готов</text>
+<path d="M320 264h-228" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#arr)"/>
+<text x="205" y="255" fill="var(--blue)">Фиксировать</text>
+<path d="M320 264h228" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#arr)"/>
+<text x="435" y="255" fill="var(--blue)">Фиксировать</text>
+<path d="M90 343h228" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#arr)"/>
+<text x="205" y="334" fill="var(--gold)">Выполнено</text>
+<path d="M550 343h-228" fill="none" stroke="var(--axis)" stroke-width="2" marker-end="url(#arr)"/>
+<text x="435" y="334" fill="var(--gold)">Выполнено</text>
+<rect x="143" y="177" width="354" height="44" rx="5" stroke="var(--blue)" stroke-width="2" fill="var(--blue)" fill-opacity="0.07"/>
+<text x="320" y="207" fill="var(--blue)">Решение сохранено</text>
+</svg>
