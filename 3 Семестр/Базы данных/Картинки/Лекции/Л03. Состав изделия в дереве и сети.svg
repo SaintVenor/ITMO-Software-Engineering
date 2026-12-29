@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 483" width="490" height="483">
+<title>Л03. Состав изделия в дереве и сети</title>
+<style>
+:root {--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--green:#187343;--bg:#fff}
+@media (prefers-color-scheme: dark) {
+:root {--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--green:#7ccf8a;--bg:#202124}
+}
+text{font:18px Arial,sans-serif;fill:var(--text);text-anchor:middle}
+rect,ellipse,polygon,path{fill:var(--bg);stroke:var(--blue);stroke-width:2}
+path{fill:none;stroke:var(--axis)}
+polygon{stroke:var(--gold)}
+ellipse{stroke:var(--green)}
+</style>
+<rect width="100%" height="100%" style="stroke:none"/>
+<g transform="translate(0 0)"><text x="245" y="24" style="font-weight:bold">Дерево · две записи о M1</text>
+<path d="M245 77L148 111M245 77L358 111M148 152L81 190M148 152L245 190M358 152L409 190"/>
+<rect x="162" y="39" width="166" height="38" rx="6"/><text x="245" y="65">Автомобиль</text>
+<rect x="68" y="111" width="160" height="41" rx="6"/><text x="148" y="138">Двигатель</text>
+<rect x="274" y="111" width="168" height="41" rx="6"/><text x="358" y="138">Трансмиссия</text>
+<rect x="12" y="190" width="138" height="38" rx="6" style="stroke:var(--green)"/><text x="81" y="215">Болт B1</text><rect x="176" y="190" width="138" height="38" rx="6" style="stroke:var(--gold)"/><text x="245" y="215">Гайка M1</text><rect x="340" y="190" width="138" height="38" rx="6" style="stroke:var(--gold)"/><text x="409" y="215">Гайка M1</text></g>
+<g transform="translate(0 241)"><text x="245" y="24" style="font-weight:bold">Сеть · одна запись о M1</text>
+<path d="M245 77L148 111M245 77L358 111M148 152L81 190M148 152L245 190M358 152L245 190"/>
+<rect x="162" y="39" width="166" height="38" rx="6"/><text x="245" y="65">Автомобиль</text>
+<rect x="68" y="111" width="160" height="41" rx="6"/><text x="148" y="138">Двигатель</text>
+<rect x="274" y="111" width="168" height="41" rx="6"/><text x="358" y="138">Трансмиссия</text>
+<rect x="12" y="190" width="138" height="38" rx="6" style="stroke:var(--green)"/><text x="81" y="215">Болт B1</text><rect x="176" y="190" width="138" height="38" rx="6" style="stroke:var(--gold)"/><text x="245" y="215">Гайка M1</text></g>
+</svg>
