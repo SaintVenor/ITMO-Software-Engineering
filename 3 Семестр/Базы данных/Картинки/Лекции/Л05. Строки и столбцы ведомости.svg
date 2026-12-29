@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="474" viewBox="0 0 400 474" font-family="Arial, sans-serif">
+<title>Л05. Строки и столбцы ведомости</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark) {
+:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}
+}
+</style>
+<text x="200" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="var(--blue)">Выборка · оставить пятёрки</text>
+<rect x="25" y="38" width="350" height="140" rx="0" fill="var(--axis)" fill-opacity="0.025" stroke="var(--axis)"/>
+<rect x="25" y="38" width="350" height="28" rx="0" fill="var(--axis)" fill-opacity="0.09" stroke="var(--axis)"/>
+<text x="77.0" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">ИСУ</text>
+<path d="M129 38v140" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="204.5" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Дисциплина</text>
+<path d="M280 38v140" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="327.5" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Оценка</text>
+<path d="M25 66h350" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<rect x="25" y="66" width="104" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="77.0" y="86" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">501001</text>
+<rect x="129" y="66" width="151" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="204.5" y="86" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">БД</text>
+<rect x="280" y="66" width="95" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="327.5" y="86" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">5</text>
+<path d="M25 94h350" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="77.0" y="114" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501001</text>
+<text x="204.5" y="114" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Матан</text>
+<text x="327.5" y="114" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">4</text>
+<path d="M25 122h350" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="77.0" y="142" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501002</text>
+<text x="204.5" y="142" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">БД</text>
+<text x="327.5" y="142" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">3</text>
+<path d="M25 150h350" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<rect x="25" y="150" width="104" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="77.0" y="170" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">501003</text>
+<rect x="129" y="150" width="151" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="204.5" y="170" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">Матан</text>
+<rect x="280" y="150" width="95" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="327.5" y="170" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">5</text>
+<text x="200" y="203" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Две строки, все три атрибута</text>
+<text x="200" y="246" text-anchor="middle" font-size="18" font-weight="700" fill="var(--green)">Проекция · оставить дисциплину</text>
+<rect x="25" y="260" width="350" height="140" rx="0" fill="var(--axis)" fill-opacity="0.025" stroke="var(--axis)"/>
+<rect x="25" y="260" width="350" height="28" rx="0" fill="var(--axis)" fill-opacity="0.09" stroke="var(--axis)"/>
+<text x="77.0" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">ИСУ</text>
+<path d="M129 260v140" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<rect x="129" y="260" width="151" height="28" rx="0" fill="var(--green)" fill-opacity="0.08" stroke="var(--green)"/>
+<text x="204.5" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="var(--green)">Дисциплина</text>
+<path d="M280 260v140" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="327.5" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Оценка</text>
+<path d="M25 288h350" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="77.0" y="308" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501001</text>
+<rect x="129" y="288" width="151" height="28" rx="0" fill="var(--green)" fill-opacity="0.08" stroke="var(--green)"/>
+<text x="204.5" y="308" text-anchor="middle" font-size="16" font-weight="400" fill="var(--green)">БД</text>
+<text x="327.5" y="308" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">5</text>
+<path d="M25 316h350" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="77.0" y="336" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501001</text>
+<rect x="129" y="316" width="151" height="28" rx="0" fill="var(--green)" fill-opacity="0.08" stroke="var(--green)"/>
+<text x="204.5" y="336" text-anchor="middle" font-size="16" font-weight="400" fill="var(--green)">Матан</text>
+<text x="327.5" y="336" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">4</text>
+<path d="M25 344h350" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="77.0" y="364" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501002</text>
+<rect x="129" y="344" width="151" height="28" rx="0" fill="var(--green)" fill-opacity="0.08" stroke="var(--green)"/>
+<text x="204.5" y="364" text-anchor="middle" font-size="16" font-weight="400" fill="var(--green)">БД</text>
+<text x="327.5" y="364" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">3</text>
+<path d="M25 372h350" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="77.0" y="392" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501003</text>
+<rect x="129" y="372" width="151" height="28" rx="0" fill="var(--green)" fill-opacity="0.08" stroke="var(--green)"/>
+<text x="204.5" y="392" text-anchor="middle" font-size="16" font-weight="400" fill="var(--green)">Матан</text>
+<text x="327.5" y="392" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">5</text>
+<text x="200" y="430" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Четыре строки дают две дисциплины</text>
+<text x="200" y="458" text-anchor="middle" font-size="18" font-weight="700" fill="var(--green)">БД   ·   Матан</text>
+</svg>
