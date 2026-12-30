@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="198" viewBox="0 0 460 198" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+<title>От всей пары зависит финансирование, от группы — программа</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--bg:#20242c}}
+text{fill:var(--text)}.b{fill:var(--blue)}.g{fill:var(--gold)}.r{fill:var(--red)}
+line,path.link{stroke:var(--axis);stroke-width:2;fill:none;marker-end:url(#a)}
+</style>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L7 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<rect width="460" height="198" rx="14" fill="var(--bg)"/>
+<text x="230" y="28" font-weight="bold">Детерминант → зависимая часть</text>
+<g class="b"><text x="103" y="69" class="b">ИСУ + Группа</text><text x="331" y="69" class="b">Финансирование</text></g>
+<line x1="180" y1="63" x2="240" y2="63"/>
+<text x="103" y="119" class="g">Группа</text><line x1="180" y1="113" x2="240" y2="113"/>
+<text x="331" y="119" class="g">Программа</text><line x1="331" y1="127" x2="331" y2="153"/>
+<text x="331" y="178" class="g">Факультет</text>
+</svg>

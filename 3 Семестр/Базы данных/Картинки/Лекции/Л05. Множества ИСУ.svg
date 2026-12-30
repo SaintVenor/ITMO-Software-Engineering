@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="428" viewBox="0 0 400 428" font-family="Arial, sans-serif">
+<title>Л05. Множества ИСУ</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark) {
+:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}
+}
+</style>
+<text x="200" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text)">Множества ИСУ по дисциплинам</text>
+<circle cx="135" cy="147" r="103" stroke="var(--blue)" fill="var(--blue)" fill-opacity=".09"/>
+<text x="135" y="89" text-anchor="middle" font-size="16" font-weight="700" fill="var(--blue)">БД</text>
+<circle cx="265" cy="147" r="103" stroke="var(--gold)" fill="var(--gold)" fill-opacity=".09"/>
+<text x="265" y="89" text-anchor="middle" font-size="16" font-weight="700" fill="var(--gold)">Матан</text>
+<text x="96" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">501002</text>
+<text x="200" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">501001</text>
+<text x="304" y="152" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">501003</text>
+<rect x="9" y="271" width="382" height="140" rx="0" fill="var(--axis)" fill-opacity="0.025" stroke="var(--axis)"/>
+<rect x="9" y="271" width="382" height="28" rx="0" fill="var(--axis)" fill-opacity="0.09" stroke="var(--axis)"/>
+<text x="79.0" y="291" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Операция</text>
+<path d="M149 271v140" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="270.0" y="291" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Результат</text>
+<path d="M9 299h382" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="79.0" y="319" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">БД ∪ Матан</text>
+<text x="270.0" y="319" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501001, 501002, 501003</text>
+<path d="M9 327h382" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="79.0" y="347" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">БД ∩ Матан</text>
+<text x="270.0" y="347" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501001</text>
+<path d="M9 355h382" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="79.0" y="375" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">БД − Матан</text>
+<text x="270.0" y="375" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501002</text>
+<path d="M9 383h382" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="79.0" y="403" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Матан − БД</text>
+<text x="270.0" y="403" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501003</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 348" width="460" height="348">
+<title>Л03. Три измерения продаж</title>
+<style>
+:root {--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--green:#187343;--bg:#fff}
+@media (prefers-color-scheme: dark) {
+:root {--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--green:#7ccf8a;--bg:#202124}
+}
+text{font:18px Arial,sans-serif;fill:var(--text);text-anchor:middle}
+rect,ellipse,polygon,path{fill:var(--bg);stroke:var(--blue);stroke-width:2}
+path{fill:none;stroke:var(--axis)}
+polygon{stroke:var(--gold)}
+ellipse{stroke:var(--green)}
+</style>
+<rect width="100%" height="100%" style="stroke:none"/>
+<g transform="translate(0 0)"><rect x="128" y="7" width="312" height="104" rx="6" style="stroke:var(--blue)"/><path d="M128 42H440M128 76H440M232 7V111M336 7V111"/><text x="65" y="65">П1</text><text x="180" y="31">Регион</text><text x="284" y="31">Т1</text><text x="388" y="31">Т2</text><text x="180" y="65">R1</text><text x="284" y="65">300</text><text x="388" y="65">200</text><text x="180" y="99">R2</text><text x="284" y="99">—</text><text x="388" y="99">300</text></g>
+<g transform="translate(0 115)"><rect x="128" y="7" width="312" height="104" rx="6" style="stroke:var(--blue)"/><path d="M128 42H440M128 76H440M232 7V111M336 7V111"/><text x="65" y="65">П2</text><text x="180" y="31">Регион</text><text x="284" y="31">Т1</text><text x="388" y="31">Т2</text><text x="180" y="65">R1</text><text x="284" y="65">—</text><text x="388" y="65">—</text><text x="180" y="99">R2</text><text x="284" y="99">400</text><text x="388" y="99">—</text></g>
+<g transform="translate(0 230)"><rect x="128" y="7" width="312" height="104" rx="6" style="stroke:var(--gold)"/><path d="M128 42H440M128 76H440M232 7V111M336 7V111"/><text x="65" y="65">Все</text><text x="180" y="31">Регион</text><text x="284" y="31">Т1</text><text x="388" y="31">Т2</text><text x="180" y="65">R1</text><text x="284" y="65">300</text><text x="388" y="65">200</text><text x="180" y="99">R2</text><text x="284" y="99">400</text><text x="388" y="99">300</text></g>
+</svg>

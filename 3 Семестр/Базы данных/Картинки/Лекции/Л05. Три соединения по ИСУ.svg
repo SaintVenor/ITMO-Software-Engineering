@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="585" viewBox="0 0 400 585" font-family="Arial, sans-serif">
+<title>Л05. Три соединения по ИСУ</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark) {
+:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}
+}
+</style>
+<text x="200" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="var(--blue)">Естественное соединение по ИСУ</text>
+<rect x="16" y="36" width="367" height="140" rx="0" fill="var(--axis)" fill-opacity="0.025" stroke="var(--axis)"/>
+<rect x="16" y="36" width="367" height="28" rx="0" fill="var(--axis)" fill-opacity="0.09" stroke="var(--axis)"/>
+<text x="58.0" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">ИСУ</text>
+<path d="M100 36v140" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="157.5" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Фамилия</text>
+<path d="M215 36v140" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="264.0" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Предмет</text>
+<path d="M313 36v140" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="348.0" y="56" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Балл</text>
+<path d="M16 64h367" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<rect x="16" y="64" width="84" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="58.0" y="84" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">501001</text>
+<rect x="100" y="64" width="115" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="157.5" y="84" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">Иванов</text>
+<rect x="215" y="64" width="98" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="264.0" y="84" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">БД</text>
+<rect x="313" y="64" width="70" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="348.0" y="84" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">5</text>
+<path d="M16 92h367" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<rect x="16" y="92" width="84" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="58.0" y="112" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">501001</text>
+<rect x="100" y="92" width="115" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="157.5" y="112" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">Иванов</text>
+<rect x="215" y="92" width="98" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="264.0" y="112" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">Матан</text>
+<rect x="313" y="92" width="70" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="348.0" y="112" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">4</text>
+<path d="M16 120h367" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="58.0" y="140" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501002</text>
+<text x="157.5" y="140" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Смирнова</text>
+<text x="264.0" y="140" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">БД</text>
+<text x="348.0" y="140" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">3</text>
+<path d="M16 148h367" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="58.0" y="168" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501003</text>
+<text x="157.5" y="168" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Кузнецов</text>
+<text x="264.0" y="168" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Матан</text>
+<text x="348.0" y="168" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">5</text>
+<text x="200" y="207" text-anchor="middle" font-size="18" font-weight="700" fill="var(--gold)">Левое внешнее соединение</text>
+<rect x="16" y="219" width="367" height="168" rx="0" fill="var(--axis)" fill-opacity="0.025" stroke="var(--axis)"/>
+<rect x="16" y="219" width="367" height="28" rx="0" fill="var(--axis)" fill-opacity="0.09" stroke="var(--axis)"/>
+<text x="58.0" y="239" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">ИСУ</text>
+<path d="M100 219v168" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="157.5" y="239" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Фамилия</text>
+<path d="M215 219v168" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="264.0" y="239" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Предмет</text>
+<path d="M313 219v168" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="348.0" y="239" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Балл</text>
+<path d="M16 247h367" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="58.0" y="267" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501001</text>
+<text x="157.5" y="267" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Иванов</text>
+<text x="264.0" y="267" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">БД</text>
+<text x="348.0" y="267" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">5</text>
+<path d="M16 275h367" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="58.0" y="295" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501001</text>
+<text x="157.5" y="295" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Иванов</text>
+<text x="264.0" y="295" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Матан</text>
+<text x="348.0" y="295" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">4</text>
+<path d="M16 303h367" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="58.0" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501002</text>
+<text x="157.5" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Смирнова</text>
+<text x="264.0" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">БД</text>
+<text x="348.0" y="323" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">3</text>
+<path d="M16 331h367" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="58.0" y="351" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501003</text>
+<text x="157.5" y="351" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Кузнецов</text>
+<text x="264.0" y="351" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Матан</text>
+<text x="348.0" y="351" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">5</text>
+<path d="M16 359h367" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<rect x="16" y="359" width="84" height="28" rx="0" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="58.0" y="379" text-anchor="middle" font-size="16" font-weight="400" fill="var(--gold)">501004</text>
+<rect x="100" y="359" width="115" height="28" rx="0" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="157.5" y="379" text-anchor="middle" font-size="16" font-weight="400" fill="var(--gold)">Орлова</text>
+<rect x="215" y="359" width="98" height="28" rx="0" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="264.0" y="379" text-anchor="middle" font-size="16" font-weight="400" fill="var(--gold)">NULL</text>
+<rect x="313" y="359" width="70" height="28" rx="0" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="348.0" y="379" text-anchor="middle" font-size="16" font-weight="400" fill="var(--gold)">NULL</text>
+<text x="200" y="418" text-anchor="middle" font-size="18" font-weight="700" fill="var(--green)">Левое полусоединение</text>
+<rect x="39" y="430" width="322" height="112" rx="0" fill="var(--axis)" fill-opacity="0.025" stroke="var(--axis)"/>
+<rect x="39" y="430" width="322" height="28" rx="0" fill="var(--axis)" fill-opacity="0.09" stroke="var(--axis)"/>
+<text x="84.5" y="450" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">ИСУ</text>
+<path d="M130 430v112" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="199.5" y="450" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Фамилия</text>
+<path d="M269 430v112" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="315.0" y="450" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Группа</text>
+<path d="M39 458h322" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<rect x="39" y="458" width="91" height="28" rx="0" fill="var(--green)" fill-opacity="0.08" stroke="var(--green)"/>
+<text x="84.5" y="478" text-anchor="middle" font-size="16" font-weight="400" fill="var(--green)">501001</text>
+<rect x="130" y="458" width="139" height="28" rx="0" fill="var(--green)" fill-opacity="0.08" stroke="var(--green)"/>
+<text x="199.5" y="478" text-anchor="middle" font-size="16" font-weight="400" fill="var(--green)">Иванов</text>
+<rect x="269" y="458" width="92" height="28" rx="0" fill="var(--green)" fill-opacity="0.08" stroke="var(--green)"/>
+<text x="315.0" y="478" text-anchor="middle" font-size="16" font-weight="400" fill="var(--green)">M3104</text>
+<path d="M39 486h322" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="84.5" y="506" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501002</text>
+<text x="199.5" y="506" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Смирнова</text>
+<text x="315.0" y="506" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">M3104</text>
+<path d="M39 514h322" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="84.5" y="534" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501003</text>
+<text x="199.5" y="534" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Кузнецов</text>
+<text x="315.0" y="534" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">M3105</text>
+<text x="200" y="569" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Вверху и в центре группа не показана.</text>
+</svg>

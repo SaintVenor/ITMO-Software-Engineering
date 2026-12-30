@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="335" viewBox="0 0 400 335" font-family="Arial, sans-serif">
+<title>Л04. Атрибуты и кортежи</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark) {
+:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}
+}
+</style>
+<text x="200" y="24" text-anchor="middle" font-size="19" font-weight="700" fill="var(--blue)">Студент · схема отношения</text>
+<rect x="22" y="41" width="356" height="140" rx="0" fill="var(--axis)" fill-opacity="0.025" stroke="var(--axis)"/>
+<rect x="22" y="41" width="356" height="28" rx="0" fill="var(--axis)" fill-opacity="0.09" stroke="var(--axis)"/>
+<text x="67.0" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">ИСУ</text>
+<path d="M29 64h76" fill="none" stroke="var(--text)" stroke-width="1.3"/>
+<path d="M112 41v140" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="197.0" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">ФИО</text>
+<path d="M282 41v140" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<rect x="282" y="41" width="96" height="28" rx="0" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="330.0" y="61" text-anchor="middle" font-size="16" font-weight="700" fill="var(--gold)">Группа</text>
+<path d="M22 69h356" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="67.0" y="89" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501001</text>
+<text x="197.0" y="89" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Иванов П. А.</text>
+<rect x="282" y="69" width="96" height="28" rx="0" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="330.0" y="89" text-anchor="middle" font-size="16" font-weight="400" fill="var(--gold)">M3104</text>
+<path d="M22 97h356" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<rect x="22" y="97" width="90" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="67.0" y="117" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">501002</text>
+<rect x="112" y="97" width="170" height="28" rx="0" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="197.0" y="117" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">Смирнова А. О.</text>
+<rect x="282" y="97" width="96" height="28" rx="0" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="330.0" y="117" text-anchor="middle" font-size="16" font-weight="400" fill="var(--gold)">M3104</text>
+<path d="M22 125h356" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<text x="67.0" y="145" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">501003</text>
+<text x="197.0" y="145" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Кузнецов И. Р.</text>
+<rect x="282" y="125" width="96" height="28" rx="0" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="330.0" y="145" text-anchor="middle" font-size="16" font-weight="400" fill="var(--gold)">M3105</text>
+<path d="M22 153h356" fill="none" stroke="var(--axis)" stroke-width="1"/>
+<rect x="22" y="153" width="90" height="28" rx="0" fill="var(--green)" fill-opacity="0.08" stroke="var(--green)"/>
+<text x="67.0" y="173" text-anchor="middle" font-size="16" font-weight="400" fill="var(--green)">501004</text>
+<text x="197.0" y="173" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Орлова М. Д.</text>
+<rect x="282" y="153" width="96" height="28" rx="0" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="330.0" y="173" text-anchor="middle" font-size="16" font-weight="400" fill="var(--gold)">M3105</text>
+<text x="200" y="209" text-anchor="middle" font-size="16" font-weight="400" fill="var(--gold)">Атрибут — столбец «Группа»</text>
+<text x="200" y="235" text-anchor="middle" font-size="16" font-weight="400" fill="var(--blue)">Кортеж — вся строка Смирновой</text>
+<text x="200" y="261" text-anchor="middle" font-size="16" font-weight="400" fill="var(--green)">Поле — ячейка с ИСУ 501004</text>
+<text x="200" y="292" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Домен ИСУ — строки из шести цифр</text>
+<text x="200" y="318" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Степень 3 · кардинальность 4</text>
+</svg>

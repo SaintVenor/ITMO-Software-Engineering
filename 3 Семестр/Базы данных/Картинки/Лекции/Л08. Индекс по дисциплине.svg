@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="270" viewBox="0 0 460 270" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+<title>Два адреса по ключу БД на разных страницах</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--bg:#fafbfd}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--bg:#20242c}}
+text{fill:var(--text)}.b{fill:var(--blue)}.g{fill:var(--gold)}.r{fill:var(--red)}
+line,path.link{stroke:var(--axis);stroke-width:2;fill:none;marker-end:url(#a)}
+</style>
+<defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L7 3L0 6Z" fill="var(--axis)"/></marker></defs>
+<rect width="460" height="270" rx="14" fill="var(--bg)"/>
+<text x="89" y="33" font-weight="bold">Индекс</text>
+<text x="328" y="33" font-weight="bold">Страницы ведомости</text>
+<text x="89" y="73" class="b">БД • (1, 1)</text>
+<text x="89" y="113" class="b">БД • (2, 1)</text>
+<text x="89" y="179">Матан • (1, 2)</text>
+<text x="89" y="219">Матан • (2, 2)</text>
+<rect x="216" y="45" width="226" height="84" rx="8" fill="none" stroke="var(--axis)"/>
+<rect x="216" y="151" width="226" height="84" rx="8" fill="none" stroke="var(--axis)"/>
+<text x="329" y="73" class="b">501001 • БД • 5</text>
+<text x="329" y="113">501001 • Матан • 4</text>
+<text x="329" y="179" class="b">501002 • БД • 3</text>
+<text x="329" y="219">501003 • Матан • 5</text>
+<line x1="152" y1="67" x2="211" y2="67"/>
+<line x1="152" y1="107" x2="211" y2="173"/>
+<text x="230" y="258" font-size="16">Адрес = (страница, позиция на странице)</text>
+</svg>
