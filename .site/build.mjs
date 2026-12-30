@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {basename,dirname,join,extname,resolve,relative,isAbsolute} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {convert,stats,esc,anchor} from './convert.mjs'
+import {convert,stats,esc,anchor,readTextbook} from './convert.mjs'
 import {execFileSync} from 'node:child_process'
 const previewAt=process.argv.indexOf('--preview-textbooks')
 const sampleFile=previewAt<0?null:resolve(process.argv[previewAt+1]||'')
@@ -75,35 +75,35 @@ for(const path of samples.keys()){
  list.push(path)
 }
 function textbookInfo(raw,path){
- const m=raw.match(/<script type="application\/json" id="itmo-textbook">([^\n]+)<\/script>/)
- if(!m){
-  if(samples.has(path)||raw.includes('id="itmo-textbook"'))throw Error('Нет описания учебника '+path)
+ const fail=reason=>{throw Error('Проверьте манифест учебника: '+path+(reason?' — '+reason:''))}
+ let info
+ try{info=raw.includes('itmo-textbook')&&readTextbook(raw,fail)}catch(error){
+  if(error instanceof SyntaxError)fail(error.message.slice(0,150))
+  throw error
+ }
+ if(!info){
+  if(samples.has(path))throw Error('Нет описания учебника '+path)
   return null
  }
- const info=JSON.parse(m[1])
- const fail=()=>{throw Error('Проверьте манифест учебника: '+path)}
- if(info.version!==1||typeof info.id!=='string'||!/^[a-z][a-z0-9-]*$/.test(info.id)||
-    !Number.isInteger(info.first)||info.first<1||!Array.isArray(info.chapters)||
-    !Array.isArray(info.tickets)||!info.tickets.length||!Number.isInteger(info.topics)||
-    info.topics<1||info.topics>info.tickets.length)fail()
  if(!samples.has(path)&&info.id==='kotovedenie-demo')throw Error('Демонстрация только для локального просмотра')
+ return textbookCatalog(info,path===probabilityExam,fail)
+}
+
+// Navigation, search and progress are a projection of the normalized manifest alone.
+function textbookCatalog(info,probability,fail){
+ if(typeof info.id!=='string'||!/^[a-z][a-z0-9-]*$/.test(info.id)||
+    !Number.isInteger(info.first)||info.first<1||!Number.isInteger(info.topics)||
+    info.topics<1||info.topics>info.tickets.length)fail()
  const parts=[],questions=[],anchors=[],parents={}
- const actual=[...raw.matchAll(/<section id="([^"]+)" data-n="(\d+)">/g)].map(m=>m[1])
- const settings=JSON.parse(raw.match(/^const book=(.+)$/m)?.[1]||'{}')
- const bank=JSON.parse(raw.match(/^const bankData=(.+)$/m)?.[1]||'{}')
- const probability=path===probabilityExam
  if(probability!==(info.id==='probability-exam'))fail()
- if(settings.key!==(probability?'tv10-':'study-'+info.id+'-')||settings.firstTicket!==info.first||
-    Object.keys(bank).length!==(settings.practice?info.tickets.length:0))fail()
  for(const [i,{id,title,sections}] of info.chapters.entries()){
-  if(id!=='ch'+(i+1)||!Number.isInteger(sections)||sections<0||sections>raw.length/10)fail()
+  if(id!=='ch'+(i+1))fail()
   parts.push([id,title,'heading',null])
   anchors.push(id)
   for(let j=1;j<=sections;j++)anchors.push(id+'s'+j)
  }
  for(const [i,{id,title,extras}] of info.tickets.entries()){
-  if(!/^q(?:[1-9]\d*|-[a-z0-9-]+)$/.test(id)||!Array.isArray(extras)||
-     !!extras.length!==settings.practice||JSON.stringify(extras)!==JSON.stringify((bank[i+1]||[]).map(q=>q.id)))fail()
+  if(!/^q(?:[1-9]\d*|-[a-z0-9-]+)$/.test(id))fail()
   parts.push([id,title,'question',info.first+i])
   questions.push(id,...extras)
   anchors.push(id,...extras)
@@ -115,20 +115,16 @@ function textbookInfo(raw,path){
  }
  // Written tasks are reading destinations. Only oral cards and extras have ratings.
  if(info.tasks!==undefined){
-  if(!Array.isArray(info.tasks)||!info.tasks.length)fail()
   for(const [i,task] of info.tasks.entries()){
    if(task?.id!=='task-'+(i+1))fail()
    parts.push([task.id,task.title,'heading',null])
    anchors.push(task.id)
   }
-  for(const [,id,n] of raw.matchAll(/<h3 id="(task-([1-9]\d*)s[1-9]\d*)">/g)){
-   if(+n>info.tasks.length)fail()
-   anchors.push(id)
-  }
+  for(const {id,sections} of info.tasks)
+   for(let j=1;j<=sections;j++)anchors.push(id+'s'+j)
  }
  for(let i=1;i<=info.topics;i++)anchors.push('topic-'+i)
- if(new Set(anchors).size!==anchors.length||parts.some((p,i)=>p[0]!==actual[i]||typeof p[1]!=='string'||!p[1].trim())||
-    parts.length!==actual.length)fail()
+ if(new Set(anchors).size!==anchors.length||parts.some(p=>typeof p[1]!=='string'||!p[1].trim()))fail()
  return {id:probability?'3-prob-exam-textbook':'book-'+info.id,parts,questions,anchors,parents}
 }
 const names={'Базы данных':'db','Математический анализ':'math','ООП':'oop','Теория вероятности':'prob','Технологии ИИ':'ai'}

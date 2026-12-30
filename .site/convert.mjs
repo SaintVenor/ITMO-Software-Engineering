@@ -2,6 +2,79 @@ import MarkdownIt from 'markdown-it'
 import katex from 'katex'
 import hljs from 'highlight.js'
 import {basename} from 'node:path'
+import {parse as parseHTML} from 'parse5'
+import {parse as parseJS} from 'acorn'
+
+// Inspect the saved document without executing it. Only JSON literals are read.
+function bookData(scripts,fail){
+ const result=new Map()
+ for(const code of scripts){
+  if(!/\b(?:book|bankData)\b/.test(code))continue
+  for(const node of parseJS(code,{ecmaVersion:'latest'}).body){
+   if(node.type!=='VariableDeclaration')continue
+   for(const {id,init} of node.declarations){
+    if(!['book','bankData'].includes(id.name))continue
+    if(result.has(id.name)||init?.type!=='ObjectExpression')fail(id.name)
+    result.set(id.name,JSON.parse(code.slice(init.start,init.end)))
+   }
+  }
+ }
+ if(!result.has('book')||!result.has('bankData'))fail('нет настроек или банка')
+ return {settings:result.get('book'),bank:result.get('bankData')}
+}
+
+export function readTextbook(raw,fail){
+ const scripts=[],sections=[],ids=new Map()
+ let info
+ function visit(node,owner){
+  if(node.attrs){
+   const attrs=Object.fromEntries(node.attrs.map(a=>[a.name,a.value]))
+   const {id,type}=attrs
+   if(id)ids.set(id,(ids.get(id)||0)+1)
+   if(id==='itmo-textbook'){
+    if(info!==undefined||node.tagName!=='script'||type!=='application/json')fail('описание учебника')
+    info=JSON.parse(node.childNodes.map(n=>n.value).join(''))
+   }else if(node.tagName==='script'&&(!type||type==='text/javascript')){
+    scripts.push(node.childNodes.map(n=>n.value).join(''))
+   }
+   if(node.tagName==='section'&&('data-n' in attrs||/^(?:ch\d+|q[\d-]|task-\d+)/.test(id||''))){
+    owner={id,n:attrs['data-n'],headings:[]}
+    sections.push(owner)
+   }
+   if(node.tagName==='h3'&&owner&&/^(?:ch|task-)/.test(owner.id))owner.headings.push(id)
+  }
+  for(const child of node.childNodes||[])visit(child,owner)
+ }
+ visit(parseHTML(raw))
+ if(info===undefined)return null
+ if(info?.version!==1||!Array.isArray(info.chapters)||!Array.isArray(info.tickets)||
+    !info.tickets.length||info.tasks!==undefined&&(!Array.isArray(info.tasks)||!info.tasks.length))fail('структура')
+ const {settings,bank}=bookData(scripts,fail)
+ const practice=info.tickets.some(t=>t?.extras?.length)
+ if(settings.firstTicket!==info.first||settings.practice!==practice||
+    settings.key!==(info.id==='probability-exam'?'tv10-':'study-'+info.id+'-')||
+    Object.keys(bank).length!==(practice?info.tickets.length:0))fail('настройки или прогресс')
+ let index=0
+ for(const [kind,rows] of [['chapters',info.chapters],['tickets',info.tickets],['tasks',info.tasks||[]]]){
+  for(const [i,row] of rows.entries()){
+   const actual=sections[index++]
+   if(!row||!actual||actual.id!==row.id||actual.n!==String(i+1)||ids.get(row.id)!==1)fail(kind+' №'+(i+1))
+   if(kind==='tickets'){
+    const extras=bank[i+1]??[]
+    if(!Array.isArray(extras)||!Array.isArray(row.extras)||!!row.extras.length!==practice||
+       JSON.stringify(row.extras)!==JSON.stringify(extras.map(x=>x.id)))fail('банк '+row.id)
+   }else{
+    const headings=actual.headings
+    // Older v1 task records have no count. Only this compatibility path infers it.
+    if(kind==='tasks'&&row.sections===undefined)row.sections=headings.length
+    if(row.sections!==headings.length||
+       headings.some((id,j)=>id!==row.id+'s'+(j+1)||ids.get(id)!==1))fail('подразделы '+row.id)
+   }
+  }
+ }
+ if(index!==sections.length)fail('лишние разделы')
+ return info
+}
 
 export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export const anchor=s=>s.toLowerCase().replace(/[^\p{L}\d]+/gu,'-').replace(/^-|-$/g,'')
