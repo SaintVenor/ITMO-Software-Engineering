@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="Arial, sans-serif" font-size="21" text-anchor="middle">
+<style>
+:root{--text:#20293a;--blue:#1c59af;--red:#bd2545;--axis:#596579;--bg:#fff}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--blue:#5b9bd5;--red:#ff6b7a;--axis:#9aa0a6;--bg:#191b20}}
+text{fill:var(--text)}.box{stroke:var(--blue);stroke-width:2;fill:var(--bg)}.line{stroke:var(--axis);stroke-width:2;fill:none;marker-end:url(#arr)}
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--axis)"/></marker></defs>
+<rect width="560" height="300" fill="var(--bg)"/>
+<title>Два звонка при разрыве связи между блокнотами</title>
+<text x="280" y="30">Звонки по одной доставке</text>
+<path d="M245 42L113 77" class="line"/><path d="M315 42L447 77" class="line"/>
+<text x="113" y="104">1. Перенос</text><text x="447" y="104">2. Чтение</text>
+<rect x="16" y="125" width="194" height="101" rx="8" class="box"/><rect x="350" y="125" width="194" height="101" rx="8" class="box"/>
+<text x="113" y="158">Блокнот 1</text><text x="447" y="158">Блокнот 2</text>
+<text x="113" y="202" font-size="24">10:00 → 12:00</text><text x="447" y="202" font-size="24">10:00</text>
+<path d="M211 175H349" stroke="var(--axis)" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M269 164L291 186M269 186L291 164" stroke="var(--red)" stroke-width="4"/>
+<text x="280" y="147" style="fill:var(--red)">Разрыв</text>
+<text x="113" y="265">Подтвердил</text><text x="447" y="265">Что ответить?</text>
+</svg>

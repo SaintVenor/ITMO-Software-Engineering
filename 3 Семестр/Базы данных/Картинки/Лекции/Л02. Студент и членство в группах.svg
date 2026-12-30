@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 490" width="520" height="490">
+<title>Л02. Студент и членство в группах</title>
+<style>
+:root {--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--green:#187343;--bg:#fff}
+@media (prefers-color-scheme: dark) {
+:root {--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--green:#7ccf8a;--bg:#202124}
+}
+text{font:18px Arial,sans-serif;fill:var(--text);text-anchor:middle}
+rect,ellipse,polygon,path{fill:var(--bg);stroke:var(--blue);stroke-width:2}
+path{fill:none;stroke:var(--axis)}
+polygon{stroke:var(--gold)}
+ellipse{stroke:var(--green)}
+</style>
+<rect width="100%" height="100%" style="stroke:none"/>
+<path d="M260 156V70M190 180L90 70M330 180L430 70M190 180H90V256M330 180H430V256M90 328V374M430 328V374M260 204V288M260 330L191 381M260 330L324 381M260 330L233 451M260 330L288 451"/>
+<rect x="190" y="156" width="140" height="48"/><text x="260" y="186">Студент</text>
+<ellipse cx="90" cy="48" rx="74" ry="25"/><text x="90" y="54" text-decoration="underline">ИСУ</text>
+<ellipse cx="260" cy="48" rx="70" ry="25"/><text x="260" y="54">ФИО</text>
+<ellipse cx="430" cy="48" rx="77" ry="30"/><ellipse cx="430" cy="48" rx="71" ry="24"/><text x="430" y="54">Телефон</text>
+<polygon points="90,256 165,292 90,328 15,292"/><text x="90" y="298">имеет</text>
+<polygon points="430,256 505,292 430,328 355,292"/><text x="430" y="298">входит</text>
+<text x="73" y="239">1</text><text x="73" y="359">1</text><text x="449" y="239">M</text><text x="449" y="359">N</text>
+<rect x="12" y="374" width="130" height="48"/><text x="77" y="404">Паспорт РФ</text>
+<rect x="378" y="374" width="130" height="48"/><text x="443" y="404">Группа</text>
+<ellipse cx="260" cy="309" rx="62" ry="22"/><text x="260" y="315">Адрес</text>
+<ellipse cx="191" cy="382" rx="46" ry="22"/><text x="191" y="388">Дом</text>
+<ellipse cx="324" cy="382" rx="51" ry="22"/><text x="324" y="388">Улица</text>
+<ellipse cx="150" cy="453" rx="108" ry="24"/><text x="150" y="459">Населённый пункт</text>
+<ellipse cx="349" cy="453" rx="64" ry="24"/><text x="349" y="459">Регион</text>
+</svg>

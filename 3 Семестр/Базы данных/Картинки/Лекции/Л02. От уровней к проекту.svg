@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 288" width="490" height="288">
+<title>Л02. От уровней к проекту</title>
+<style>
+:root {--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--green:#187343;--bg:#fff}
+@media (prefers-color-scheme: dark) {
+:root {--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--green:#7ccf8a;--bg:#202124}
+}
+text{font:18px Arial,sans-serif;fill:var(--text);text-anchor:middle}
+rect,ellipse,polygon,path{fill:var(--bg);stroke:var(--blue);stroke-width:2}
+path{fill:none;stroke:var(--axis)}
+polygon{stroke:var(--gold)}
+ellipse{stroke:var(--green)}
+</style>
+<rect width="100%" height="100%" style="stroke:none"/>
+<text x="114" y="28">Схемы ANSI/SPARC</text><text x="376" y="28">Проектирование</text>
+<path d="M217 76H273M217 158H273M217 240H273M217 158L273 76M217 158L273 240"/>
+<g transform="translate(0 0)"><rect x="11" y="48" width="206" height="56" rx="8"/><text x="114" y="82">Внешние</text><rect x="273" y="48" width="206" height="56" rx="8" style="stroke:var(--gold)"/><text x="376" y="82">ER-модель</text></g>
+<g transform="translate(0 82)"><rect x="11" y="48" width="206" height="56" rx="8"/><text x="114" y="82">Концептуальная</text><rect x="273" y="48" width="206" height="56" rx="8" style="stroke:var(--gold)"/><text x="376" y="82">Логическая схема</text></g>
+<g transform="translate(0 164)"><rect x="11" y="48" width="206" height="56" rx="8"/><text x="114" y="82">Внутренняя</text><rect x="273" y="48" width="206" height="56" rx="8" style="stroke:var(--gold)"/><text x="376" y="82">Физическая схема</text></g>
+</svg>

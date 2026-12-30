@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="440" viewBox="0 0 400 440" font-family="Arial, sans-serif">
+<title>Л06. Запись и порядок SELECT</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark) {
+:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}
+}
+</style>
+<text x="100" y="27" text-anchor="middle" font-size="18" font-weight="700" fill="var(--gold)">Запись</text>
+<text x="288" y="27" text-anchor="middle" font-size="18" font-weight="700" fill="var(--blue)">Логический порядок</text>
+<rect x="4" y="47" width="167" height="34" rx="5" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="87" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="var(--gold)">SELECT DISTINCT</text>
+<rect x="4" y="95" width="167" height="34" rx="5" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="87" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="var(--gold)">FROM … JOIN … ON</text>
+<rect x="4" y="143" width="167" height="34" rx="5" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="87" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="var(--gold)">WHERE</text>
+<rect x="4" y="191" width="167" height="34" rx="5" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="87" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="var(--gold)">GROUP BY</text>
+<rect x="4" y="239" width="167" height="34" rx="5" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="87" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="var(--gold)">HAVING</text>
+<rect x="4" y="287" width="167" height="34" rx="5" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="87" y="310" text-anchor="middle" font-size="14" font-weight="700" fill="var(--gold)">ORDER BY</text>
+<rect x="220" y="47" width="175" height="34" rx="5" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="307" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">1  FROM … JOIN … ON</text>
+<path d="M171 112C202 112 189 64 219 64" fill="none" stroke="var(--axis)" stroke-width="1.6"/>
+<rect x="220" y="95" width="175" height="34" rx="5" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="307" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">2  WHERE</text>
+<path d="M171 160C202 160 189 112 219 112" fill="none" stroke="var(--axis)" stroke-width="1.6"/>
+<rect x="220" y="143" width="175" height="34" rx="5" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="307" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">3  GROUP BY</text>
+<path d="M171 208C202 208 189 160 219 160" fill="none" stroke="var(--axis)" stroke-width="1.6"/>
+<rect x="220" y="191" width="175" height="34" rx="5" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="307" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">4  HAVING</text>
+<path d="M171 256C202 256 189 208 219 208" fill="none" stroke="var(--axis)" stroke-width="1.6"/>
+<rect x="220" y="239" width="175" height="34" rx="5" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="307" y="262" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">5  SELECT</text>
+<path d="M171 64C202 64 189 256 219 256" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+<rect x="220" y="287" width="175" height="34" rx="5" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="307" y="310" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">6  DISTINCT</text>
+<path d="M171 64C202 64 189 304 219 304" fill="none" stroke="var(--gold)" stroke-width="1.6"/>
+<rect x="220" y="335" width="175" height="34" rx="5" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="307" y="358" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">7  ORDER BY</text>
+<path d="M171 304C202 304 189 352 219 352" fill="none" stroke="var(--axis)" stroke-width="1.6"/>
+<text x="200" y="399" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Сначала вычисляем выводимые значения,</text>
+<text x="200" y="422" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">затем убираем совпадающие строки.</text>
+</svg>

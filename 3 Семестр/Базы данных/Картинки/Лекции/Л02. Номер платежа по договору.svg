@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 204" width="510" height="204">
+<title>Л02. Номер платежа по договору</title>
+<style>
+:root {--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--green:#187343;--bg:#fff}
+@media (prefers-color-scheme: dark) {
+:root {--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--green:#7ccf8a;--bg:#202124}
+}
+text{font:18px Arial,sans-serif;fill:var(--text);text-anchor:middle}
+rect,ellipse,polygon,path{fill:var(--bg);stroke:var(--blue);stroke-width:2}
+path{fill:none;stroke:var(--axis)}
+polygon{stroke:var(--gold)}
+ellipse{stroke:var(--green)}
+</style>
+<rect width="100%" height="100%" style="stroke:none"/>
+<path d="M127 58H165M345 55H381M345 61H381M69 83V128M440 83V128"/>
+<rect x="11" y="33" width="116" height="50"/><text x="69" y="65">Договор</text>
+<polygon points="165,58 255,13 345,58 255,103"/><polygon points="176,58 255,19 334,58 255,97"/><text x="255" y="64">включает</text>
+<rect x="381" y="33" width="118" height="50"/><rect x="386" y="38" width="108" height="40"/><text x="440" y="65">Платёж</text>
+<text x="145" y="45">1</text><text x="362" y="45">N</text>
+<ellipse cx="94" cy="152" rx="86" ry="28"/><text x="94" y="158" text-decoration="underline">№ договора</text>
+<ellipse cx="394" cy="152" rx="108" ry="28"/><text x="394" y="158">№ платежа</text><path d="M343 163H445" stroke-dasharray="5 4"/>
+</svg>

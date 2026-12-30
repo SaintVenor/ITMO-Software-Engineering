@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 300" width="450" height="300">
+<title>Л01. Расписание и клиенты СУБД</title>
+<style>
+:root {--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--green:#187343;--bg:#fff}
+@media (prefers-color-scheme: dark) {
+:root {--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--green:#7ccf8a;--bg:#202124}
+}
+text{font:18px Arial,sans-serif;fill:var(--text);text-anchor:middle}
+rect,ellipse,polygon,path{fill:var(--bg);stroke:var(--blue);stroke-width:2}
+path{fill:none;stroke:var(--axis)}
+polygon{stroke:var(--gold)}
+ellipse{stroke:var(--green)}
+</style>
+<rect width="100%" height="100%" style="stroke:none"/>
+<rect x="10" y="12" width="200" height="46" rx="8"/><rect x="240" y="12" width="200" height="46" rx="8"/>
+<text x="110" y="42">Студент</text><text x="340" y="42">Диспетчер</text>
+<path d="M75 61V138m-6 -7 6 7 6 -7 M375 61V138m-6 -7 6 7 6 -7 M130 138V61m-6 7 6 -7 6 7 M320 138V61m-6 7 6 -7 6 7"/>
+<text x="225" y="92">Запросы ↓</text><text x="225" y="118">Ответы ↑</text>
+<rect x="38" y="141" width="374" height="44" rx="8" style="stroke:var(--gold)"/><text x="225" y="170">СУБД</text>
+<path d="M225 188V237m-6 -7 6 7 6 -7 M219 195l6 -7 6 7"/>
+<text x="168" y="219">Чтение</text><text x="281" y="219">Запись</text>
+<rect x="38" y="240" width="374" height="46" rx="8" style="stroke:var(--green)"/><text x="225" y="270">База данных расписания</text>
+</svg>

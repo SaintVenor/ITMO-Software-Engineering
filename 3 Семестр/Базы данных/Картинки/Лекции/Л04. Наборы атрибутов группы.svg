@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="476" viewBox="0 0 400 476" font-family="Arial, sans-serif">
+<title>Л04. Наборы атрибутов группы</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark) {
+:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}
+}
+</style>
+<text x="200" y="23" text-anchor="middle" font-size="18" font-weight="700" fill="var(--text)">Группа · все наборы атрибутов</text>
+<rect x="8" y="37" width="384" height="318" rx="5" fill="var(--blue)" fill-opacity="0.08" stroke="var(--blue)"/>
+<text x="200" y="62" text-anchor="middle" font-size="18" font-weight="700" fill="var(--blue)">Суперключи</text>
+<text x="200" y="89" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">{№ группы, Староста, ОП}</text>
+<text x="200" y="112" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">{№ группы, Староста}</text>
+<text x="200" y="135" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">{№ группы, ОП}</text>
+<text x="200" y="158" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">{Староста, ОП}</text>
+<rect x="25" y="175" width="350" height="164" rx="5" fill="var(--gold)" fill-opacity="0.08" stroke="var(--gold)"/>
+<text x="200" y="203" text-anchor="middle" font-size="17" font-weight="700" fill="var(--gold)">Потенциальные ключи</text>
+<text x="200" y="231" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">{Староста}</text>
+<rect x="48" y="244" width="304" height="80" rx="5" fill="var(--green)" fill-opacity="0.08" stroke="var(--green)"/>
+<text x="200" y="271" text-anchor="middle" font-size="17" font-weight="700" fill="var(--green)">Первичный ключ</text>
+<text x="200" y="302" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">{№ группы}</text>
+<text x="200" y="385" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Вне суперключей · ∅ и {ОП}</text>
+<text x="200" y="414" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">ОП — образовательная программа.</text>
+<text x="200" y="438" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">У каждой группы один староста.</text>
+<text x="200" y="461" text-anchor="middle" font-size="16" font-weight="400" fill="var(--text)">Студент возглавляет не более одной группы.</text>
+</svg>
