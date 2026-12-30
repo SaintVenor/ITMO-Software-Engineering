@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" font-family="Arial, sans-serif" font-size="21" text-anchor="middle">
+<style>
+:root{--text:#20293a;--blue:#1c59af;--red:#bd2545;--axis:#596579;--bg:#fff}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--blue:#5b9bd5;--red:#ff6b7a;--axis:#9aa0a6;--bg:#191b20}}
+text{fill:var(--text)}.box{stroke:var(--blue);stroke-width:2;fill:var(--bg)}.line{stroke:var(--axis);stroke-width:2;fill:none;marker-end:url(#arr)}
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--axis)"/></marker><marker id="out" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--red)"/></marker></defs>
+<rect width="560" height="300" fill="var(--bg)"/>
+<title>Из двух связей через заказ 81 выводится одна связь клиента с товаром 7</title>
+<path d="M54 91V50H505V91" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#out)"/>
+<text x="280" y="32" style="fill:var(--red)">заказал (вывод)</text>
+<g class="box">
+<rect x="4" y="92" width="100" height="46" rx="8"/>
+<rect x="232" y="92" width="96" height="46" rx="8"/>
+<rect x="455" y="92" width="100" height="46" rx="8"/>
+<rect x="232" y="164" width="96" height="46" rx="8"/>
+<rect x="232" y="236" width="96" height="46" rx="8"/>
+<rect x="455" y="236" width="100" height="46" rx="8"/>
+</g>
+<g font-size="19">
+<text x="54" y="122">Клиент 17</text><text x="280" y="122">Заказ 81</text><text x="505" y="122">Товар 7</text>
+<text x="280" y="194">Заказ 82</text><text x="280" y="266">Заказ 93</text><text x="505" y="266">Товар 9</text>
+<text x="168" y="104">оформил</text><text x="391" y="104">содержит</text>
+<text x="166" y="177">оформил</text><text x="391" y="248">содержит</text>
+</g>
+<path class="line" d="M104 115H230"/><path class="line" d="M328 115H453"/>
+<path class="line" d="M54 138V187H230"/><path class="line" d="M328 259H453"/>
+</svg>

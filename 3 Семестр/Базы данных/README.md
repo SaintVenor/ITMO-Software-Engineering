@@ -19,6 +19,8 @@
 - [Л10. Безопасность баз данных](https://saintvenor.github.io/ITMO-Software-Engineering/3-db-10.html) · [MD](%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8/%D0%9B10.%20%D0%91%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B1%D0%B0%D0%B7%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85.md)
 - [Л11. Распределённые базы данных](https://saintvenor.github.io/ITMO-Software-Engineering/3-db-11.html) · [MD](%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8/%D0%9B11.%20%D0%A0%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B1%D0%B0%D0%B7%D1%8B%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85.md)
 - [Л12. Организация хранения и колоночные СУБД](https://saintvenor.github.io/ITMO-Software-Engineering/3-db-12.html) · [MD](%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8/%D0%9B12.%20%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B8%20%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D0%A1%D0%A3%D0%91%D0%94.md)
+- [Л13. NoSQL, BASE и теорема CAP](https://saintvenor.github.io/ITMO-Software-Engineering/3-db-13.html) · [MD](%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8/%D0%9B13.%20NoSQL%2C%20BASE%20%D0%B8%20%D1%82%D0%B5%D0%BE%D1%80%D0%B5%D0%BC%D0%B0%20CAP.md)
+- [Л14. Базы знаний и модели представления знаний](https://saintvenor.github.io/ITMO-Software-Engineering/3-db-14.html) · [MD](%D0%9B%D0%B5%D0%BA%D1%86%D0%B8%D0%B8/%D0%9B14.%20%D0%91%D0%B0%D0%B7%D1%8B%20%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D0%B9%20%D0%B8%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D0%B9.md)
 
 ## Рубежки
 
