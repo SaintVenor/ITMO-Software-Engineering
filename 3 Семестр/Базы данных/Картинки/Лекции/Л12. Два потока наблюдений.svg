@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="453" viewBox="0 0 560 453" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л12. Два потока наблюдений</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs><marker id="mblue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--blue)"/></marker><marker id="mgold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--gold)"/></marker></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">Слияние по паре (товар, день)</text>
+<text x="126" y="82" font-size="22" font-weight="600" fill="var(--blue)">Часть I</text>
+<text x="434" y="82" font-size="22" font-weight="600" fill="var(--gold)">Часть II</text>
+<rect x="29.5" y="104.0" width="193" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="126" y="132.14" font-size="21" font-weight="600" fill="var(--blue)">(1, 3)   500</text>
+<rect x="337.5" y="104.0" width="193" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="434" y="132.14" font-size="21" font-weight="600" fill="var(--gold)">(1, 4)   510</text>
+<rect x="29.5" y="161.0" width="193" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="126" y="189.14" font-size="21" font-weight="600" fill="var(--blue)">(2, 3)   100</text>
+<rect x="337.5" y="161.0" width="193" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="434" y="189.14" font-size="21" font-weight="600" fill="var(--gold)">(3, 4)   50</text>
+<path d="M126 207L211 255" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<path d="M434 207L349 255" stroke="var(--gold)" stroke-width="2.3" fill="none" marker-end="url(#mgold)"/>
+<text x="280" y="287" font-size="21" font-weight="600" fill="var(--text)">Новая часть · цены в порядке ключей</text>
+<rect x="20.0" y="311.0" width="116" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="78" y="339.14" font-size="21" font-weight="600" fill="var(--blue)">(1, 3)</text>
+<text x="78" y="389" font-size="22" font-weight="600" fill="var(--blue)">500</text>
+<rect x="155.0" y="311.0" width="116" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="213" y="339.14" font-size="21" font-weight="600" fill="var(--gold)">(1, 4)</text>
+<text x="213" y="389" font-size="22" font-weight="600" fill="var(--gold)">510</text>
+<rect x="290.0" y="311.0" width="116" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="348" y="339.14" font-size="21" font-weight="600" fill="var(--blue)">(2, 3)</text>
+<text x="348" y="389" font-size="22" font-weight="600" fill="var(--blue)">100</text>
+<rect x="425.0" y="311.0" width="116" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="483" y="339.14" font-size="21" font-weight="600" fill="var(--gold)">(3, 4)</text>
+<text x="483" y="389" font-size="22" font-weight="600" fill="var(--gold)">50</text>
+<text x="280" y="433" font-size="21" font-weight="400" fill="var(--text)">Обе записи товара 1 сохранились.</text>
+</svg>

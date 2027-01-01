@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="303" viewBox="0 0 560 303" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л07. Три пути к полному замыканию</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs><marker id="maxis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--axis)"/></marker></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">Замыкание · C всегда даёт E</text>
+<rect x="17.5" y="63.0" width="85" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="60" y="91.14" font-size="21" font-weight="600" fill="var(--blue)">AC</text>
+<path d="M105 84L147 84" stroke="var(--axis)" stroke-width="2.3" fill="none" marker-end="url(#maxis)"/>
+<rect x="151.0" y="63.0" width="138" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="220" y="91.14" font-size="21" font-weight="600" fill="var(--gold)">A → B</text>
+<path d="M295 84L340 84" stroke="var(--axis)" stroke-width="2.3" fill="none" marker-end="url(#maxis)"/>
+<rect x="345.0" y="63.0" width="160" height="42" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.085"/>
+<text x="425" y="91.14" font-size="21" font-weight="600" fill="var(--green)">BC → D</text>
+<rect x="17.5" y="131.0" width="85" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="60" y="159.14" font-size="21" font-weight="600" fill="var(--blue)">BC</text>
+<path d="M105 152L147 152" stroke="var(--axis)" stroke-width="2.3" fill="none" marker-end="url(#maxis)"/>
+<rect x="151.0" y="131.0" width="138" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="220" y="159.14" font-size="21" font-weight="600" fill="var(--gold)">BC → D</text>
+<path d="M295 152L340 152" stroke="var(--axis)" stroke-width="2.3" fill="none" marker-end="url(#maxis)"/>
+<rect x="345.0" y="131.0" width="160" height="42" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.085"/>
+<text x="425" y="159.14" font-size="21" font-weight="600" fill="var(--green)">D → A</text>
+<rect x="17.5" y="199.0" width="85" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="60" y="227.14" font-size="21" font-weight="600" fill="var(--blue)">CD</text>
+<path d="M105 220L147 220" stroke="var(--axis)" stroke-width="2.3" fill="none" marker-end="url(#maxis)"/>
+<rect x="151.0" y="199.0" width="138" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="220" y="227.14" font-size="21" font-weight="600" fill="var(--gold)">D → A</text>
+<path d="M295 220L340 220" stroke="var(--axis)" stroke-width="2.3" fill="none" marker-end="url(#maxis)"/>
+<rect x="345.0" y="199.0" width="160" height="42" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.085"/>
+<text x="425" y="227.14" font-size="21" font-weight="600" fill="var(--green)">A → B</text>
+<text x="280" y="280" font-size="21" font-weight="400" fill="var(--text)">В каждом случае известны A, B, C, D и E.</text>
+</svg>

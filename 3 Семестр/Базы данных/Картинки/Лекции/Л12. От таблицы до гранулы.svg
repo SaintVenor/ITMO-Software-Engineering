@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="475" viewBox="0 0 560 475" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л12. От таблицы до гранулы</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs><marker id="mblue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--blue)"/></marker></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">MergeTree · после слияния</text>
+<rect x="14" y="59" width="532" height="354" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.06"/>
+<text x="280" y="96" font-size="23" font-weight="600" fill="var(--blue)">Партиция · январь 2025</text>
+<rect x="32" y="119" width="496" height="263" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.06"/>
+<text x="280" y="153" font-size="21" font-weight="600" fill="var(--gold)">Одна часть · порядок (ID, day)</text>
+<rect x="52" y="179" width="216" height="101" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.06"/>
+<text x="160" y="212" font-size="20" font-weight="600" fill="var(--green)">Гранула 1</text>
+<text x="160" y="255" font-size="22" font-weight="400" fill="var(--text)">ID: 1   ·   1</text>
+<path d="M160 315L160 285" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<text x="160" y="351" font-size="20" font-weight="600" fill="var(--blue)">Индекс · ID = 1</text>
+<rect x="292" y="179" width="216" height="101" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.06"/>
+<text x="400" y="212" font-size="20" font-weight="600" fill="var(--green)">Гранула 2</text>
+<text x="400" y="255" font-size="22" font-weight="400" fill="var(--text)">ID: 2   ·   3</text>
+<path d="M400 315L400 285" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<text x="400" y="351" font-size="20" font-weight="600" fill="var(--blue)">Индекс · ID = 2</text>
+<text x="280" y="453" font-size="20" font-weight="400" fill="var(--text)">Условный размер гранулы — две строки.</text>
+</svg>

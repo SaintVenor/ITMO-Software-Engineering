@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="473" viewBox="0 0 560 473" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л13. Повтор после потери подтверждения</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs><marker id="mblue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--blue)"/></marker><marker id="mgreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--green)"/></marker></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">Доставка с повтором</text>
+<text x="86" y="78" font-size="21" font-weight="600" fill="var(--blue)">Отправитель</text>
+<text x="474" y="78" font-size="21" font-weight="600" fill="var(--green)">Получатель</text>
+<path d="M86 94L86 385" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<path d="M474 94L474 385" stroke="var(--green)" stroke-width="2.3" fill="none" marker-end="url(#mgreen)"/>
+<text x="280" y="115" font-size="20" font-weight="600" fill="var(--blue)">Версия 2 · 12:00</text>
+<path d="M86 132L474 132" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<text x="280" y="192" font-size="20" font-weight="600" fill="var(--red)">Подтверждение потеряно</text>
+<path d="M474 209L265 209" stroke="var(--red)" stroke-width="2.3" fill="none" stroke-dasharray="6 5"/>
+<path d="M251 201L267 217" stroke="var(--red)" stroke-width="2.3" fill="none"/>
+<path d="M251 217L267 201" stroke="var(--red)" stroke-width="2.3" fill="none"/>
+<text x="280" y="266" font-size="20" font-weight="600" fill="var(--blue)">Повтор версии 2</text>
+<path d="M86 283L474 283" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<text x="280" y="341" font-size="20" font-weight="600" fill="var(--green)">Подтверждение принято</text>
+<path d="M474 358L86 358" stroke="var(--green)" stroke-width="2.3" fill="none" marker-end="url(#mgreen)"/>
+<text x="280" y="420" font-size="21" font-weight="400" fill="var(--text)">Версия 2 уже сохранена. Второй раз</text>
+<text x="280" y="450" font-size="21" font-weight="400" fill="var(--text)">менять время доставки не нужно.</text>
+</svg>

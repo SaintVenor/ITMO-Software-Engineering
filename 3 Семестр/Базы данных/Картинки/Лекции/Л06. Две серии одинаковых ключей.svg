@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="332" viewBox="0 0 560 332" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л06. Две серии одинаковых ключей</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">ИСУ 501001 · две сдачи с каждой стороны</text>
+<text x="335" y="73" font-size="21" font-weight="600" fill="var(--gold)">Правая серия</text>
+<text x="228" y="111" font-size="22" font-weight="600" fill="var(--gold)">БД</text>
+<text x="63" y="173" font-size="22" font-weight="600" fill="var(--blue)">БД</text>
+<rect x="129.0" y="145.0" width="198" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="228" y="173.14" font-size="21" font-weight="600" fill="var(--blue)">БД × БД</text>
+<rect x="338.0" y="145.0" width="198" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="437" y="173.14" font-size="21" font-weight="600" fill="var(--blue)">БД × Матан</text>
+<text x="437" y="111" font-size="22" font-weight="600" fill="var(--gold)">Матан</text>
+<text x="63" y="233" font-size="22" font-weight="600" fill="var(--blue)">Матан</text>
+<rect x="129.0" y="205.0" width="198" height="42" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.085"/>
+<text x="228" y="233.14" font-size="21" font-weight="600" fill="var(--green)">Матан × БД</text>
+<rect x="338.0" y="205.0" width="198" height="42" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.085"/>
+<text x="437" y="233.14" font-size="21" font-weight="600" fill="var(--green)">Матан × Матан</text>
+<text x="280" y="288" font-size="20" font-weight="400" fill="var(--text)">Если исчерпать правую серию на БД</text>
+<text x="280" y="314" font-size="18" font-weight="600" fill="var(--green)">и не вернуться, потеряем обе пары с матаном слева.</text>
+</svg>

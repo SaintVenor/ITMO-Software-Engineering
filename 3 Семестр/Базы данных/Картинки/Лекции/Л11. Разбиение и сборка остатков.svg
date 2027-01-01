@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="427" viewBox="0 0 560 427" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л11. Разбиение и сборка остатков</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs><marker id="mgreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--green)"/></marker></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">Как восстановить остаток товара 7</text>
+<text x="280" y="72" font-size="21" font-weight="600" fill="var(--blue)">По строкам · одинаковые столбцы</text>
+<rect x="13.5" y="94.0" width="223" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="125" y="122.14" font-size="21" font-weight="600" fill="var(--blue)">1   ·   7   ·   12   ·   A1</text>
+<rect x="323.5" y="94.0" width="223" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="435" y="122.14" font-size="21" font-weight="600" fill="var(--blue)">2   ·   7   ·   12   ·   B4</text>
+<text x="280" y="124" font-size="28" font-weight="400" fill="var(--text)">∪</text>
+<text x="280" y="175" font-size="20" font-weight="400" fill="var(--text)">Оставляем обе строки складов 1 и 2</text>
+<path d="M20 201L540 201" stroke="var(--axis)" stroke-width="2.3" fill="none"/>
+<text x="280" y="239" font-size="21" font-weight="600" fill="var(--gold)">По столбцам · общий ключ (склад, товар)</text>
+<rect x="22.0" y="263.0" width="206" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="125" y="291.14" font-size="21" font-weight="600" fill="var(--gold)">(1, 7)    12</text>
+<rect x="332.0" y="263.0" width="206" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="435" y="291.14" font-size="21" font-weight="600" fill="var(--gold)">(1, 7)    A1</text>
+<path d="M233 284L327 284" stroke="var(--green)" stroke-width="2.3" fill="none" marker-end="url(#mgreen)"/>
+<rect x="22.0" y="322.0" width="206" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="125" y="350.14" font-size="21" font-weight="600" fill="var(--gold)">(2, 7)    12</text>
+<rect x="332.0" y="322.0" width="206" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="435" y="350.14" font-size="21" font-weight="600" fill="var(--gold)">(2, 7)    B4</text>
+<path d="M233 343L327 343" stroke="var(--green)" stroke-width="2.3" fill="none" marker-end="url(#mgreen)"/>
+<text x="280" y="404" font-size="20" font-weight="600" fill="var(--red)">По одному коду товара получим 4 пары.</text>
+</svg>

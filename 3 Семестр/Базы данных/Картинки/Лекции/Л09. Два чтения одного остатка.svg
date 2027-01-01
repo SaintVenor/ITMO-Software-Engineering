@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="397" viewBox="0 0 560 397" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л09. Два чтения одного остатка</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs><marker id="maxis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--axis)"/></marker><marker id="mblue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--blue)"/></marker><marker id="mgold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--gold)"/></marker></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">Два SELECT в одной транзакции А</text>
+<text x="140" y="76" font-size="21" font-weight="600" fill="var(--blue)">Сеанс А</text>
+<text x="420" y="76" font-size="21" font-weight="600" fill="var(--gold)">Сеанс Б</text>
+<path d="M140 145L140 204" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<path d="M420 93L420 146" stroke="var(--gold)" stroke-width="2.3" fill="none" marker-end="url(#mgold)"/>
+<path d="M420 197L420 245" stroke="var(--gold)" stroke-width="2.3" fill="none" marker-end="url(#mgold)"/>
+<rect x="29.0" y="99.0" width="222" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="140" y="127.14" font-size="21" font-weight="600" fill="var(--blue)">Читает 300</text>
+<rect x="307.0" y="151.0" width="226" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="420" y="179.14" font-size="21" font-weight="600" fill="var(--gold)">400 · COMMIT</text>
+<rect x="29.0" y="209.0" width="222" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="140" y="237.14" font-size="21" font-weight="600" fill="var(--blue)">Читает снова</text>
+<path d="M140 255L140 289" stroke="var(--axis)" stroke-width="2.3" fill="none" marker-end="url(#maxis)"/>
+<path d="M151 254L412 289" stroke="var(--axis)" stroke-width="2.3" fill="none" marker-end="url(#maxis)"/>
+<rect x="9.0" y="295.0" width="262" height="42" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.085"/>
+<text x="140" y="323.14" font-size="21" font-weight="600" fill="var(--green)">Read Committed</text>
+<rect x="289.0" y="295.0" width="262" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="420" y="323.14" font-size="21" font-weight="600" fill="var(--blue)">Repeatable Read</text>
+<text x="140" y="375" font-size="20" font-weight="600" fill="var(--green)">400 · новый снимок</text>
+<text x="420" y="375" font-size="20" font-weight="600" fill="var(--blue)">300 · тот же снимок</text>
+</svg>

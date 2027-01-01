@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="406" viewBox="0 0 560 406" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л12. Высота индекса и размер страницы</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs><marker id="mblue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--blue)"/></marker><marker id="mgreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--green)"/></marker></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">Миллион записей · два варианта</text>
+<text x="142" y="80" font-size="23" font-weight="600" fill="var(--blue)">100 мест</text>
+<rect x="74.5" y="108.0" width="135" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="142" y="136.14" font-size="21" font-weight="600" fill="var(--blue)">1 корень</text>
+<path d="M142 152L142 184" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<rect x="43.0" y="188.0" width="198" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="142" y="216.14" font-size="21" font-weight="600" fill="var(--blue)">100 страниц</text>
+<path d="M142 232L142 264" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<rect x="15.5" y="268.0" width="253" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="142" y="296.14" font-size="21" font-weight="600" fill="var(--blue)">10 000 листьев</text>
+<text x="418" y="80" font-size="23" font-weight="600" fill="var(--green)">200 мест</text>
+<rect x="350.5" y="108.0" width="135" height="42" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.085"/>
+<text x="418" y="136.14" font-size="21" font-weight="600" fill="var(--green)">1 корень</text>
+<path d="M418 152L418 184" stroke="var(--green)" stroke-width="2.3" fill="none" marker-end="url(#mgreen)"/>
+<rect x="319.0" y="188.0" width="198" height="42" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.085"/>
+<text x="418" y="216.14" font-size="21" font-weight="600" fill="var(--green)">25 страниц</text>
+<path d="M418 232L418 264" stroke="var(--green)" stroke-width="2.3" fill="none" marker-end="url(#mgreen)"/>
+<rect x="291.5" y="268.0" width="253" height="42" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.085"/>
+<text x="418" y="296.14" font-size="21" font-weight="600" fill="var(--green)">5 000 листьев</text>
+<text x="280" y="350" font-size="21" font-weight="400" fill="var(--text)">Один путь в обоих деревьях</text>
+<text x="280" y="384" font-size="21" font-weight="600" fill="var(--text)">корень → внутренняя страница → лист</text>
+</svg>

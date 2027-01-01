@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="391" viewBox="0 0 560 391" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л11. Шарды и копии складов</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs><marker id="mblue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--blue)"/></marker></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">Два фрагмента · три узла</text>
+<text x="101" y="79" font-size="21" font-weight="600" fill="var(--blue)">Узел А</text>
+<rect x="24.0" y="102.0" width="154" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="101" y="130.14" font-size="21" font-weight="600" fill="var(--blue)">Склад 1</text>
+<text x="101" y="179" font-size="20" font-weight="400" fill="var(--blue)">7 → 12 шт.</text>
+<text x="280" y="79" font-size="21" font-weight="600" fill="var(--gold)">Узел Б</text>
+<rect x="203.0" y="102.0" width="154" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="280" y="130.14" font-size="21" font-weight="600" fill="var(--gold)">Склад 2</text>
+<text x="280" y="179" font-size="20" font-weight="400" fill="var(--gold)">7 → 12 шт.</text>
+<text x="459" y="79" font-size="21" font-weight="600" fill="var(--blue)">Узел В</text>
+<rect x="382.0" y="102.0" width="154" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="459" y="130.14" font-size="21" font-weight="600" fill="var(--blue)">Копия 1</text>
+<text x="459" y="179" font-size="20" font-weight="400" fill="var(--blue)">7 → 12 шт.</text>
+<path d="M101 193L101 222" stroke="var(--blue)" stroke-width="2.3" fill="none"/>
+<path d="M101 222L459 222" stroke="var(--blue)" stroke-width="2.3" fill="none" stroke-dasharray="6 5"/>
+<path d="M459 222L459 193" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<text x="280" y="254" font-size="20" font-weight="400" fill="var(--blue)">Репликация первого склада</text>
+<rect x="37.5" y="287.0" width="485" height="42" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.085"/>
+<text x="280" y="315.14" font-size="21" font-weight="600" fill="var(--green)">Отчёт · А + Б или В + Б = 24 шт.</text>
+<text x="280" y="368" font-size="20" font-weight="600" fill="var(--red)">А + Б + В = 36 шт. · склад 1 учтён дважды</text>
+</svg>

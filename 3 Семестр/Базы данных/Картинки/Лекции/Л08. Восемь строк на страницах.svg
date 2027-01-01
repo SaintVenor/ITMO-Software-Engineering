@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="348" viewBox="0 0 560 348" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л08. Восемь строк на страницах</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">8 совпадений среди 32 строк</text>
+<text x="280" y="81" font-size="21" font-weight="600" fill="var(--green)">Вместе · 2 страницы</text>
+<rect x="13" y="96" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="20" y="102" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.8"/>
+<rect x="20" y="117" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.8"/>
+<rect x="20" y="132" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.8"/>
+<rect x="20" y="147" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.8"/>
+<rect x="81" y="96" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="88" y="102" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.8"/>
+<rect x="88" y="117" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.8"/>
+<rect x="88" y="132" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.8"/>
+<rect x="88" y="147" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--green)" fill="var(--green)" fill-opacity="0.8"/>
+<rect x="149" y="96" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="156" y="102" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="156" y="117" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="156" y="132" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="156" y="147" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="217" y="96" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="224" y="102" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="224" y="117" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="224" y="132" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="224" y="147" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="285" y="96" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="292" y="102" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="292" y="117" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="292" y="132" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="292" y="147" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="353" y="96" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="360" y="102" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="360" y="117" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="360" y="132" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="360" y="147" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="421" y="96" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="428" y="102" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="428" y="117" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="428" y="132" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="428" y="147" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="489" y="96" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="496" y="102" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="496" y="117" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="496" y="132" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="496" y="147" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<text x="280" y="209" font-size="21" font-weight="600" fill="var(--gold)">Вразброс · 8 страниц</text>
+<rect x="13" y="224" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="20" y="230" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.8"/>
+<rect x="20" y="245" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="20" y="260" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="20" y="275" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="81" y="224" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="88" y="230" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="88" y="245" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.8"/>
+<rect x="88" y="260" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="88" y="275" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="149" y="224" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="156" y="230" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="156" y="245" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="156" y="260" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.8"/>
+<rect x="156" y="275" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="217" y="224" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="224" y="230" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="224" y="245" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="224" y="260" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="224" y="275" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.8"/>
+<rect x="285" y="224" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="292" y="230" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.8"/>
+<rect x="292" y="245" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="292" y="260" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="292" y="275" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="353" y="224" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="360" y="230" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="360" y="245" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.8"/>
+<rect x="360" y="260" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="360" y="275" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="421" y="224" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="428" y="230" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="428" y="245" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="428" y="260" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.8"/>
+<rect x="428" y="275" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="489" y="224" width="58" height="66" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.025"/>
+<rect x="496" y="230" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="496" y="245" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="496" y="260" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--axis)" fill="var(--axis)" fill-opacity="0.04"/>
+<rect x="496" y="275" width="44" height="9" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.8"/>
+<text x="280" y="327" font-size="19" font-weight="400" fill="var(--text)">Каждая рамка — одна страница из четырёх строк.</text>
+</svg>

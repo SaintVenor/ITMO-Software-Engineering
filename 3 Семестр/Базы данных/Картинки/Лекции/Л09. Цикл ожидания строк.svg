@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="371" viewBox="0 0 560 371" font-family="Arial, sans-serif" text-anchor="middle">
+<title>Л09. Цикл ожидания строк</title>
+<style>
+:root{--text:#20293a;--axis:#596579;--blue:#1c59af;--gold:#906000;--red:#bd2545;--green:#187343}
+@media (prefers-color-scheme: dark){:root{--text:#d4d4d4;--axis:#9aa0a6;--blue:#5b9bd5;--gold:#e8c547;--red:#ff6b7a;--green:#7ccf8a}}
+</style>
+<defs><marker id="mblue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--blue)"/></marker><marker id="mgold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--gold)"/></marker><marker id="mred" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--red)"/></marker></defs>
+<text x="280" y="32" font-size="24" font-weight="700" fill="var(--text)">Взаимная блокировка</text>
+<rect x="27.5" y="72.0" width="165" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="110" y="100.14" font-size="21" font-weight="600" fill="var(--blue)">Сеанс А</text>
+<rect x="367.5" y="72.0" width="165" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="450" y="100.14" font-size="21" font-weight="600" fill="var(--gold)">Сеанс Б</text>
+<rect x="27.5" y="233.0" width="165" height="42" rx="7" stroke-width="1.7" stroke="var(--gold)" fill="var(--gold)" fill-opacity="0.085"/>
+<text x="110" y="261.14" font-size="21" font-weight="600" fill="var(--gold)">Строка 2</text>
+<rect x="367.5" y="233.0" width="165" height="42" rx="7" stroke-width="1.7" stroke="var(--blue)" fill="var(--blue)" fill-opacity="0.085"/>
+<text x="450" y="261.14" font-size="21" font-weight="600" fill="var(--blue)">Строка 1</text>
+<path d="M110 120L110 229" stroke="var(--red)" stroke-width="2.3" fill="none" marker-end="url(#mred)"/>
+<path d="M450 120L450 229" stroke="var(--red)" stroke-width="2.3" fill="none" marker-end="url(#mred)"/>
+<text x="67" y="182" font-size="19" font-weight="600" fill="var(--red)">ждёт</text>
+<text x="493" y="182" font-size="19" font-weight="600" fill="var(--red)">ждёт</text>
+<path d="M165 232L396 116" stroke="var(--gold)" stroke-width="2.3" fill="none" marker-end="url(#mgold)"/>
+<path d="M394 232L163 116" stroke="var(--blue)" stroke-width="2.3" fill="none" marker-end="url(#mblue)"/>
+<text x="280" y="318" font-size="20" font-weight="400" fill="var(--red)">Красные стрелки ведут к нужным строкам.</text>
+<text x="280" y="348" font-size="20" font-weight="400" fill="var(--text)">Диагонали ведут от строки к её владельцу.</text>
+</svg>
